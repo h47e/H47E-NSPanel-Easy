@@ -12146,6 +12146,43 @@ actions:
                                   entity_id: '{{ last_click_button.entity }}'
                                 continue_on_error: true
 
+                      - alias: H47E MIKK quick actions
+                        conditions:
+                          - >-
+                            {{
+                              nspanel_event.page == "buttonpage04" and
+                              nspanel_event.command == "short_click" and
+                              nspanel_event.component in
+                              ["mikk_day", "mikk_eve", "mikk_night", "mikk_off", "mikk_door"]
+                            }}
+                        sequence:
+                          - choose:
+                              - conditions: '{{ nspanel_event.component == "mikk_day" }}'
+                                sequence:
+                                  - action: script.turn_on
+                                    target:
+                                      entity_id: script.nspanel_mikk_day
+                              - conditions: '{{ nspanel_event.component == "mikk_eve" }}'
+                                sequence:
+                                  - action: script.turn_on
+                                    target:
+                                      entity_id: script.nspanel_mikk_evening
+                              - conditions: '{{ nspanel_event.component == "mikk_night" }}'
+                                sequence:
+                                  - action: script.turn_on
+                                    target:
+                                      entity_id: script.nspanel_mikk_night
+                              - conditions: '{{ nspanel_event.component == "mikk_off" }}'
+                                sequence:
+                                  - action: script.turn_on
+                                    target:
+                                      entity_id: script.nspanel_mikk_off
+                              - conditions: '{{ nspanel_event.component == "mikk_door" }}'
+                                sequence:
+                                  - action: light.toggle
+                                    target:
+                                      entity_id: light.28d12726f876_light
+
                       - alias: Buttons pages
                         conditions:
                           - '{{ nspanel_event.page in pages.buttonpages }}'

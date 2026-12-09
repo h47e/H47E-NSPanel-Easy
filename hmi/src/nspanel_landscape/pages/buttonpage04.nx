@@ -128,6 +128,7 @@ on buttonpage04.load:
     mikk_label.picc=pic_background_main
     mikk_label.pco=color_pco_main
   }
+  vis page_index,0
   dim=brightness
   sendme
 
@@ -453,4 +454,64 @@ on button08.up:
       printh 00
       printh FF FF FF
     }
+  }
+
+on mikk_day.up:
+  if(api==1)
+  {
+    lastclick.txt="buttonpage04,short_click,mikk_day"
+    printh 92
+    prints "localevent",0
+    printh 00
+    prints lastclick.txt,0
+    printh 00
+    printh FF FF FF
+  }
+
+on mikk_eve.up:
+  if(api==1)
+  {
+    lastclick.txt="buttonpage04,short_click,mikk_eve"
+    printh 92
+    prints "localevent",0
+    printh 00
+    prints lastclick.txt,0
+    printh 00
+    printh FF FF FF
+  }
+
+on mikk_night.up:
+  if(api==1)
+  {
+    lastclick.txt="buttonpage04,short_click,mikk_night"
+    printh 92
+    prints "localevent",0
+    printh 00
+    prints lastclick.txt,0
+    printh 00
+    printh FF FF FF
+  }
+
+on mikk_off.up:
+  if(api==1)
+  {
+    lastclick.txt="buttonpage04,short_click,mikk_off"
+    printh 92
+    prints "localevent",0
+    printh 00
+    prints lastclick.txt,0
+    printh 00
+    printh FF FF FF
+  }
+
+on mikk_door.up:
+  if(api==1)
+  {
+    lastclick.txt="buttonpage04,short_click,mikk_door"
+    printh 92
+    prints "localevent",0
+    printh 00
+    prints lastclick.txt,0
+    printh 00
+    printh FF FF FF
   }
