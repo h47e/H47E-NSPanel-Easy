@@ -34,13 +34,13 @@ on tm_sync.timer:
       sys2=sys0%2
       sys0=sys0/2
       sys3=sys1+20
-      vis b[sys3],sys2
+      vis b[sys3],1
       sys3=sys1+26
-      vis b[sys3],sys2
+      vis b[sys3],1
       sys3=sys1+32
-      vis b[sys3],sys2
+      vis b[sys3],1
       sys3=sys1+38
-      vis b[sys3],sys2
+      vis b[sys3],1
     }
   }
   chip_relay1.txt=home.chip_relay1.txt
@@ -67,18 +67,39 @@ on tm_sync.timer:
   wifi_icon.pco=home.wifi_icon.pco
   time.txt=home.time.txt
   meridiem.txt=home.meridiem.txt
+  name01.txt="Прихожая"
+  name02.txt="Кухня"
+  name03.txt="Душевая"
+  name04.txt="Комнаты"
+  name05.txt="Климат"
+  name06.txt="Охрана"
+  weather.pic=home.weather.pic
+  outdoor_temp.txt=home.outdoor_temp.txt
+  outdoor_temp.pco=home.outdoor_temp.pco
+  date.txt=home.date.txt
+  date.pco=home.date.pco
+  time.pco=home.time.pco
+  indr_temp.txt=home.indr_temp.txt
+  indr_temp.pco=home.indr_temp.pco
+  indr_temp_icon.txt=home.indr_temp_icon.txt
+  indr_temp_icon.pco=home.indr_temp_icon.pco
+  left_bt_text.txt=home.left_bt_text.txt
+  left_bt_text.pco=home.left_bt_text.pco
+  right_bt_text.txt=home.right_bt_text.txt
+  right_bt_text.pco=home.right_bt_text.pco
+
   icon01.txt=home.button01.txt
-  icon01.pco=home.button01.pco
+  icon01.pco=1852
   icon02.txt=home.button02.txt
-  icon02.pco=home.button02.pco
+  icon02.pco=1852
   icon03.txt=home.button03.txt
-  icon03.pco=home.button03.pco
+  icon03.pco=1852
   icon04.txt=home.button04.txt
-  icon04.pco=home.button04.pco
+  icon04.pco=1852
   icon05.txt=home.button05.txt
-  icon05.pco=home.button05.pco
-  icon06.txt=home.button06.txt
-  icon06.pco=home.button06.pco
+  icon05.pco=1852
+  icon06.txt=home.button07.txt
+  icon06.pco=home.button07.pco
 
 on time.down:
   tm_home.en=1
@@ -92,53 +113,108 @@ on tm_home.timer:
   page home
 
 on hot01.down:
+  click_timer.en=0
   short_click_tm.en=0
-  click_comp.txt="button01"
-  click_timer.en=1
+  click_comp.txt=""
 
 on hot01.up:
   click_timer.en=0
-  short_click_tm.en=1
+  short_click_tm.en=0
+  click_comp.txt=""
+  if(api==1)
+  {
+    if(is_buttonpage04>=1)
+    {
+      page buttonpage04
+    }
+  }else
+  {
+    call report_api_unavailable
+  }
 
 on hot02.down:
+  click_timer.en=0
   short_click_tm.en=0
-  click_comp.txt="button02"
-  click_timer.en=1
+  click_comp.txt=""
 
 on hot02.up:
   click_timer.en=0
-  short_click_tm.en=1
+  short_click_tm.en=0
+  click_comp.txt=""
+  if(api==1)
+  {
+    if(is_buttonpage01>=1)
+    {
+      page buttonpage01
+    }
+  }else
+  {
+    call report_api_unavailable
+  }
 
 on hot03.down:
+  click_timer.en=0
   short_click_tm.en=0
-  click_comp.txt="button03"
-  click_timer.en=1
+  click_comp.txt=""
 
 on hot03.up:
   click_timer.en=0
-  short_click_tm.en=1
+  short_click_tm.en=0
+  click_comp.txt=""
+  if(api==1)
+  {
+    if(is_buttonpage02>=1)
+    {
+      page buttonpage02
+    }
+  }else
+  {
+    call report_api_unavailable
+  }
 
 on hot04.down:
+  click_timer.en=0
   short_click_tm.en=0
-  click_comp.txt="button04"
-  click_timer.en=1
+  click_comp.txt=""
 
 on hot04.up:
   click_timer.en=0
-  short_click_tm.en=1
+  short_click_tm.en=0
+  click_comp.txt=""
+  if(api==1)
+  {
+    if(is_buttonpage03>=1)
+    {
+      page buttonpage03
+    }
+  }else
+  {
+    call report_api_unavailable
+  }
 
 on hot05.down:
+  click_timer.en=0
   short_click_tm.en=0
-  click_comp.txt="button05"
-  click_timer.en=1
+  click_comp.txt=""
 
 on hot05.up:
   click_timer.en=0
-  short_click_tm.en=1
+  short_click_tm.en=0
+  click_comp.txt=""
+  if(api==1)
+  {
+    if(is_entitypage01>=1)
+    {
+      page entitypage01
+    }
+  }else
+  {
+    call report_api_unavailable
+  }
 
 on hot06.down:
   short_click_tm.en=0
-  click_comp.txt="button06"
+  click_comp.txt="button07"
   click_timer.en=1
 
 on hot06.up:
