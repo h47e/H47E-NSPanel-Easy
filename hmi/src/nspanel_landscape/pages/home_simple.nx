@@ -182,18 +182,75 @@ on tm_sync.timer:
   indr_temp_icon.txt=home.indr_temp_icon.txt
   indr_temp_icon.pco=home.indr_temp_icon.pco
 
-  icon01.txt=home.button01.txt
-  icon01.pco=1852
-  icon02.txt=home.button02.txt
-  icon02.pco=1852
-  icon03.txt=home.button03.txt
-  icon03.pco=1852
-  icon04.txt=home.button04.txt
-  icon04.pco=1852
-  icon05.txt=home.button05.txt
-  icon05.pco=1852
-  icon06.txt=home.button07.txt
-  icon06.pco=home.button07.pco
+  if(appearance_ok.val==0)
+  {
+    icon01.txt=home.button01.txt
+    icon02.txt=home.button02.txt
+    icon03.txt=home.button03.txt
+    icon04.txt=home.button04.txt
+    icon05.txt=home.button05.txt
+    icon06.txt=home.button07.txt
+  }
+  if(auto01.val==1&&nav01.val==10)
+  {
+    icon01.pco=home.button07.pco
+  }else if(auto01.val==1&&nav01.val==11)
+  {
+    icon01.pco=home.button01.pco
+  }else
+  {
+    icon01.pco=col01.val
+  }
+  if(auto02.val==1&&nav02.val==10)
+  {
+    icon02.pco=home.button07.pco
+  }else if(auto02.val==1&&nav02.val==11)
+  {
+    icon02.pco=home.button02.pco
+  }else
+  {
+    icon02.pco=col02.val
+  }
+  if(auto03.val==1&&nav03.val==10)
+  {
+    icon03.pco=home.button07.pco
+  }else if(auto03.val==1&&nav03.val==11)
+  {
+    icon03.pco=home.button03.pco
+  }else
+  {
+    icon03.pco=col03.val
+  }
+  if(auto04.val==1&&nav04.val==10)
+  {
+    icon04.pco=home.button07.pco
+  }else if(auto04.val==1&&nav04.val==11)
+  {
+    icon04.pco=home.button04.pco
+  }else
+  {
+    icon04.pco=col04.val
+  }
+  if(auto05.val==1&&nav05.val==10)
+  {
+    icon05.pco=home.button07.pco
+  }else if(auto05.val==1&&nav05.val==11)
+  {
+    icon05.pco=home.button05.pco
+  }else
+  {
+    icon05.pco=col05.val
+  }
+  if(auto06.val==1&&nav06.val==10)
+  {
+    icon06.pco=home.button07.pco
+  }else if(auto06.val==1&&nav06.val==11)
+  {
+    icon06.pco=home.button06.pco
+  }else
+  {
+    icon06.pco=col06.val
+  }
 
 on time.down:
   tm_home.en=1

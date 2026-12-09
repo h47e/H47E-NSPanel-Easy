@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.0.3)"
+  name: "H47E NSPanel — Умный дом (9.0.4)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.0.3\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.0.4\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/minimal-1.5/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -71,6 +71,27 @@ blueprint:
                 - label: "Пользовательская кнопка"
                   value: "11"
 
+        h47e_tile01_icon:
+          name: "Плитка 1 — иконка"
+          description: "Выберите иконку главного экрана."
+          default: "mdi:door-open"
+          selector:
+            icon: {}
+
+        h47e_tile01_color:
+          name: "Плитка 1 — цвет иконки"
+          description: "Выберите цвет иконки."
+          default: [0, 229, 229]
+          selector:
+            color_rgb: {}
+
+        h47e_tile01_auto_color:
+          name: "Плитка 1 — цвет по состоянию"
+          description: "Использовать цвет состояния сигнализации или пользовательской кнопки."
+          default: false
+          selector:
+            boolean: {}
+
         h47e_tile01_name:
           name: "Плитка 1 — название"
           description: "Короткая подпись под иконкой."
@@ -110,6 +131,27 @@ blueprint:
                   value: "10"
                 - label: "Пользовательская кнопка"
                   value: "11"
+
+        h47e_tile02_icon:
+          name: "Плитка 2 — иконка"
+          description: "Выберите иконку главного экрана."
+          default: "mdi:stove"
+          selector:
+            icon: {}
+
+        h47e_tile02_color:
+          name: "Плитка 2 — цвет иконки"
+          description: "Выберите цвет иконки."
+          default: [0, 229, 229]
+          selector:
+            color_rgb: {}
+
+        h47e_tile02_auto_color:
+          name: "Плитка 2 — цвет по состоянию"
+          description: "Использовать цвет состояния сигнализации или пользовательской кнопки."
+          default: false
+          selector:
+            boolean: {}
 
         h47e_tile02_name:
           name: "Плитка 2 — название"
@@ -151,6 +193,27 @@ blueprint:
                 - label: "Пользовательская кнопка"
                   value: "11"
 
+        h47e_tile03_icon:
+          name: "Плитка 3 — иконка"
+          description: "Выберите иконку главного экрана."
+          default: "mdi:shower-head"
+          selector:
+            icon: {}
+
+        h47e_tile03_color:
+          name: "Плитка 3 — цвет иконки"
+          description: "Выберите цвет иконки."
+          default: [0, 229, 229]
+          selector:
+            color_rgb: {}
+
+        h47e_tile03_auto_color:
+          name: "Плитка 3 — цвет по состоянию"
+          description: "Использовать цвет состояния сигнализации или пользовательской кнопки."
+          default: false
+          selector:
+            boolean: {}
+
         h47e_tile03_name:
           name: "Плитка 3 — название"
           description: "Короткая подпись под иконкой."
@@ -190,6 +253,27 @@ blueprint:
                   value: "10"
                 - label: "Пользовательская кнопка"
                   value: "11"
+
+        h47e_tile04_icon:
+          name: "Плитка 4 — иконка"
+          description: "Выберите иконку главного экрана."
+          default: "mdi:sofa"
+          selector:
+            icon: {}
+
+        h47e_tile04_color:
+          name: "Плитка 4 — цвет иконки"
+          description: "Выберите цвет иконки."
+          default: [0, 229, 229]
+          selector:
+            color_rgb: {}
+
+        h47e_tile04_auto_color:
+          name: "Плитка 4 — цвет по состоянию"
+          description: "Использовать цвет состояния сигнализации или пользовательской кнопки."
+          default: false
+          selector:
+            boolean: {}
 
         h47e_tile04_name:
           name: "Плитка 4 — название"
@@ -231,6 +315,27 @@ blueprint:
                 - label: "Пользовательская кнопка"
                   value: "11"
 
+        h47e_tile05_icon:
+          name: "Плитка 5 — иконка"
+          description: "Выберите иконку главного экрана."
+          default: "mdi:thermometer"
+          selector:
+            icon: {}
+
+        h47e_tile05_color:
+          name: "Плитка 5 — цвет иконки"
+          description: "Выберите цвет иконки."
+          default: [0, 229, 229]
+          selector:
+            color_rgb: {}
+
+        h47e_tile05_auto_color:
+          name: "Плитка 5 — цвет по состоянию"
+          description: "Использовать цвет состояния сигнализации или пользовательской кнопки."
+          default: false
+          selector:
+            boolean: {}
+
         h47e_tile05_name:
           name: "Плитка 5 — название"
           description: "Короткая подпись под иконкой."
@@ -270,6 +375,27 @@ blueprint:
                   value: "10"
                 - label: "Пользовательская кнопка"
                   value: "11"
+
+        h47e_tile06_icon:
+          name: "Плитка 6 — иконка"
+          description: "Выберите иконку главного экрана."
+          default: "mdi:shield-home"
+          selector:
+            icon: {}
+
+        h47e_tile06_color:
+          name: "Плитка 6 — цвет иконки"
+          description: "Выберите цвет иконки."
+          default: [0, 229, 229]
+          selector:
+            color_rgb: {}
+
+        h47e_tile06_auto_color:
+          name: "Плитка 6 — цвет по состоянию"
+          description: "Использовать цвет состояния сигнализации или пользовательской кнопки."
+          default: true
+          selector:
+            boolean: {}
 
         h47e_tile06_name:
           name: "Плитка 6 — название"
@@ -8530,6 +8656,205 @@ actions:
                               page: home_simple
                               id: nav06
                               val: !input h47e_tile06_page
+                            continue_on_error: true
+                          - *delay_boot
+                          - alias: H47E tile 01 appearance
+                            variables:
+                              h47e_icon: !input h47e_tile01_icon
+                              h47e_color: !input h47e_tile01_color
+                              h47e_auto: !input h47e_tile01_auto_color
+                          - action: 'esphome.{{ action_prefix }}_component_text_list'
+                            data:
+                              page: home_simple
+                              id: icon01
+                              txt_list:
+                                - >-
+                                  {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
+                                  {{ special_icons[icon] if icon in special_icons
+                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
+                                    if icon and ("," ~ icon ~ ",") in all_icon_names
+                                    else "\uE299" }}
+                            continue_on_error: true
+                          - *delay_boot
+                          - action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: col01
+                              val: '{{ ((h47e_color[0] // 8) * 2048) + ((h47e_color[1] // 4) * 32) + (h47e_color[2] // 8) }}'
+                            continue_on_error: true
+                          - *delay_boot
+                          - action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: auto01
+                              val: '{{ 1 if h47e_auto else 0 }}'
+                            continue_on_error: true
+                          - *delay_boot
+                          - alias: H47E tile 02 appearance
+                            variables:
+                              h47e_icon: !input h47e_tile02_icon
+                              h47e_color: !input h47e_tile02_color
+                              h47e_auto: !input h47e_tile02_auto_color
+                          - action: 'esphome.{{ action_prefix }}_component_text_list'
+                            data:
+                              page: home_simple
+                              id: icon02
+                              txt_list:
+                                - >-
+                                  {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
+                                  {{ special_icons[icon] if icon in special_icons
+                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
+                                    if icon and ("," ~ icon ~ ",") in all_icon_names
+                                    else "\uE299" }}
+                            continue_on_error: true
+                          - *delay_boot
+                          - action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: col02
+                              val: '{{ ((h47e_color[0] // 8) * 2048) + ((h47e_color[1] // 4) * 32) + (h47e_color[2] // 8) }}'
+                            continue_on_error: true
+                          - *delay_boot
+                          - action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: auto02
+                              val: '{{ 1 if h47e_auto else 0 }}'
+                            continue_on_error: true
+                          - *delay_boot
+                          - alias: H47E tile 03 appearance
+                            variables:
+                              h47e_icon: !input h47e_tile03_icon
+                              h47e_color: !input h47e_tile03_color
+                              h47e_auto: !input h47e_tile03_auto_color
+                          - action: 'esphome.{{ action_prefix }}_component_text_list'
+                            data:
+                              page: home_simple
+                              id: icon03
+                              txt_list:
+                                - >-
+                                  {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
+                                  {{ special_icons[icon] if icon in special_icons
+                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
+                                    if icon and ("," ~ icon ~ ",") in all_icon_names
+                                    else "\uE299" }}
+                            continue_on_error: true
+                          - *delay_boot
+                          - action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: col03
+                              val: '{{ ((h47e_color[0] // 8) * 2048) + ((h47e_color[1] // 4) * 32) + (h47e_color[2] // 8) }}'
+                            continue_on_error: true
+                          - *delay_boot
+                          - action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: auto03
+                              val: '{{ 1 if h47e_auto else 0 }}'
+                            continue_on_error: true
+                          - *delay_boot
+                          - alias: H47E tile 04 appearance
+                            variables:
+                              h47e_icon: !input h47e_tile04_icon
+                              h47e_color: !input h47e_tile04_color
+                              h47e_auto: !input h47e_tile04_auto_color
+                          - action: 'esphome.{{ action_prefix }}_component_text_list'
+                            data:
+                              page: home_simple
+                              id: icon04
+                              txt_list:
+                                - >-
+                                  {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
+                                  {{ special_icons[icon] if icon in special_icons
+                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
+                                    if icon and ("," ~ icon ~ ",") in all_icon_names
+                                    else "\uE299" }}
+                            continue_on_error: true
+                          - *delay_boot
+                          - action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: col04
+                              val: '{{ ((h47e_color[0] // 8) * 2048) + ((h47e_color[1] // 4) * 32) + (h47e_color[2] // 8) }}'
+                            continue_on_error: true
+                          - *delay_boot
+                          - action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: auto04
+                              val: '{{ 1 if h47e_auto else 0 }}'
+                            continue_on_error: true
+                          - *delay_boot
+                          - alias: H47E tile 05 appearance
+                            variables:
+                              h47e_icon: !input h47e_tile05_icon
+                              h47e_color: !input h47e_tile05_color
+                              h47e_auto: !input h47e_tile05_auto_color
+                          - action: 'esphome.{{ action_prefix }}_component_text_list'
+                            data:
+                              page: home_simple
+                              id: icon05
+                              txt_list:
+                                - >-
+                                  {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
+                                  {{ special_icons[icon] if icon in special_icons
+                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
+                                    if icon and ("," ~ icon ~ ",") in all_icon_names
+                                    else "\uE299" }}
+                            continue_on_error: true
+                          - *delay_boot
+                          - action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: col05
+                              val: '{{ ((h47e_color[0] // 8) * 2048) + ((h47e_color[1] // 4) * 32) + (h47e_color[2] // 8) }}'
+                            continue_on_error: true
+                          - *delay_boot
+                          - action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: auto05
+                              val: '{{ 1 if h47e_auto else 0 }}'
+                            continue_on_error: true
+                          - *delay_boot
+                          - alias: H47E tile 06 appearance
+                            variables:
+                              h47e_icon: !input h47e_tile06_icon
+                              h47e_color: !input h47e_tile06_color
+                              h47e_auto: !input h47e_tile06_auto_color
+                          - action: 'esphome.{{ action_prefix }}_component_text_list'
+                            data:
+                              page: home_simple
+                              id: icon06
+                              txt_list:
+                                - >-
+                                  {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
+                                  {{ special_icons[icon] if icon in special_icons
+                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
+                                    if icon and ("," ~ icon ~ ",") in all_icon_names
+                                    else "\uE299" }}
+                            continue_on_error: true
+                          - *delay_boot
+                          - action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: col06
+                              val: '{{ ((h47e_color[0] // 8) * 2048) + ((h47e_color[1] // 4) * 32) + (h47e_color[2] // 8) }}'
+                            continue_on_error: true
+                          - *delay_boot
+                          - action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: auto06
+                              val: '{{ 1 if h47e_auto else 0 }}'
+                            continue_on_error: true
+                          - *delay_boot
+                          - action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: appearance_ok
+                              val: 1
                             continue_on_error: true
                           - *delay_boot
                           - alias: Temperatures appearance

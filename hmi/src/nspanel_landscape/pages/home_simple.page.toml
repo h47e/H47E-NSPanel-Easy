@@ -352,6 +352,7 @@ txt = ""
 txt_maxl = 5
 picc = "picture-0136"
 ycen = 1
+vscope = 1
 
 [[component]]
 name = "icon02"
@@ -369,6 +370,7 @@ txt = ""
 txt_maxl = 5
 picc = "picture-0136"
 ycen = 1
+vscope = 1
 
 [[component]]
 name = "icon03"
@@ -386,6 +388,7 @@ txt = ""
 txt_maxl = 5
 picc = "picture-0136"
 ycen = 1
+vscope = 1
 
 [[component]]
 name = "icon04"
@@ -403,6 +406,7 @@ txt = ""
 txt_maxl = 5
 picc = "picture-0136"
 ycen = 1
+vscope = 1
 
 [[component]]
 name = "icon05"
@@ -420,6 +424,7 @@ txt = ""
 txt_maxl = 5
 picc = "picture-0136"
 ycen = 1
+vscope = 1
 
 [[component]]
 name = "icon06"
@@ -437,6 +442,7 @@ txt = ""
 txt_maxl = 5
 picc = "picture-0136"
 ycen = 1
+vscope = 1
 
 [[component]]
 name = "name01"
@@ -815,3 +821,94 @@ name = "nav_visible"
 type = "variable"
 sta = 0
 val = -1
+
+[[component]]
+name = "auto01"
+type = "variable"
+vscope = 1
+sta = 0
+val = 0
+
+[[component]]
+name = "col01"
+type = "variable"
+vscope = 1
+sta = 0
+val = 1852
+
+[[component]]
+name = "auto02"
+type = "variable"
+vscope = 1
+sta = 0
+val = 0
+
+[[component]]
+name = "col02"
+type = "variable"
+vscope = 1
+sta = 0
+val = 1852
+
+[[component]]
+name = "auto03"
+type = "variable"
+vscope = 1
+sta = 0
+val = 0
+
+[[component]]
+name = "col03"
+type = "variable"
+vscope = 1
+sta = 0
+val = 1852
+
+[[component]]
+name = "auto04"
+type = "variable"
+vscope = 1
+sta = 0
+val = 0
+
+[[component]]
+name = "col04"
+type = "variable"
+vscope = 1
+sta = 0
+val = 1852
+
+[[component]]
+name = "auto05"
+type = "variable"
+vscope = 1
+sta = 0
+val = 0
+
+[[component]]
+name = "col05"
+type = "variable"
+vscope = 1
+sta = 0
+val = 1852
+
+[[component]]
+name = "auto06"
+type = "variable"
+vscope = 1
+sta = 0
+val = 1
+
+[[component]]
+name = "col06"
+type = "variable"
+vscope = 1
+sta = 0
+val = 1852
+
+[[component]]
+name = "appearance_ok"
+type = "variable"
+vscope = 1
+sta = 0
+val = 0
