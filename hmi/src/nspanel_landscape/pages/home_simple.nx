@@ -69,7 +69,7 @@ on tm_sync.timer:
   wifi_icon.pco=home.wifi_icon.pco
   time.txt=home.time.txt
   meridiem.txt=home.meridiem.txt
-  name01.txt="Прихожая"
+  name01.txt="Вход"
   name02.txt="Кухня"
   name03.txt="Душевая"
   name04.txt="Комнаты"

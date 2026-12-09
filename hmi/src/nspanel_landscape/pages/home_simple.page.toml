@@ -447,7 +447,7 @@ pco = "#FFFFFF"
 xcen = 1
 ycen = 1
 isbr = 0
-txt = "Прихожая"
+txt = "Вход"
 txt_maxl = 40
 picc = "picture-0136"
 
