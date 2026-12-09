@@ -10302,7 +10302,12 @@ actions:
                                             {{
                                               (
                                                 (
-                                                  states(entity_id, rounded=true) ~ (
+                                                  (
+                                                    (entity_state | float(0) | round(0) | int | string)
+                                                    if repeat.item.page | default('') == 'entitypage01'
+                                                    and state_attr(entity_id, 'device_class') == 'humidity'
+                                                    else states(entity_id, rounded=true)
+                                                  ) ~ (
                                                     ("" if compact_unit_display else " ") ~ unit_of_measurement
                                                     if unit_of_measurement is string and unit_of_measurement | length > 0
                                                     else ""
