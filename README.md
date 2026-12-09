@@ -541,6 +541,10 @@ git status
 
 ## Дополнительные материалы
 
+- [Фотографии интерфейса](docs/h47e/screenshots/README.md)
+
+- [Аварийное восстановление](docs/h47e/recovery.md)
+
 - [История изменений H47E](CHANGELOG.h47e.md)
 - [Примеры конфигурации](examples/h47e/README.md)
 - [Конфигурация ESPHome](examples/h47e/nswhite.yaml)
