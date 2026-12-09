@@ -14,7 +14,7 @@ blueprint:
 
     This project enables comprehensive configuration of your NSPanel through a Blueprint featuring a user interface.
 
-  source_url: https://raw.githubusercontent.com/edwardtfn/NSPanel-Easy/refs/tags/latest/nspanel_easy_blueprint.yaml
+  source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/minimal-1.5/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
     min_version: 2026.11.0
@@ -36,6 +36,55 @@ blueprint:
               model: NSPanel_HA_Blueprint
             - integration: esphome
               model: Wall_Display
+
+    h47e_home_settings:
+      name: H47E — Главный экран
+      icon: mdi:view-dashboard
+      collapsed: false
+      input:
+
+        h47e_tile01_name:
+          name: "Плитка 1 — название"
+          description: "Короткая подпись под иконкой."
+          default: "Вход"
+          selector:
+            text: {}
+
+        h47e_tile02_name:
+          name: "Плитка 2 — название"
+          description: "Короткая подпись под иконкой."
+          default: "Кухня"
+          selector:
+            text: {}
+
+        h47e_tile03_name:
+          name: "Плитка 3 — название"
+          description: "Короткая подпись под иконкой."
+          default: "Душевая"
+          selector:
+            text: {}
+
+        h47e_tile04_name:
+          name: "Плитка 4 — название"
+          description: "Короткая подпись под иконкой."
+          default: "Комнаты"
+          selector:
+            text: {}
+
+        h47e_tile05_name:
+          name: "Плитка 5 — название"
+          description: "Короткая подпись под иконкой."
+          default: "Климат"
+          selector:
+            text: {}
+
+        h47e_tile06_name:
+          name: "Плитка 6 — название"
+          description: "Короткая подпись под иконкой."
+          default: "Охрана"
+          selector:
+            text: {}
+
     localization:
       name: Localization
       icon: mdi:earth
@@ -9014,21 +9063,25 @@ actions:
                               - *delay_boot
                           # Names of the tiles of the simple home page (#339): the button's title, or the entity's name.
                           # The panel wraps them on two lines, as the names of the buttons on the button pages.
-                          - alias: Simple home page - Tile names
-                            action: 'esphome.{{ action_prefix }}_component_text_list'
+                          - alias: H47E home tile names
+                            variables:
+                              h47e_name01: !input h47e_tile01_name
+                              h47e_name02: !input h47e_tile02_name
+                              h47e_name03: !input h47e_tile03_name
+                              h47e_name04: !input h47e_tile04_name
+                              h47e_name05: !input h47e_tile05_name
+                              h47e_name06: !input h47e_tile06_name
+                          - action: 'esphome.{{ action_prefix }}_component_text_list'
                             data:
                               page: mem
                               id: home_simple_names
-                              txt_list: >-
-                                {%- set ns = namespace(names=[]) -%}
-                                {%- for button in home_page.custom_buttons[:6] -%}
-                                  {%- set entity = button.entity if button.entity is string else "" -%}
-                                  {%- set title = button.name if button.name is string and button.name | length > 0
-                                      else (state_attr(entity, "friendly_name") | default(entity, true)
-                                            if "." in entity and states[entity] is not none else "") -%}
-                                  {%- set ns.names = ns.names + [title | string] -%}
-                                {%- endfor -%}
-                                {{ ns.names }}
+                              txt_list:
+                                - '{{ h47e_name01 | string }}'
+                                - '{{ h47e_name02 | string }}'
+                                - '{{ h47e_name03 | string }}'
+                                - '{{ h47e_name04 | string }}'
+                                - '{{ h47e_name05 | string }}'
+                                - '{{ h47e_name06 | string }}'
                             continue_on_error: true
                           - *delay_boot
                           - alias: Temperatures appearance
