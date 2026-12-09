@@ -381,3 +381,22 @@ on swipe.up:
 on swipestore.timer:
   swipex=tch0
   swipey=tch1
+
+
+on hot_weather.down:
+  click_timer.en=0
+  short_click_tm.en=0
+  click_comp.txt=""
+  dim=brightness
+
+on hot_weather.up:
+  click_timer.en=0
+  short_click_tm.en=0
+  click_comp.txt=""
+  if(api==1)
+  {
+    page weather01
+  }else
+  {
+    call report_api_unavailable
+  }
