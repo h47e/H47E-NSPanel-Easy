@@ -1,0 +1,52 @@
+---
+debug:
+  update_interval: 60s
+
+sensor:
+  - platform: wifi_signal
+    name: Wi-Fi RSSI
+    id: h47e_wifi_rssi
+    update_interval: 60s
+    entity_category: diagnostic
+
+  - platform: copy
+    source_id: h47e_wifi_rssi
+    name: Wi-Fi Signal
+    id: h47e_wifi_quality
+    filters:
+      - lambda: return min(max(2.0f * (x + 100.0f), 0.0f), 100.0f);
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    device_class: ""
+    entity_category: diagnostic
+
+  - platform: uptime
+    name: Uptime
+    id: h47e_uptime
+    update_interval: 60s
+    entity_category: diagnostic
+
+  - platform: debug
+    free:
+      name: Free Heap
+      entity_category: diagnostic
+
+    block:
+      name: Largest Free Block
+      entity_category: diagnostic
+
+    loop_time:
+      name: Loop Time
+      entity_category: diagnostic
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: IP Address
+      entity_category: diagnostic
+
+  - platform: debug
+    reset_reason:
+      name: Reset Reason
+      entity_category: diagnostic
+...
