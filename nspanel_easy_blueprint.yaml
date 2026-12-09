@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.0.5)"
+  name: "H47E NSPanel — Умный дом (9.0.7)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.0.5\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.0.7\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/minimal-1.5/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -746,7 +746,7 @@ blueprint:
                   value: '4'
                 - label: 48px
                   value: '5'
-                - label: 72px
+                - label: 60px
                   value: '6'
         home_indoor_temp_visible:
           name: "Главный экран — Показывать температуру дома"
@@ -5507,11 +5507,11 @@ blueprint:
             select:
               multiple: false
               options:
-                - label: "72px (по умолчанию)"
+                - label: "60px (по умолчанию)"
                   value: '6'
                 - label: 112px
                   value: '11'
-                - label: 188px
+                - label: 152px
                   value: '12'
         screensaver_display_time_font_color:
           name: "Заставка — Цвет часов"
