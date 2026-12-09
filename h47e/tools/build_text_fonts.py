@@ -24,6 +24,11 @@ FONTS = [
     (1, 18, "Medium"),
     (2, 22, "Regular"),
     (3, 26, "Medium"),
+    (4, 36, "Regular"),
+    (5, 48, "Medium"),
+    (6, 72, "Medium"),
+    (11, 112, "Light"),
+    (12, 188, "Light"),
 ]
 
 CHARACTERS = (
@@ -87,7 +92,7 @@ with tempfile.TemporaryDirectory(prefix="h47e-inter-") as tmp:
 
         assert typeface.is_file(), typeface
 
-        name = f"Inter{style}{height}"
+        name = f"H47EInter{style}{height}"
 
         print(f"\n===== {name} =====", flush=True)
 
@@ -98,7 +103,10 @@ with tempfile.TemporaryDirectory(prefix="h47e-inter-") as tmp:
             str(typeface),
             str(height),
             "--name", name,
-            "--characters", CHARACTERS
+            "--characters",
+            "20-7e,a0-bf,400-45f"
+            if slot in (11, 12)
+            else CHARACTERS
         ], check=True)
 
         zi = stage / "fonts" / f"{name}.zi"
