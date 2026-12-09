@@ -26,8 +26,8 @@ on home_simple.load:
   sendme
 
 on tm_sync.timer:
-  // H47E Performance 9.1.1
-  tm_sync.tim=1000
+  // H47E Performance 9.1.2
+  tm_sync.tim=500
   // The tiles follow the custom buttons shown on home, also when one changes while this page is open
   sys0=0
   if(nav01.val>0)

@@ -13,7 +13,7 @@ pic = "picture-0136"
 [[component]]
 name = "tm_sync"
 type = "timer"
-tim = 1000
+tim = 500
 en = 0
 
 [[component]]
@@ -25,7 +25,7 @@ en = 0
 [[component]]
 name = "short_click_tm"
 type = "timer"
-tim = 100
+tim = 50
 en = 0
 
 [[component]]
