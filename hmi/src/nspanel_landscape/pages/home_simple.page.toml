@@ -767,3 +767,51 @@ x = 14
 y = 34
 w = 222
 h = 100
+
+[[component]]
+name = "nav01"
+type = "variable"
+vscope = 1
+sta = 0
+val = 4
+
+[[component]]
+name = "nav02"
+type = "variable"
+vscope = 1
+sta = 0
+val = 1
+
+[[component]]
+name = "nav03"
+type = "variable"
+vscope = 1
+sta = 0
+val = 2
+
+[[component]]
+name = "nav04"
+type = "variable"
+vscope = 1
+sta = 0
+val = 3
+
+[[component]]
+name = "nav05"
+type = "variable"
+vscope = 1
+sta = 0
+val = 5
+
+[[component]]
+name = "nav06"
+type = "variable"
+vscope = 1
+sta = 0
+val = 10
+
+[[component]]
+name = "nav_visible"
+type = "variable"
+sta = 0
+val = -1

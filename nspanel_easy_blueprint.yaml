@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.0.2)"
+  name: "H47E NSPanel — Умный дом (9.0.3)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.0.2\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.0.3\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/minimal-1.5/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -38,12 +38,78 @@ blueprint:
       collapsed: false
       input:
 
+        h47e_tile01_page:
+          name: "Плитка 1 — действие"
+          description: "Выберите назначение плитки."
+          default: "4"
+          selector:
+            select:
+              multiple: false
+              options:
+                - label: "Скрыть плитку"
+                  value: "0"
+                - label: "Страница устройств 1"
+                  value: "1"
+                - label: "Страница устройств 2"
+                  value: "2"
+                - label: "Страница устройств 3"
+                  value: "3"
+                - label: "Страница устройств 4"
+                  value: "4"
+                - label: "Страница датчиков 1"
+                  value: "5"
+                - label: "Страница датчиков 2"
+                  value: "6"
+                - label: "Страница датчиков 3"
+                  value: "7"
+                - label: "Страница датчиков 4"
+                  value: "8"
+                - label: "Прогноз погоды"
+                  value: "9"
+                - label: "Охрана"
+                  value: "10"
+                - label: "Пользовательская кнопка"
+                  value: "11"
+
         h47e_tile01_name:
           name: "Плитка 1 — название"
           description: "Короткая подпись под иконкой."
           default: "Вход"
           selector:
             text: {}
+
+        h47e_tile02_page:
+          name: "Плитка 2 — действие"
+          description: "Выберите назначение плитки."
+          default: "1"
+          selector:
+            select:
+              multiple: false
+              options:
+                - label: "Скрыть плитку"
+                  value: "0"
+                - label: "Страница устройств 1"
+                  value: "1"
+                - label: "Страница устройств 2"
+                  value: "2"
+                - label: "Страница устройств 3"
+                  value: "3"
+                - label: "Страница устройств 4"
+                  value: "4"
+                - label: "Страница датчиков 1"
+                  value: "5"
+                - label: "Страница датчиков 2"
+                  value: "6"
+                - label: "Страница датчиков 3"
+                  value: "7"
+                - label: "Страница датчиков 4"
+                  value: "8"
+                - label: "Прогноз погоды"
+                  value: "9"
+                - label: "Охрана"
+                  value: "10"
+                - label: "Пользовательская кнопка"
+                  value: "11"
 
         h47e_tile02_name:
           name: "Плитка 2 — название"
@@ -52,12 +118,78 @@ blueprint:
           selector:
             text: {}
 
+        h47e_tile03_page:
+          name: "Плитка 3 — действие"
+          description: "Выберите назначение плитки."
+          default: "2"
+          selector:
+            select:
+              multiple: false
+              options:
+                - label: "Скрыть плитку"
+                  value: "0"
+                - label: "Страница устройств 1"
+                  value: "1"
+                - label: "Страница устройств 2"
+                  value: "2"
+                - label: "Страница устройств 3"
+                  value: "3"
+                - label: "Страница устройств 4"
+                  value: "4"
+                - label: "Страница датчиков 1"
+                  value: "5"
+                - label: "Страница датчиков 2"
+                  value: "6"
+                - label: "Страница датчиков 3"
+                  value: "7"
+                - label: "Страница датчиков 4"
+                  value: "8"
+                - label: "Прогноз погоды"
+                  value: "9"
+                - label: "Охрана"
+                  value: "10"
+                - label: "Пользовательская кнопка"
+                  value: "11"
+
         h47e_tile03_name:
           name: "Плитка 3 — название"
           description: "Короткая подпись под иконкой."
           default: "Душевая"
           selector:
             text: {}
+
+        h47e_tile04_page:
+          name: "Плитка 4 — действие"
+          description: "Выберите назначение плитки."
+          default: "3"
+          selector:
+            select:
+              multiple: false
+              options:
+                - label: "Скрыть плитку"
+                  value: "0"
+                - label: "Страница устройств 1"
+                  value: "1"
+                - label: "Страница устройств 2"
+                  value: "2"
+                - label: "Страница устройств 3"
+                  value: "3"
+                - label: "Страница устройств 4"
+                  value: "4"
+                - label: "Страница датчиков 1"
+                  value: "5"
+                - label: "Страница датчиков 2"
+                  value: "6"
+                - label: "Страница датчиков 3"
+                  value: "7"
+                - label: "Страница датчиков 4"
+                  value: "8"
+                - label: "Прогноз погоды"
+                  value: "9"
+                - label: "Охрана"
+                  value: "10"
+                - label: "Пользовательская кнопка"
+                  value: "11"
 
         h47e_tile04_name:
           name: "Плитка 4 — название"
@@ -66,12 +198,78 @@ blueprint:
           selector:
             text: {}
 
+        h47e_tile05_page:
+          name: "Плитка 5 — действие"
+          description: "Выберите назначение плитки."
+          default: "5"
+          selector:
+            select:
+              multiple: false
+              options:
+                - label: "Скрыть плитку"
+                  value: "0"
+                - label: "Страница устройств 1"
+                  value: "1"
+                - label: "Страница устройств 2"
+                  value: "2"
+                - label: "Страница устройств 3"
+                  value: "3"
+                - label: "Страница устройств 4"
+                  value: "4"
+                - label: "Страница датчиков 1"
+                  value: "5"
+                - label: "Страница датчиков 2"
+                  value: "6"
+                - label: "Страница датчиков 3"
+                  value: "7"
+                - label: "Страница датчиков 4"
+                  value: "8"
+                - label: "Прогноз погоды"
+                  value: "9"
+                - label: "Охрана"
+                  value: "10"
+                - label: "Пользовательская кнопка"
+                  value: "11"
+
         h47e_tile05_name:
           name: "Плитка 5 — название"
           description: "Короткая подпись под иконкой."
           default: "Климат"
           selector:
             text: {}
+
+        h47e_tile06_page:
+          name: "Плитка 6 — действие"
+          description: "Выберите назначение плитки."
+          default: "10"
+          selector:
+            select:
+              multiple: false
+              options:
+                - label: "Скрыть плитку"
+                  value: "0"
+                - label: "Страница устройств 1"
+                  value: "1"
+                - label: "Страница устройств 2"
+                  value: "2"
+                - label: "Страница устройств 3"
+                  value: "3"
+                - label: "Страница устройств 4"
+                  value: "4"
+                - label: "Страница датчиков 1"
+                  value: "5"
+                - label: "Страница датчиков 2"
+                  value: "6"
+                - label: "Страница датчиков 3"
+                  value: "7"
+                - label: "Страница датчиков 4"
+                  value: "8"
+                - label: "Прогноз погоды"
+                  value: "9"
+                - label: "Охрана"
+                  value: "10"
+                - label: "Пользовательская кнопка"
+                  value: "11"
 
         h47e_tile06_name:
           name: "Плитка 6 — название"
@@ -8284,6 +8482,54 @@ actions:
                                 - '{{ h47e_name04 | string }}'
                                 - '{{ h47e_name05 | string }}'
                                 - '{{ h47e_name06 | string }}'
+                            continue_on_error: true
+                          - *delay_boot
+                          - alias: H47E tile 01 navigation
+                            action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: nav01
+                              val: !input h47e_tile01_page
+                            continue_on_error: true
+                          - *delay_boot
+                          - alias: H47E tile 02 navigation
+                            action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: nav02
+                              val: !input h47e_tile02_page
+                            continue_on_error: true
+                          - *delay_boot
+                          - alias: H47E tile 03 navigation
+                            action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: nav03
+                              val: !input h47e_tile03_page
+                            continue_on_error: true
+                          - *delay_boot
+                          - alias: H47E tile 04 navigation
+                            action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: nav04
+                              val: !input h47e_tile04_page
+                            continue_on_error: true
+                          - *delay_boot
+                          - alias: H47E tile 05 navigation
+                            action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: nav05
+                              val: !input h47e_tile05_page
+                            continue_on_error: true
+                          - *delay_boot
+                          - alias: H47E tile 06 navigation
+                            action: 'esphome.{{ action_prefix }}_component_val'
+                            data:
+                              page: home_simple
+                              id: nav06
+                              val: !input h47e_tile06_page
                             continue_on_error: true
                           - *delay_boot
                           - alias: Temperatures appearance

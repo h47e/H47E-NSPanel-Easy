@@ -20,6 +20,7 @@ on home_simple.load:
   // A tile for each custom button shown on home (bits 7 to 12 of vis_home, as on home), followed by tm_sync
   vis_shown.val=-1
   // The page shows copies of home's global components: first copy right away, then every second
+  nav_visible.val=-1
   tm_sync.tim=50
   tm_sync.en=1
   sendme
@@ -27,22 +28,111 @@ on home_simple.load:
 on tm_sync.timer:
   tm_sync.tim=1000
   // The tiles follow the custom buttons shown on home, also when one changes while this page is open
-  if(vis_shown.val!=vis_home)
+  sys0=0
+  if(nav01.val>0)
   {
-    vis_shown.val=vis_home
-    sys0=vis_home/128
-    for(sys1=0;sys1<6;sys1++)
+    sys0=sys0+1
+  }
+  if(nav02.val>0)
+  {
+    sys0=sys0+2
+  }
+  if(nav03.val>0)
+  {
+    sys0=sys0+4
+  }
+  if(nav04.val>0)
+  {
+    sys0=sys0+8
+  }
+  if(nav05.val>0)
+  {
+    sys0=sys0+16
+  }
+  if(nav06.val>0)
+  {
+    sys0=sys0+32
+  }
+  if(nav_visible.val!=sys0)
+  {
+    nav_visible.val=sys0
+    if(nav01.val==0)
     {
-      sys2=sys0%2
-      sys0=sys0/2
-      sys3=sys1+20
-      vis b[sys3],1
-      sys3=sys1+26
-      vis b[sys3],1
-      sys3=sys1+32
-      vis b[sys3],1
-      sys3=sys1+38
-      vis b[sys3],1
+      vis tile01,0
+      vis icon01,0
+      vis name01,0
+      vis hot01,0
+    }else
+    {
+      vis tile01,1
+      vis icon01,1
+      vis name01,1
+      vis hot01,1
+    }
+    if(nav02.val==0)
+    {
+      vis tile02,0
+      vis icon02,0
+      vis name02,0
+      vis hot02,0
+    }else
+    {
+      vis tile02,1
+      vis icon02,1
+      vis name02,1
+      vis hot02,1
+    }
+    if(nav03.val==0)
+    {
+      vis tile03,0
+      vis icon03,0
+      vis name03,0
+      vis hot03,0
+    }else
+    {
+      vis tile03,1
+      vis icon03,1
+      vis name03,1
+      vis hot03,1
+    }
+    if(nav04.val==0)
+    {
+      vis tile04,0
+      vis icon04,0
+      vis name04,0
+      vis hot04,0
+    }else
+    {
+      vis tile04,1
+      vis icon04,1
+      vis name04,1
+      vis hot04,1
+    }
+    if(nav05.val==0)
+    {
+      vis tile05,0
+      vis icon05,0
+      vis name05,0
+      vis hot05,0
+    }else
+    {
+      vis tile05,1
+      vis icon05,1
+      vis name05,1
+      vis hot05,1
+    }
+    if(nav06.val==0)
+    {
+      vis tile06,0
+      vis icon06,0
+      vis name06,0
+      vis hot06,0
+    }else
+    {
+      vis tile06,1
+      vis icon06,1
+      vis name06,1
+      vis hot06,1
     }
   }
   chip_relay1.txt=home.chip_relay1.txt
@@ -120,19 +210,67 @@ on hot01.down:
   click_timer.en=0
   short_click_tm.en=0
   click_comp.txt=""
+  if(nav01.val==10)
+  {
+    click_comp.txt="button07"
+    click_timer.en=1
+  }else if(nav01.val==11)
+  {
+    click_comp.txt="button01"
+    click_timer.en=1
+  }
 
 on hot01.up:
   click_timer.en=0
   short_click_tm.en=0
-  click_comp.txt=""
   if(api==1)
   {
-    if(is_buttonpage04>=1)
+    if(nav01.val==10||nav01.val==11)
     {
-      page buttonpage04
+      short_click_tm.en=1
+    }else
+    {
+      click_comp.txt=""
+      if(nav01.val==1&&is_buttonpage01>=1)
+      {
+        page buttonpage01
+      }
+      if(nav01.val==2&&is_buttonpage02>=1)
+      {
+        page buttonpage02
+      }
+      if(nav01.val==3&&is_buttonpage03>=1)
+      {
+        page buttonpage03
+      }
+      if(nav01.val==4&&is_buttonpage04>=1)
+      {
+        page buttonpage04
+      }
+      if(nav01.val==5&&is_entitypage01>=1)
+      {
+        page entitypage01
+      }
+      if(nav01.val==6&&is_entitypage02>=1)
+      {
+        page entitypage02
+      }
+      if(nav01.val==7&&is_entitypage03>=1)
+      {
+        page entitypage03
+      }
+      if(nav01.val==8&&is_entitypage04>=1)
+      {
+        page entitypage04
+      }
+      if(nav01.val==9)
+      {
+        page weather01
+      }
     }
   }else
   {
+    click_comp.txt=""
     call report_api_unavailable
   }
 
@@ -140,19 +278,67 @@ on hot02.down:
   click_timer.en=0
   short_click_tm.en=0
   click_comp.txt=""
+  if(nav02.val==10)
+  {
+    click_comp.txt="button07"
+    click_timer.en=1
+  }else if(nav02.val==11)
+  {
+    click_comp.txt="button02"
+    click_timer.en=1
+  }
 
 on hot02.up:
   click_timer.en=0
   short_click_tm.en=0
-  click_comp.txt=""
   if(api==1)
   {
-    if(is_buttonpage01>=1)
+    if(nav02.val==10||nav02.val==11)
     {
-      page buttonpage01
+      short_click_tm.en=1
+    }else
+    {
+      click_comp.txt=""
+      if(nav02.val==1&&is_buttonpage01>=1)
+      {
+        page buttonpage01
+      }
+      if(nav02.val==2&&is_buttonpage02>=1)
+      {
+        page buttonpage02
+      }
+      if(nav02.val==3&&is_buttonpage03>=1)
+      {
+        page buttonpage03
+      }
+      if(nav02.val==4&&is_buttonpage04>=1)
+      {
+        page buttonpage04
+      }
+      if(nav02.val==5&&is_entitypage01>=1)
+      {
+        page entitypage01
+      }
+      if(nav02.val==6&&is_entitypage02>=1)
+      {
+        page entitypage02
+      }
+      if(nav02.val==7&&is_entitypage03>=1)
+      {
+        page entitypage03
+      }
+      if(nav02.val==8&&is_entitypage04>=1)
+      {
+        page entitypage04
+      }
+      if(nav02.val==9)
+      {
+        page weather01
+      }
     }
   }else
   {
+    click_comp.txt=""
     call report_api_unavailable
   }
 
@@ -160,19 +346,67 @@ on hot03.down:
   click_timer.en=0
   short_click_tm.en=0
   click_comp.txt=""
+  if(nav03.val==10)
+  {
+    click_comp.txt="button07"
+    click_timer.en=1
+  }else if(nav03.val==11)
+  {
+    click_comp.txt="button03"
+    click_timer.en=1
+  }
 
 on hot03.up:
   click_timer.en=0
   short_click_tm.en=0
-  click_comp.txt=""
   if(api==1)
   {
-    if(is_buttonpage02>=1)
+    if(nav03.val==10||nav03.val==11)
     {
-      page buttonpage02
+      short_click_tm.en=1
+    }else
+    {
+      click_comp.txt=""
+      if(nav03.val==1&&is_buttonpage01>=1)
+      {
+        page buttonpage01
+      }
+      if(nav03.val==2&&is_buttonpage02>=1)
+      {
+        page buttonpage02
+      }
+      if(nav03.val==3&&is_buttonpage03>=1)
+      {
+        page buttonpage03
+      }
+      if(nav03.val==4&&is_buttonpage04>=1)
+      {
+        page buttonpage04
+      }
+      if(nav03.val==5&&is_entitypage01>=1)
+      {
+        page entitypage01
+      }
+      if(nav03.val==6&&is_entitypage02>=1)
+      {
+        page entitypage02
+      }
+      if(nav03.val==7&&is_entitypage03>=1)
+      {
+        page entitypage03
+      }
+      if(nav03.val==8&&is_entitypage04>=1)
+      {
+        page entitypage04
+      }
+      if(nav03.val==9)
+      {
+        page weather01
+      }
     }
   }else
   {
+    click_comp.txt=""
     call report_api_unavailable
   }
 
@@ -180,19 +414,67 @@ on hot04.down:
   click_timer.en=0
   short_click_tm.en=0
   click_comp.txt=""
+  if(nav04.val==10)
+  {
+    click_comp.txt="button07"
+    click_timer.en=1
+  }else if(nav04.val==11)
+  {
+    click_comp.txt="button04"
+    click_timer.en=1
+  }
 
 on hot04.up:
   click_timer.en=0
   short_click_tm.en=0
-  click_comp.txt=""
   if(api==1)
   {
-    if(is_buttonpage03>=1)
+    if(nav04.val==10||nav04.val==11)
     {
-      page buttonpage03
+      short_click_tm.en=1
+    }else
+    {
+      click_comp.txt=""
+      if(nav04.val==1&&is_buttonpage01>=1)
+      {
+        page buttonpage01
+      }
+      if(nav04.val==2&&is_buttonpage02>=1)
+      {
+        page buttonpage02
+      }
+      if(nav04.val==3&&is_buttonpage03>=1)
+      {
+        page buttonpage03
+      }
+      if(nav04.val==4&&is_buttonpage04>=1)
+      {
+        page buttonpage04
+      }
+      if(nav04.val==5&&is_entitypage01>=1)
+      {
+        page entitypage01
+      }
+      if(nav04.val==6&&is_entitypage02>=1)
+      {
+        page entitypage02
+      }
+      if(nav04.val==7&&is_entitypage03>=1)
+      {
+        page entitypage03
+      }
+      if(nav04.val==8&&is_entitypage04>=1)
+      {
+        page entitypage04
+      }
+      if(nav04.val==9)
+      {
+        page weather01
+      }
     }
   }else
   {
+    click_comp.txt=""
     call report_api_unavailable
   }
 
@@ -200,30 +482,137 @@ on hot05.down:
   click_timer.en=0
   short_click_tm.en=0
   click_comp.txt=""
+  if(nav05.val==10)
+  {
+    click_comp.txt="button07"
+    click_timer.en=1
+  }else if(nav05.val==11)
+  {
+    click_comp.txt="button05"
+    click_timer.en=1
+  }
 
 on hot05.up:
   click_timer.en=0
   short_click_tm.en=0
-  click_comp.txt=""
   if(api==1)
   {
-    if(is_entitypage01>=1)
+    if(nav05.val==10||nav05.val==11)
     {
-      page entitypage01
+      short_click_tm.en=1
+    }else
+    {
+      click_comp.txt=""
+      if(nav05.val==1&&is_buttonpage01>=1)
+      {
+        page buttonpage01
+      }
+      if(nav05.val==2&&is_buttonpage02>=1)
+      {
+        page buttonpage02
+      }
+      if(nav05.val==3&&is_buttonpage03>=1)
+      {
+        page buttonpage03
+      }
+      if(nav05.val==4&&is_buttonpage04>=1)
+      {
+        page buttonpage04
+      }
+      if(nav05.val==5&&is_entitypage01>=1)
+      {
+        page entitypage01
+      }
+      if(nav05.val==6&&is_entitypage02>=1)
+      {
+        page entitypage02
+      }
+      if(nav05.val==7&&is_entitypage03>=1)
+      {
+        page entitypage03
+      }
+      if(nav05.val==8&&is_entitypage04>=1)
+      {
+        page entitypage04
+      }
+      if(nav05.val==9)
+      {
+        page weather01
+      }
     }
   }else
   {
+    click_comp.txt=""
     call report_api_unavailable
   }
 
 on hot06.down:
+  click_timer.en=0
   short_click_tm.en=0
-  click_comp.txt="button07"
-  click_timer.en=1
+  click_comp.txt=""
+  if(nav06.val==10)
+  {
+    click_comp.txt="button07"
+    click_timer.en=1
+  }else if(nav06.val==11)
+  {
+    click_comp.txt="button06"
+    click_timer.en=1
+  }
 
 on hot06.up:
   click_timer.en=0
-  short_click_tm.en=1
+  short_click_tm.en=0
+  if(api==1)
+  {
+    if(nav06.val==10||nav06.val==11)
+    {
+      short_click_tm.en=1
+    }else
+    {
+      click_comp.txt=""
+      if(nav06.val==1&&is_buttonpage01>=1)
+      {
+        page buttonpage01
+      }
+      if(nav06.val==2&&is_buttonpage02>=1)
+      {
+        page buttonpage02
+      }
+      if(nav06.val==3&&is_buttonpage03>=1)
+      {
+        page buttonpage03
+      }
+      if(nav06.val==4&&is_buttonpage04>=1)
+      {
+        page buttonpage04
+      }
+      if(nav06.val==5&&is_entitypage01>=1)
+      {
+        page entitypage01
+      }
+      if(nav06.val==6&&is_entitypage02>=1)
+      {
+        page entitypage02
+      }
+      if(nav06.val==7&&is_entitypage03>=1)
+      {
+        page entitypage03
+      }
+      if(nav06.val==8&&is_entitypage04>=1)
+      {
+        page entitypage04
+      }
+      if(nav06.val==9)
+      {
+        page weather01
+      }
+    }
+  }else
+  {
+    click_comp.txt=""
+    call report_api_unavailable
+  }
 
 on click_timer.timer:
   short_click_tm.en=0
