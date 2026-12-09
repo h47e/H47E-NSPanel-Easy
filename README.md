@@ -539,6 +539,13 @@ git status
 - Проверку резервного восстановления.
 - Проверку журналов ошибок.
 
+## Дополнительные материалы
+
+- [История изменений H47E](CHANGELOG.h47e.md)
+- [Примеры конфигурации](examples/h47e/README.md)
+- [Конфигурация ESPHome](examples/h47e/nswhite.yaml)
+- [Сценарии освещения](examples/h47e/lighting_scripts.yaml)
+
 ## Авторы
 
 H47E NSPanel Easy основан на проекте NSPanel Easy.
