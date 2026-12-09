@@ -433,3 +433,90 @@ picc = "picture-0000"
 pco = "#e7e7e7"
 txt = ""
 txt_maxl = 40
+
+[[component]]
+name = "rgb01"
+type = "picture"
+sendkey = 3
+x = 86
+y = 110
+w = 40
+h = 40
+pic = "picture-0152"
+
+
+[[component]]
+name = "rgb02"
+type = "picture"
+sendkey = 3
+x = 86
+y = 160
+w = 40
+h = 40
+pic = "picture-0153"
+
+
+[[component]]
+name = "rgb03"
+type = "picture"
+sendkey = 3
+x = 86
+y = 210
+w = 40
+h = 40
+pic = "picture-0154"
+
+
+[[component]]
+name = "rgb04"
+type = "picture"
+sendkey = 3
+x = 86
+y = 260
+w = 40
+h = 40
+pic = "picture-0155"
+
+
+[[component]]
+name = "rgb05"
+type = "picture"
+sendkey = 3
+x = 354
+y = 110
+w = 40
+h = 40
+pic = "picture-0156"
+
+
+[[component]]
+name = "rgb06"
+type = "picture"
+sendkey = 3
+x = 354
+y = 160
+w = 40
+h = 40
+pic = "picture-0157"
+
+
+[[component]]
+name = "rgb07"
+type = "picture"
+sendkey = 3
+x = 354
+y = 210
+w = 40
+h = 40
+pic = "picture-0158"
+
+
+[[component]]
+name = "rgb08"
+type = "picture"
+sendkey = 3
+x = 354
+y = 260
+w = 40
+h = 40
+pic = "picture-0159"

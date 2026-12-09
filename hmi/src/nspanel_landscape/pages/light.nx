@@ -18,6 +18,14 @@ on light.load:
   vis temp_value_2,0
   vis color_button,0
   vis colorwheel,0
+  vis rgb01,0
+  vis rgb02,0
+  vis rgb03,0
+  vis rgb04,0
+  vis rgb05,0
+  vis rgb06,0
+  vis rgb07,0
+  vis rgb08,0
   vis effect_button,0
   // vis power_button,0 // Light always have on/off
   light_value.pco=color_pco_main
@@ -263,6 +271,14 @@ on light_button.down:
   // Hide color controls
   color_button.val=0
   vis colorwheel,0
+  vis rgb01,0
+  vis rgb02,0
+  vis rgb03,0
+  vis rgb04,0
+  vis rgb05,0
+  vis rgb06,0
+  vis rgb07,0
+  vis rgb08,0
 
 on temp_button.down:
   sys0=light_features_mask&16
@@ -293,6 +309,14 @@ on temp_button.down:
     // Hide color controls
     color_button.val=0
     vis colorwheel,0
+    vis rgb01,0
+    vis rgb02,0
+    vis rgb03,0
+    vis rgb04,0
+    vis rgb05,0
+    vis rgb06,0
+    vis rgb07,0
+    vis rgb08,0
   }
 
 on color_button.down:
@@ -307,6 +331,14 @@ on color_button.down:
   // Hide color controls
   color_button.val=1
   vis colorwheel,1
+  vis rgb01,1
+  vis rgb02,1
+  vis rgb03,1
+  vis rgb04,1
+  vis rgb05,1
+  vis rgb06,1
+  vis rgb07,1
+  vis rgb08,1
 
 on sub_calc.down:
   // Field/ring calculation subroutine. Reads sya0, sya1 (relative coords).
@@ -563,6 +595,14 @@ on features.timer:
       {
         color_button.val=1
         vis colorwheel,1
+        vis rgb01,1
+        vis rgb02,1
+        vis rgb03,1
+        vis rgb04,1
+        vis rgb05,1
+        vis rgb06,1
+        vis rgb07,1
+        vis rgb08,1
       }
     }
     sys0=light_features_mask&8
@@ -575,5 +615,140 @@ on features.timer:
     {
       // The temperature button sets the light to white (see temp_button)
       vis temp_button,1
+    }
+  }
+
+on rgb01.up:
+  if(api==1)
+  {
+    if(color_button.val==1)
+    {
+      tm_poll.en=0
+      va_active.val=0
+      r.val=255
+      g.val=0
+      b.val=0
+      click rgb888to565,0
+      cirs 355,78,24,rgb565.val
+      click sub_send,1
+    }
+  }
+
+
+on rgb02.up:
+  if(api==1)
+  {
+    if(color_button.val==1)
+    {
+      tm_poll.en=0
+      va_active.val=0
+      r.val=255
+      g.val=128
+      b.val=0
+      click rgb888to565,0
+      cirs 355,78,24,rgb565.val
+      click sub_send,1
+    }
+  }
+
+
+on rgb03.up:
+  if(api==1)
+  {
+    if(color_button.val==1)
+    {
+      tm_poll.en=0
+      va_active.val=0
+      r.val=255
+      g.val=255
+      b.val=0
+      click rgb888to565,0
+      cirs 355,78,24,rgb565.val
+      click sub_send,1
+    }
+  }
+
+
+on rgb04.up:
+  if(api==1)
+  {
+    if(color_button.val==1)
+    {
+      tm_poll.en=0
+      va_active.val=0
+      r.val=0
+      g.val=255
+      b.val=0
+      click rgb888to565,0
+      cirs 355,78,24,rgb565.val
+      click sub_send,1
+    }
+  }
+
+
+on rgb05.up:
+  if(api==1)
+  {
+    if(color_button.val==1)
+    {
+      tm_poll.en=0
+      va_active.val=0
+      r.val=0
+      g.val=255
+      b.val=255
+      click rgb888to565,0
+      cirs 355,78,24,rgb565.val
+      click sub_send,1
+    }
+  }
+
+
+on rgb06.up:
+  if(api==1)
+  {
+    if(color_button.val==1)
+    {
+      tm_poll.en=0
+      va_active.val=0
+      r.val=0
+      g.val=102
+      b.val=255
+      click rgb888to565,0
+      cirs 355,78,24,rgb565.val
+      click sub_send,1
+    }
+  }
+
+
+on rgb07.up:
+  if(api==1)
+  {
+    if(color_button.val==1)
+    {
+      tm_poll.en=0
+      va_active.val=0
+      r.val=170
+      g.val=0
+      b.val=255
+      click rgb888to565,0
+      cirs 355,78,24,rgb565.val
+      click sub_send,1
+    }
+  }
+
+
+on rgb08.up:
+  if(api==1)
+  {
+    if(color_button.val==1)
+    {
+      tm_poll.en=0
+      va_active.val=0
+      r.val=255
+      g.val=255
+      b.val=255
+      click rgb888to565,0
+      cirs 355,78,24,rgb565.val
+      click sub_send,1
     }
   }
