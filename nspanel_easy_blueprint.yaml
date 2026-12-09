@@ -1681,6 +1681,8 @@ blueprint:
                 # Values are page names (comma-separated when an option covers more than one page)
                 - label: "Home (default)"
                   value: 'home'
+                - label: "H47E Minimal home"
+                  value: 'home_simple'
                 - label: "Buttons pages"
                   value: 'buttonpage01,buttonpage02,buttonpage03,buttonpage04'
                 - label: "Entities pages"
@@ -1728,6 +1730,8 @@ blueprint:
                 # Values are page names (comma-separated when an option covers more than one page)
                 - label: "Home (default)"
                   value: 'home'
+                - label: "H47E Minimal home"
+                  value: 'home_simple'
                 - label: "Screen saver (sleep) page"
                   value: 'screensaver'
         hw_buttons_bar_color_on:

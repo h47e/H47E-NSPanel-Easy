@@ -1,4 +1,6 @@
 on home_simple.load:
+  vis left_bt_text,0
+  vis right_bt_text,0
   back_page_id=home_page_id
   for(sys0=7;sys0<=16;sys0++)
   {
@@ -83,10 +85,6 @@ on tm_sync.timer:
   indr_temp.pco=home.indr_temp.pco
   indr_temp_icon.txt=home.indr_temp_icon.txt
   indr_temp_icon.pco=home.indr_temp_icon.pco
-  left_bt_text.txt=home.left_bt_text.txt
-  left_bt_text.pco=home.left_bt_text.pco
-  right_bt_text.txt=home.right_bt_text.txt
-  right_bt_text.pco=home.right_bt_text.pco
 
   icon01.txt=home.button01.txt
   icon01.pco=1852

@@ -571,6 +571,11 @@ script:
             fill = XSTR_FILL_CROP_IMAGE;
             left = is_eu ? LabelPosition{47, 286} : LabelPosition{16, 446};
             right = is_eu ? LabelPosition{288, 286} : LabelPosition{184, 446};
+          } else if (current_page_id == get_page_id("home_simple")) {
+            background = "home_simple.pic";
+            fill = XSTR_FILL_CROP_IMAGE;
+            left = is_eu ? LabelPosition{47, 286} : LabelPosition{16, 446};
+            right = is_eu ? LabelPosition{288, 286} : LabelPosition{184, 446};
           } else if (current_page_id == get_page_id("screensaver")) {
             background = "screensaver_bco";
             fill = XSTR_FILL_SOLID_COLOR;
