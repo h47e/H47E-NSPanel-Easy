@@ -339,98 +339,104 @@ picc = "picture-0136"
 [[component]]
 name = "icon01"
 type = "text"
-x = 25
-y = 194
-w = 48
-h = 42
+x = 18
+y = 190
+w = 60
+h = 48
 sta = 0
-font = "font-08"
+font = "font-10"
 bco = "#282828"
 pco = "#ffffff"
 xcen = 1
 txt = ""
 txt_maxl = 5
 picc = "picture-0136"
+ycen = 1
 
 [[component]]
 name = "icon02"
 type = "text"
-x = 97
-y = 194
-w = 48
-h = 42
+x = 90
+y = 190
+w = 60
+h = 48
 sta = 0
-font = "font-08"
+font = "font-10"
 bco = "#282828"
 pco = "#ffffff"
 xcen = 1
 txt = ""
 txt_maxl = 5
 picc = "picture-0136"
+ycen = 1
 
 [[component]]
 name = "icon03"
 type = "text"
-x = 169
-y = 194
-w = 48
-h = 42
+x = 162
+y = 190
+w = 60
+h = 48
 sta = 0
-font = "font-08"
+font = "font-10"
 bco = "#282828"
 pco = "#ffffff"
 xcen = 1
 txt = ""
 txt_maxl = 5
 picc = "picture-0136"
+ycen = 1
 
 [[component]]
 name = "icon04"
 type = "text"
-x = 241
-y = 194
-w = 48
-h = 42
+x = 234
+y = 190
+w = 60
+h = 48
 sta = 0
-font = "font-08"
+font = "font-10"
 bco = "#282828"
 pco = "#ffffff"
 xcen = 1
 txt = ""
 txt_maxl = 5
 picc = "picture-0136"
+ycen = 1
 
 [[component]]
 name = "icon05"
 type = "text"
-x = 313
-y = 194
-w = 48
-h = 42
+x = 306
+y = 190
+w = 60
+h = 48
 sta = 0
-font = "font-08"
+font = "font-10"
 bco = "#282828"
 pco = "#ffffff"
 xcen = 1
 txt = ""
 txt_maxl = 5
 picc = "picture-0136"
+ycen = 1
 
 [[component]]
 name = "icon06"
 type = "text"
-x = 385
-y = 194
-w = 48
-h = 42
+x = 378
+y = 190
+w = 60
+h = 48
 sta = 0
-font = "font-08"
+font = "font-10"
 bco = "#282828"
 pco = "#ffffff"
 xcen = 1
 txt = ""
 txt_maxl = 5
 picc = "picture-0136"
+ycen = 1
 
 [[component]]
 name = "name01"
