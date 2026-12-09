@@ -90,14 +90,43 @@ on buttonpage04.load:
     {
       // Slot configured - set off state background picture
       sys3=sys0+11  // pic
-      b[sys3].picc=pic_button_off
+      if(theme==1)
+      {
+        b[sys3].picc=162
+      }else
+      {
+        b[sys3].picc=160
+      }
       sys3=sys0+19  // text
-      b[sys3].picc=pic_button_off
+      if(theme==1)
+      {
+        b[sys3].picc=162
+      }else
+      {
+        b[sys3].picc=160
+      }
       sys3=sys0+27  // icon
-      b[sys3].picc=pic_button_off
+      if(theme==1)
+      {
+        b[sys3].picc=162
+      }else
+      {
+        b[sys3].picc=160
+      }
       sys3=sys0+35  // bri
-      b[sys3].picc=pic_button_off
+      if(theme==1)
+      {
+        b[sys3].picc=162
+      }else
+      {
+        b[sys3].picc=160
+      }
     }
+  }
+  if(theme==1)
+  {
+    mikk_label.picc=pic_background_main
+    mikk_label.pco=color_pco_main
   }
   dim=brightness
   sendme
