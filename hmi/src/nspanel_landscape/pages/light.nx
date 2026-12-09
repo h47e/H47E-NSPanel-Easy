@@ -1,4 +1,6 @@
 on light.load:
+  vis ring,0
+  vis field,0
   if(api==0)
   {
     page home_page_id
