@@ -278,6 +278,19 @@ blueprint:
               filter:
                 domain:
                   - weather
+        weather_forecast_entity:
+          name: H47E - Forecast weather entity
+          description: >
+            Select a separate weather provider for forecast pages.
+            Leave empty to use the main weather entity.
+          default: *selector_entity_single_default_empty
+          selector:
+            entity:
+              multiple: *selector_entity_single_multiple
+              filter:
+                domain:
+                  - weather
+
         weather_forecast_max_first:
           name: Weather pages - Show maximum temperature first
           description: >
@@ -10333,6 +10346,12 @@ actions:
 
                           ##### Display weather data only when available #####
                           - variables:
+                              weather_forecast_entity_tmp: !input weather_forecast_entity
+                              weather_entity: >-
+                                {{ weather_forecast_entity_tmp
+                                   if weather_forecast_entity_tmp is string
+                                   and weather_forecast_entity_tmp | length > 0
+                                   else weather_entity }}
                               weather_entity_supported_features: '{{ state_attr(weather_entity, "supported_features") | int(0) }}'
                               forecast_type: >
                                 {% if weather_entity_supported_features == 0 or weather_entity_supported_features | bitwise_and(1) > 0 %}
