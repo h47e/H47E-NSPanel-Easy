@@ -1,395 +1,561 @@
-# NSPanel Easy
+# H47E NSPanel Easy
 
-[![Version][version-shield]][version]
-[![GitHub Activity][commits-shield]][commits]
-[![GitHub Last Commit][last-commit-shield]][commits]
-[![Platform][platform-shield]](https://github.com/esphome)
-[![Discord][discord-shield]][discord]
-[![Buy me an ice cream][buymeacoffee-shield]](https://www.buymeacoffee.com/edwardfirmo)
+[![H47E](https://img.shields.io/badge/H47E-1.5-26A69A)](https://github.com/h47e/H47E-NSPanel-Easy)
+[![Blueprint](https://img.shields.io/badge/Blueprint-9.0.7-blue)](nspanel_easy_blueprint.yaml)
+[![Status](https://img.shields.io/badge/Status-RC-orange)](https://github.com/h47e/H47E-NSPanel-Easy)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.11+-blue)](https://www.home-assistant.io/)
+[![ESPHome](https://img.shields.io/badge/ESPHome-ESP--IDF-green)](https://esphome.io/)
 
-A powerful, code-free customization platform for the Sonoff NSPanel,
-built on [ESPHome](https://esphome.io/) and [Home Assistant](https://www.home-assistant.io/).
-Configure every aspect of your panel through an intuitive Blueprint UI - no programming required.
+Русскоязычная модификация NSPanel Easy для управления
+умным домом через Home Assistant.
 
-> [!TIP]
-> **Coming from [Blackymas/NSPanel_HA_Blueprint](https://github.com/Blackymas/NSPanel_HA_Blueprint)?**
-> Migrating takes less than 10 minutes - no serial flashing, no reconfiguration.
-> Follow our [Migration Guide](docs/migration_from_blackymas.md) to get started.
+Проект ориентирован на оригинальную SONOFF NSPanel EU.
+Интерфейс адаптирован под дисплей 480 × 320 пикселей.
 
-*If this project makes your smart home a little smarter,
-consider [buying me an ice cream][buymeacoffee] - it fuels the late-night coding sessions!* 🍦
+Основная цель проекта — удобное повседневное управление
+освещением, климатом и устройствами умного дома.
 
-<!-- markdownlint-disable MD013 -->
-[![Open your Home Assistant instance and show the blueprint import dialog with a specific blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fedwardtfn%2FNSPanel-Easy%2Frefs%2Ftags%2Flatest%2Fnspanel_easy_blueprint.yaml)
-<!-- markdownlint-enable MD013 -->
+## Содержание
 
-## Table of Contents
+- [Возможности](#возможности)
+- [Совместимость](#совместимость)
+- [Архитектура](#архитектура)
+- [Установка](#установка)
+- [Настройка](#настройка)
+- [Диагностика](#диагностика)
+- [Обновление](#обновление)
+- [Восстановление](#восстановление)
+- [Разработка](#разработка)
+- [История изменений](#история-изменений)
+- [Авторы](#авторы)
 
-1. [Project Highlights](#project-highlights)
-2. [Quality](#quality)
-3. [Prerequisites](#prerequisites)
-4. [Where to Buy](#where-to-buy)
-5. [Architecture](#architecture)
-6. [Documentation & Resources](#documentation--resources)
-7. [Features](#features)
-8. [Pages Overview](#pages-overview)
-9. [Home Assistant Integration](#home-assistant-integration)
-10. [Contributing](#contributing)
-11. [Community & Support](#community--support)
-12. [Acknowledgements](#acknowledgements)
-13. [Fonts and Licensing](#fonts-and-licensing)
-14. [Donations](#donations)
+## Возможности
 
-## Project Highlights
+### Главный экран
 
-- **No Coding Required:** Customize your NSPanel entirely through a Home Assistant Blueprint UI.
-- **Quick Setup:** Get your panel up and running in minutes with a guided graphical interface.
-- **Fully Local:** All control stays local - no cloud dependencies, no internet required after setup.
-- **Modular Architecture:** Include only the packages you need, keeping firmware lean and efficient.
-- **Community-Driven:** Built by the community, for the community. Your feedback and contributions shape every release.
+- Минималистичный интерфейс.
+- Шесть настраиваемых плиток.
+- Независимые названия и иконки.
+- Индивидуальные цвета иконок.
+- Выбор действия каждой плитки.
+- Скрытие ненужных плиток.
+- Текущее время и дата.
+- Температура на улице и дома.
+- Прогноз погоды.
+- Индикаторы состояния устройств.
+- Индикация физических кнопок.
 
-## Quality
+Настройки плиток доступны через Blueprint.
+Пересборка TFT для изменения плиток не требуется.
 
-Changes go through automated checks before they reach a release, each running when the files it covers change:
+### Освещение
 
-- **Firmware builds:** Every supported configuration (basic package and add-ons) is built against both the latest and
-  the development version of ESPHome, so upstream changes are caught before they reach users.
-- **Firmware size guard:** Each build is checked against the flash budget (warning at 85%, failure at 92% of the app
-  partition; the Customizations test build, which covers users' own additions, is reported but never fails), and pull
-  requests that build the firmware get a comment with its RAM and flash usage.
-- **Emulated boot test:** The firmware is booted in the [Espressif QEMU emulator](https://github.com/espressif/qemu),
-  checking that it starts, accepts an API connection and keeps running with no crash or restart. Advisory for now: a
-  failure does not block a merge.
-- **Blueprint checks:** YAML validation, equivalence tests comparing the Blueprint's results before and after a change,
-  a limit on distinct templates to keep the load on Home Assistant low, and a check that the firmware's icon rules match
-  the Blueprint's. Pull requests that change the Blueprint get a comment with its metrics.
-- **Display files:** The HMI and TFT files are built by CI from source.
-- **Code style and linting:** clang-format (C++), flake8 (the Python code of the ESPHome component), yamllint,
-  markdownlint with link checking, ShellCheck, and a pull request title convention.
-- **Code review:** Every pull request is reviewed by the maintainer, with automated reviews by CodeRabbit and Sourcery.
-  How AI is used in the project is described in [AI Usage](docs/ai_usage.md).
-- **Dependencies:** Dependabot keeps the GitHub Actions and CI tooling up to date.
-- **Releases:** Versioning, tags and the pre-built firmware and TFT files are produced by CI, and published releases are
-  immutable.
-- **Security:** Vulnerabilities are reported privately, as described in the [Security Policy](SECURITY.md).
+- Управление отдельными светильниками.
+- Управление группами освещения.
+- Отображение текущей яркости.
+- Настройка цветовой температуры.
+- Управление цветом RGB.
+- Быстрый выбор цвета.
+- Дневной, вечерний и ночной сценарии.
+- Отдельное управление подсветкой порога.
+- Индикация состояния подсветки порога.
 
-## Prerequisites
+### Климат
 
-- **Home Assistant** - a running instance (see [home-assistant.io](https://www.home-assistant.io/))
-- **ESPHome** - installed as a Home Assistant add-on or standalone (see [esphome.io](https://esphome.io/))
-- **Sonoff NSPanel** - EU or US model (original, not NSPanel Pro)
+Отдельная страница температуры и влажности.
 
-> [!NOTE]
-> This project uses the **ESP-IDF** framework exclusively.
-> Arduino framework support has been deprecated and is no longer maintained.
+Предусмотрены четыре карточки помещений:
 
-## Where to Buy
+- Гостиная.
+- Спальня.
+- Детская.
+- Душевая.
 
-Need a Sonoff NSPanel? Our [Where to Buy](docs/where_to_buy.md) guide lists retailers
-across multiple regions — including affiliate links that support this project at no
-extra cost to you, and pre-flashed options for those who prefer a ready-to-go setup.
+Температура отображается с десятичной точностью.
+Влажность округляется до целого значения.
 
-## Architecture
+### Физические кнопки
 
-NSPanel Easy comprises three tightly integrated components that work together:
+Поддерживаются:
 
-| Component | Description |
+- Короткое нажатие.
+- Двойное нажатие.
+- Длительное нажатие.
+- Пользовательские действия Home Assistant.
+- Отображение состояния назначенных устройств.
+
+### Интерфейс
+
+- Шрифты Inter.
+- Русские подписи.
+- Тёмная тема.
+- Крупные иконки.
+- Компактное расположение элементов.
+- Часы в режиме заставки.
+- Настраиваемая яркость дисплея.
+
+## Совместимость
+
+| Компонент | Версия |
 | --- | --- |
-| **ESPHome Firmware** | Runs on the ESP32 inside the NSPanel, handling communication, sensors, relays, and display control. |
-| **Nextion TFT** | The display firmware loaded onto the Nextion screen, defining all UI pages and touch interactions. |
-| **HA Blueprint** | A Home Assistant automation blueprint that orchestrates the panel's behavior and entity bindings. |
+| H47E NSPanel | 1.5 RC |
+| H47E Blueprint | 9.0.7 |
+| NSPanel Easy | 2026.12.0 |
+| Home Assistant | 2026.11.0 или новее |
+| ESPHome | Проверено на 2026.11.2 |
+| Framework | ESP-IDF |
+| Дисплей | Nextion 480 × 320 |
+| Устройство | SONOFF NSPanel EU |
 
-> [!NOTE]
-> To update a running panel, see [Update NSPanel Easy](docs/howto.md#update-nspanel-easy).
+NSPanel Pro не поддерживается.
 
-## Documentation & Resources
+Модифицированный TFT предназначен для NSPanel EU.
+Работа на американской версии панели не проверялась.
 
-Full documentation lives in the [docs/](docs/README.md) folder — also published
-as a browsable site at [edwardtfn.github.io/NSPanel-Easy](https://edwardtfn.github.io/NSPanel-Easy/).
-The Manuals page indexes every guide available.
+Светлая тема требует дополнительного тестирования.
 
-Quick links for the most common needs:
+## Архитектура
 
-- **Getting Started:** [Installation and Setup](docs/install.md) walks you
-  through flashing, TFT upload, and Blueprint import.
-- **Updating:** [Update NSPanel Easy](docs/howto.md#update-nspanel-easy)
-  covers the three steps to update a running panel.
-- **Migrating from Blackymas?** The [Migration Guide](docs/migration_from_blackymas.md)
-  takes less than 10 minutes — no serial flashing required.
-- **API Reference:** [API Documentation](docs/api.md) for all custom ESPHome
-  actions.
-- **Troubleshooting:** [TFT Upload](docs/tft_upload.md) ·
-  [Compiling Errors](docs/error_compiling.md) ·
-  [Panel Startup Issues](docs/error_initializing.md).
-- **Feature Requests:** [Open a new feature request](https://github.com/edwardtfn/NSPanel-Easy/labels/new%20feature%20request) to share your ideas.
-- **Changelog:** Every merged PR automatically generates a [GitHub Release](https://github.com/edwardtfn/NSPanel-Easy/releases) with detailed notes.
+Проект состоит из трёх основных компонентов.
 
-## Features
+| Компонент | Назначение |
+| --- | --- |
+| ESPHome | Управление ESP32 и связь с Home Assistant |
+| TFT | Интерфейс сенсорного дисплея Nextion |
+| Blueprint | Настройки панели и действия Home Assistant |
 
-### Display & Navigation
+Изменение настроек Blueprint обычно не требует
+обновления ESPHome или TFT.
 
-- Swipe navigation between all pages
-- Quick-access swipe (up/down) to jump to specific pages
-- Top status bar with up to 10 configurable indicator icons
-- Adjustable display brightness and dim brightness
-- Screensaver / sleep mode support
-- Notification overlay with custom messages
-- QR code display for Wi-Fi sharing or custom URLs
+## Установка
 
-### Buttons & Entities
+### Требования
 
-- Up to 32 buttons across 4 button pages with long-press support
-- Up to 32 entities across 4 entity pages with customizable icons, labels, and value alignment
-- Automatic icon and layout generation based on entity type
-- Real-time brightness and cover position displayed directly on buttons
-- Long-press detection for light, cover, fan, media player, alarm, and climate sub-menus
+- SONOFF NSPanel EU.
+- Работающий Home Assistant.
+- Установленный ESPHome.
+- Подключение панели к локальной сети.
 
-### Climate & Environmental
+Для первой установки ESPHome используйте инструкцию
+оригинального проекта:
 
-- Full thermostat control with target temperature slider
-- Support for all standard Home Assistant climate modes (`heat`, `cool`, `auto`, `dry`, `fan`)
-- Optional [local relay control](docs/addon_climate.md) for floor heating - works even without Wi-Fi
-- Weather forecast with up to 5 days of data (rain probability, UV index, wind speed, and more)
+[Установка NSPanel Easy](docs/install.md)
 
-### Media & Entertainment
+Для перехода с Blackymas:
 
-- Media player page with playback controls, volume, and track information
-- Support for play/pause, next/previous track, shuffle, repeat, and source selection
+[Миграция с Blackymas](docs/migration_from_blackymas.md)
 
-### Security
+Перед миграцией сохраните текущую конфигурацию,
+автоматизации и рабочую прошивку дисплея.
 
-- Alarm control panel with arm/disarm modes
-- Numeric keypad for PIN-protected arming and disarming
+### Конфигурация ESPHome
 
-### Utilities
+Пример конфигурации для панели с именем `nswhite`.
 
-- Energy and utilities dashboard with up to 6 configurable groups
-- Real-time values with directional flow indicators (e.g., grid import/export)
+```yaml
+substitutions:
+  device_name: "nswhite"
 
-### Hardware
+  wifi_ssid: !secret wifi_ssid
+  wifi_password: !secret wifi_password
+  ota_password: !secret nspanel_ota_password
 
-- 2 physical relay switches with optional fallback mode
-- Built-in temperature sensor with calibration support
-- Buzzer for audible feedback and RTTTL melody playback
+  language: ru
 
-## Pages Overview
+  ref_url: https://github.com/h47e/H47E-NSPanel-Easy
+  ref_name: h47e/minimal-1.5
 
-### Home
+  chips_page_screensaver: false
+  chips_page_buttons: false
+  chips_page_alarm: false
 
-![Home EU](docs/pics/eu_home.png)
+  hw_button_left_double_click: true
+  hw_button_right_double_click: true
 
-![Home US](docs/pics/us_home.png)
+  upload_tft_automatically: false
 
-- Current weather with quick access to the forecast page
-- Freely assignable hardware button labels and actions
-- Visual state indicator (blue line) for entity on/off status
-- Outside temperature, room temperature, and room humidity
-- Up to 3 user-selectable entities
-- Status icons along the top bar
+  home_page_simple: true
 
-### Button Pages
+  nextion_update_url: "https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/minimal-1.5/hmi/nspanel_landscape.tft"
 
-- Up to 8 buttons per page across 4 pages (32 total)
-- Auto-generated button design based on entity type
-- Brightness and cover position shown on the button itself
-- Customizable labels via the Blueprint
-- Long-press opens detailed sub-menus for supported domains
+packages:
+  remote_package:
+    url: https://github.com/h47e/H47E-NSPanel-Easy
+    ref: h47e/minimal-1.5
+    refresh: 0s
+    files:
+      - nspanel_esphome.yaml
+      - esphome/nspanel_esphome_h47e_diagnostics.yaml
 
-### Entity Pages
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+```
 
-![Entities EU](docs/pics/eu_entities.png)
+Укажите собственные значения в `secrets.yaml`.
 
-![Entities US](docs/pics/us_entities.png)
+Пароли нельзя публиковать в открытом репозитории.
+Сохраните действующие параметры API и OTA.
 
-- Up to 8 entities per page across 4 pages (32 total)
-- Individually configurable icons and labels (or auto-detected)
-- Flexible value alignment options
+После сохранения конфигурации выполните:
 
-### Light Settings
+1. Validate.
+2. Clean Build Files.
+3. Install.
+4. Wirelessly.
 
-![Light EU](docs/pics/eu_light.png)
+Беспроводная установка подходит для панели,
+на которой уже работает ESPHome с доступным OTA.
 
-![Light US](docs/pics/us_light.png)
+### Установка TFT
 
-- Current light state and brightness slider
-- RGB color wheel for color selection
-- Color temperature slider
-- Effect selector for lights that support effects
-- Quick navigation back to the originating button page
+После установки ESPHome откройте устройство NSPanel
+в Home Assistant.
 
-### Cover Settings
+Нажмите кнопку `Update TFT display`.
 
-- Open and close controls
-- Position slider for precise adjustment
-- Battery value display (when available)
+Используется файл:
 
-### Climate / Thermostat
+[hmi/nspanel_landscape.tft](hmi/nspanel_landscape.tft)
 
-- Target temperature slider
-- Current temperature reading
-- 4 user-selectable value slots (e.g., water temperature, outdoor sensor)
-- Standard Home Assistant climate mode buttons
-- 2 user-selectable action buttons
+Не отключайте питание во время обновления дисплея.
 
-### Media Player
+### Установка Blueprint
 
-- Playback state and controls (play, pause, stop, next, previous)
-- Volume slider with mute toggle
-- Current track title and artist
-- Media progress bar
+Откройте Home Assistant:
 
-### Fan Speed
+Настройки → Автоматизации и сцены → Чертежи.
 
-- On/off toggle
-- Speed control via slider or step buttons
+Импортируйте Blueprint по адресу:
 
-### Alarm
+```text
+https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/minimal-1.5/nspanel_easy_blueprint.yaml
+```
 
-- Arm/disarm with all standard Home Assistant alarm modes
-- Numeric keypad for PIN entry
+Создайте автоматизацию и выберите устройство NSPanel.
 
-### Weather Forecast
+При обновлении существующего Blueprint сохраните
+текущую автоматизацию и её параметры.
 
-- 5-day forecast with swipe navigation
-- Min/max temperatures and date display
-- Additional parameters: rain probability, sunshine hours, UV index, thunderstorm probability, wind speed
+## Настройка
 
-### Utilities Dashboard
+### Главный экран
 
-- Energy flow dashboard with grid, home consumption, and up to 6 custom groups
-- Real-time value updates with directional indicators
+Откройте раздел:
 
-### Settings
+**H47E — Главный экран**
 
-![Settings EU](docs/pics/eu_settings.png)
+Для каждой плитки доступны:
 
-![Settings US](docs/pics/us_settings.png)
+- Название.
+- Действие.
+- Иконка.
+- Цвет иконки.
+- Автоматический цвет по состоянию.
 
-Accessible via long-press on the time area of the Home page:
+Плитки могут открывать страницы устройств,
+датчиков, погоды и охраны.
 
-- Restart the NSPanel
-- Display brightness slider
-- Display dim brightness slider
+Также поддерживаются пользовательские кнопки.
 
-### Boot
+Скрытая плитка оставляет свободное место.
 
-![Boot EU](docs/pics/eu_boot.png)
+### Освещение MIKK
 
-![Boot US](docs/pics/us_boot.png)
+Для страницы устройств 4 предусмотрен отдельный
+интерфейс управления освещением.
 
-## Home Assistant Integration
+Рекомендуемое расположение:
 
-### Device Page
+| Позиция | Устройство |
+| --- | --- |
+| 1 | Все светильники |
+| 2 | Первая группа |
+| 3 | Вторая группа |
+| 4 | Светильник 1 |
+| 5 | Светильник 2 |
+| 6 | Светильник 3 |
+| 7 | Светильник 4 |
+| 8 | Светильник 5 |
 
-On the device page under **Devices & Services**, you can view and configure:
+Устройства назначаются через стандартные
+настройки страницы устройств 4.
 
-![Device Setting - Controls](docs/pics/ha_device_controls.png)
+### Сценарии освещения
 
-![Device Setting - Sensors](docs/pics/ha_device_sensors.png)
+Откройте раздел:
 
-![Device Setting - Configuration](docs/pics/ha_device_configuration.png)
+**H47E — Сценарии освещения**
 
-![Device Setting - Diagnostic](docs/pics/ha_device_diagnostic.png)
+Назначьте собственные скрипты Home Assistant
+для кнопок «День», «Вечер», «Ночь» и «Выкл.».
 
-### Blueprint Configuration
+Пример сценариев:
 
-The Blueprint provides a visual interface for defining what appears on your panel and how it behaves:
+| Сценарий | Яркость | Температура |
+| --- | --- | --- |
+| День | 100% | 4500 K |
+| Вечер | 55% | 3000 K |
+| Ночь | 10% | 2700 K |
+| Выключение | 0% | — |
 
-![Blueprint 01](docs/pics/ha_blueprint_01.png)
-![Blueprint 02](docs/pics/ha_blueprint_02.png)
-![Blueprint 03](docs/pics/ha_blueprint_03.png)
-![Blueprint 04](docs/pics/ha_blueprint_04.png)
-![Blueprint 05](docs/pics/ha_blueprint_05.png)
+Это рекомендуемые параметры.
+Сами сценарии необходимо создать в Home Assistant.
 
-## Contributing
+Подсветка порога настраивается отдельно.
+Она не должна входить в сценарии выключения MIKK,
+если требуется независимое управление.
 
-We welcome contributions of all kinds - code, documentation, translations, and testing.
+### Погода
 
-- **Pull Requests:** Open a PR against `main`. Each PR gets its own branch for development and review.
-- **Testing:** Browse [open Pull Requests](https://github.com/edwardtfn/NSPanel-Easy/pulls) to find features that need testing and feedback.
-- **Issues:** Report bugs or request features via [GitHub Issues](https://github.com/edwardtfn/NSPanel-Easy/issues).
-- **Security:** Report vulnerabilities privately, as described in the [Security Policy](SECURITY.md). Never use public issues for them.
-- **Code of Conduct:** All community spaces, including Discord, follow the [Code of Conduct](CODE_OF_CONDUCT.md).
-- **Discussions:** Join the conversation on [Discord][discord].
+Можно выбрать разные источники данных:
 
-> [!TIP]
-> Not a developer? You can still help by improving documentation, translating strings, testing open PRs,
-> or [buying me an ice cream][buymeacoffee] 🍦
+- Текущая погода.
+- Прогноз погоды.
 
-## Community & Support
+Для многодневного прогноза используйте сущность
+с поддержкой ежедневного прогноза.
 
-Whether you need help, want to share your setup, or just want to follow along - we'd love to have you.
+### Энергосбережение
 
-- **[GitHub Issues & Feature Requests](https://github.com/edwardtfn/NSPanel-Easy/issues)**
-- **[Discord Server][discord]**
-- **[How AI Is Used in This Project](docs/ai_usage.md)** - what is automated, how to identify AI-assisted posts, and how your data is handled
+Рекомендуемые начальные настройки:
 
-## Acknowledgements
+| Параметр | Значение |
+| --- | --- |
+| Основная яркость | 70% |
+| Приглушённая яркость | 15% |
+| Яркость заставки | 5% |
+| Возврат на главный экран | 30 сек. |
+| Приглушение дисплея | 30 сек. |
+| Переход на заставку | 60 сек. |
 
-A huge thank you to everyone who has contributed to making this project a reality.
-Your feedback, testing, and code contributions have been invaluable.
+Настройки можно изменить на странице устройства
+в Home Assistant.
 
-Special thanks to the projects that inspired and informed this work:
+## Диагностика
 
-- [Blackymas](https://github.com/Blackymas/NSPanel_HA_Blueprint) - the original repository from which this project is derived
-- [Hellis81](https://github.com/Hellis81/NS-panel)
-- [Jimmyboy83](https://github.com/Jimmyboy83/nspanel)
-- [joBr99](https://github.com/joBr99/Generate-HASP-Fonts)
-- [lovejoy77](https://github.com/lovejoy777/NSpanel)
-- [Marcfager](https://github.com/marcfager/nspanel-mf)
-- [Masto](https://github.com/masto/NSPanel-Demo-Files)
-- [sairon](https://github.com/sairon/esphome-nspanel-lovelace-ui)
-- [SmartHome Yourself](https://www.youtube.com/c/SmarthomeyourselfDe_DIY)
+Диагностические датчики подключаются отдельным
+пакетом ESPHome.
 
-## Fonts and Licensing
+| Датчик | Назначение |
+| --- | --- |
+| Wi-Fi RSSI | Уровень сигнала Wi-Fi |
+| Wi-Fi Signal | Условная оценка качества сигнала |
+| Uptime | Время работы после запуска |
+| Free Heap | Свободная память |
+| Largest Free Block | Крупнейший свободный блок памяти |
+| Loop Time | Задержка основного цикла |
+| IP Address | IP-адрес панели |
+| Reset Reason | Причина последней перезагрузки |
 
-NSPanel Easy bundles the following fonts in its display firmware.
-Each font is used in accordance with its respective license,
-and the full license texts are included in the [`licenses/`](licenses/) directory.
+Датчики доступны в Home Assistant.
+На экран NSPanel они не выводятся.
 
-### Sarasa Gothic
+### Результаты предварительных испытаний
 
-Used for all display text, icon companion glyphs, and page indicators.
+На тестовой NSPanel EU получены следующие показатели:
 
-- Source: [be5invis/Sarasa-Gothic](https://github.com/be5invis/Sarasa-Gothic)
-- License: [SIL Open Font License 1.1](licenses/Sarasa-OFL-1.1.txt)
-- Copyright: Renzhi Li (Belleve Invis), with portions from Adobe Source Han Sans and Iosevka
+| Параметр | Значение |
+| --- | --- |
+| Свободная память | 221,5 КиБ |
+| Крупнейший свободный блок | 108 КиБ |
+| Loop Time | 29 мс |
+| Wi-Fi RSSI | -35 дБм |
+| Температура | 24,2 °C |
 
-### Material Design Icons
+Показатели получены после двух минут работы.
+Они не гарантируют аналогичный результат
+на другом устройстве.
 
-Used for all UI icons displayed alongside text on the panel.
+Длительная проверка памяти ещё не завершена.
 
-- Source: [Pictogrammers Material Design Icons](https://pictogrammers.com/library/mdi/)
-- License: [Apache License 2.0](licenses/MDI-Apache-2.0.mdx)
-- Copyright: Pictogrammers and contributors
+## Обновление
 
-### Yr Weather Symbols
+Обновляйте только те компоненты,
+которые были изменены.
 
-Used for weather condition icons displayed on the weather pages.
+| Изменение | Необходимое действие |
+| --- | --- |
+| Blueprint | Повторный импорт и перезагрузка автоматизаций |
+| TFT | Update TFT display |
+| ESPHome | Сборка и установка прошивки |
+| Диагностические датчики | Сборка ESPHome |
+| Документация | Обновление панели не требуется |
 
-- Source: [nrkno/yr-weather-symbols](https://github.com/nrkno/yr-weather-symbols)
-- License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
-- Copyright: Yr/NRK
+Перед обновлением сохраняйте рабочие конфигурации.
 
-## Donations
+Проверяйте журнал изменений и совместимость версий.
 
-This project is built with love and maintained in my spare time.
-If NSPanel Easy has made your life easier,
-consider [buying me an ice cream][buymeacoffee] - every scoop keeps the project going! 🍦
+Не смешивайте оригинальный TFT с модифицированным
+Blueprint без проверки совместимости.
 
-<!-- Link References -->
-[version-shield]: https://img.shields.io/github/v/release/edwardtfn/NSPanel-Easy?label=version
-[version]: https://github.com/edwardtfn/NSPanel-Easy/releases/latest
+## Восстановление
 
-[commits-shield]: https://img.shields.io/github/commit-activity/y/edwardtfn/NSPanel-Easy
-[commits]: https://github.com/edwardtfn/NSPanel-Easy/commits/main
+Если панель потеряла связь:
 
-[last-commit-shield]: https://img.shields.io/github/last-commit/edwardtfn/NSPanel-Easy
+1. Проверьте подключение Wi-Fi.
+2. Проверьте доступность устройства в ESPHome.
+3. Проверьте состояние автоматизации NSPanel.
+4. Перезагрузите автоматизации.
+5. При необходимости перезапустите панель.
 
-[platform-shield]: https://img.shields.io/badge/platform-Home%20Assistant%20&%20ESPHome-blue
+Если проблема появилась после обновления,
+восстановите предыдущую рабочую версию
+из резервной копии.
 
-[discord-shield]: https://img.shields.io/discord/1464682227068698724?logo=discord
-[discord]: https://discord.gg/KyVPd33znv
+Не изменяйте состояние физических реле,
+если через них питаются умные светильники.
 
-[buymeacoffee-shield]: https://img.shields.io/static/v1?label=Buy%20me%20an%20ice%20cream&message=❄&color=blue
-[buymeacoffee]: https://www.buymeacoffee.com/edwardfirmo
+Дополнительные инструкции:
+
+- [Проблемы загрузки панели](docs/error_initializing.md).
+- [Проблемы сборки ESPHome](docs/error_compiling.md).
+- [Проблемы обновления TFT](docs/tft_upload.md).
+- [Документация API](docs/api.md).
+
+## Разработка
+
+Основная ветка проекта:
+
+```text
+h47e/minimal-1.5
+```
+
+Клонирование репозитория:
+
+```bash
+git clone \
+  --branch h47e/minimal-1.5 \
+  https://github.com/h47e/H47E-NSPanel-Easy.git
+
+cd H47E-NSPanel-Easy
+```
+
+### Структура проекта
+
+```text
+H47E-NSPanel-Easy/
+├── components/
+├── docs/
+├── esphome/
+├── h47e/
+│   └── tools/
+├── hmi/
+│   ├── dev/
+│   ├── src/
+│   │   └── nspanel_landscape/
+│   └── nspanel_landscape.tft
+├── nspanel_easy_blueprint.yaml
+├── nspanel_esphome.yaml
+└── README.md
+```
+
+### Сборка TFT
+
+Сборка выполняется в Linux или WSL.
+
+```bash
+bash hmi/dev/scripts/hmi_build.sh nspanel_landscape
+```
+
+Результат сборки:
+
+```text
+hmi/nspanel_landscape.tft
+```
+
+Перед публикацией проверьте изменения:
+
+```bash
+git diff --check
+git status
+```
+
+Не публикуйте пароли и локальные резервные копии.
+
+Не изменяйте порядок существующих компонентов Nextion
+без проверки внутренних идентификаторов.
+
+## История изменений
+
+### Blueprint 9.0.7
+
+- Исправлены подписи размеров шрифтов.
+- Сохранены существующие параметры автоматизаций.
+- Исправления не требуют обновления TFT.
+
+### H47E 9.0.6
+
+- Добавлен отдельный пакет диагностики ESPHome.
+- Добавлен контроль свободной памяти.
+- Добавлен контроль качества Wi-Fi.
+- Добавлена информация о причинах перезагрузки.
+
+### Blueprint 9.0.5
+
+- Настраиваемые сценарии освещения.
+- Независимая подсветка порога.
+- Цветовая индикация состояния порога.
+
+### H47E 9.0.4
+
+- Индивидуальные иконки плиток.
+- Индивидуальные цвета плиток.
+- Автоматический цвет по состоянию устройства.
+
+### H47E 9.0.3
+
+- Настраиваемая навигация.
+- Выбор назначения каждой плитки.
+- Скрытие ненужных плиток.
+
+### Blueprint 9.0.2
+
+- Русская локализация интерфейса настроек.
+- Настройки главного экрана H47E.
+
+### H47E 1.5
+
+- Минималистичный главный экран.
+- Новая страница освещения.
+- Новая страница климата.
+- Переработанное управление RGB.
+- Шрифты Inter.
+- Прогноз погоды.
+- Индикация физических кнопок.
+
+## Статус проекта
+
+Текущая версия — кандидат на стабильный выпуск.
+
+Основные функции проверены на физической NSPanel EU.
+
+Перед стабильным выпуском необходимо завершить:
+
+- Длительное наблюдение за свободной памятью.
+- Проверку светлой темы.
+- Полную проверку восстановления после перезапуска HA.
+- Проверку резервного восстановления.
+- Проверку журналов ошибок.
+
+## Авторы
+
+H47E NSPanel Easy основан на проекте NSPanel Easy.
+
+Оригинальный разработчик: Edward Firmo.
+
+Оригинальный репозиторий:
+
+https://github.com/edwardtfn/NSPanel-Easy
+
+Модификация H47E:
+
+https://github.com/h47e/H47E-NSPanel-Easy
+
+Оригинальная документация и сведения об авторстве:
+
+[README.upstream.md](README.upstream.md)
+
+Условия использования определяются лицензиями
+исходного проекта и входящих в него компонентов.
