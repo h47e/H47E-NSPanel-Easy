@@ -75,7 +75,19 @@ on tm_sync.timer:
   name04.txt="Комнаты"
   name05.txt="Климат"
   name06.txt="Охрана"
-  weather.pic=home.weather.pic
+  if(theme==0)
+  {
+    if(home.weather.pic>=1&&home.weather.pic<=15)
+    {
+      weather.pic=home.weather.pic+136
+    }else
+    {
+      weather.pic=137
+    }
+  }else
+  {
+    weather.pic=home.weather.pic
+  }
   outdoor_temp.txt=home.outdoor_temp.txt
   outdoor_temp.pco=home.outdoor_temp.pco
   date.txt=home.date.txt

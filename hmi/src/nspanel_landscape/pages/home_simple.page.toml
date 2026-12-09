@@ -624,7 +624,7 @@ x = 14
 y = 34
 w = 100
 h = 100
-pic = "picture-0001"
+pic = "picture-0137"
 
 [[component]]
 name = "outdoor_temp"
