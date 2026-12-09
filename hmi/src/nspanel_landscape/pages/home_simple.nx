@@ -26,6 +26,7 @@ on home_simple.load:
   sendme
 
 on tm_sync.timer:
+  // H47E Performance 9.1.1
   tm_sync.tim=1000
   // The tiles follow the custom buttons shown on home, also when one changes while this page is open
   sys0=0
@@ -135,122 +136,304 @@ on tm_sync.timer:
       vis hot06,1
     }
   }
-  chip_relay1.txt=home.chip_relay1.txt
-  chip_relay1.pco=home.chip_relay1.pco
-  chip_relay2.txt=home.chip_relay2.txt
-  chip_relay2.pco=home.chip_relay2.pco
-  chip_climate.txt=home.chip_climate.txt
-  chip_climate.pco=home.chip_climate.pco
-  chip01.txt=home.chip01.txt
-  chip01.pco=home.chip01.pco
-  chip02.txt=home.chip02.txt
-  chip02.pco=home.chip02.pco
-  chip03.txt=home.chip03.txt
-  chip03.pco=home.chip03.pco
-  chip04.txt=home.chip04.txt
-  chip04.pco=home.chip04.pco
-  chip05.txt=home.chip05.txt
-  chip05.pco=home.chip05.pco
-  chip06.txt=home.chip06.txt
-  chip06.pco=home.chip06.pco
-  chip07.txt=home.chip07.txt
-  chip07.pco=home.chip07.pco
-  wifi_icon.txt=home.wifi_icon.txt
-  wifi_icon.pco=home.wifi_icon.pco
-  time.txt=home.time.txt
-  meridiem.txt=home.meridiem.txt
+  if(vis_shown.val==-1||chip_relay1.txt!=home.chip_relay1.txt)
+  {
+    chip_relay1.txt=home.chip_relay1.txt
+  }
+  if(vis_shown.val==-1||chip_relay1.pco!=home.chip_relay1.pco)
+  {
+    chip_relay1.pco=home.chip_relay1.pco
+  }
+  if(vis_shown.val==-1||chip_relay2.txt!=home.chip_relay2.txt)
+  {
+    chip_relay2.txt=home.chip_relay2.txt
+  }
+  if(vis_shown.val==-1||chip_relay2.pco!=home.chip_relay2.pco)
+  {
+    chip_relay2.pco=home.chip_relay2.pco
+  }
+  if(vis_shown.val==-1||chip_climate.txt!=home.chip_climate.txt)
+  {
+    chip_climate.txt=home.chip_climate.txt
+  }
+  if(vis_shown.val==-1||chip_climate.pco!=home.chip_climate.pco)
+  {
+    chip_climate.pco=home.chip_climate.pco
+  }
+  if(vis_shown.val==-1||chip01.txt!=home.chip01.txt)
+  {
+    chip01.txt=home.chip01.txt
+  }
+  if(vis_shown.val==-1||chip01.pco!=home.chip01.pco)
+  {
+    chip01.pco=home.chip01.pco
+  }
+  if(vis_shown.val==-1||chip02.txt!=home.chip02.txt)
+  {
+    chip02.txt=home.chip02.txt
+  }
+  if(vis_shown.val==-1||chip02.pco!=home.chip02.pco)
+  {
+    chip02.pco=home.chip02.pco
+  }
+  if(vis_shown.val==-1||chip03.txt!=home.chip03.txt)
+  {
+    chip03.txt=home.chip03.txt
+  }
+  if(vis_shown.val==-1||chip03.pco!=home.chip03.pco)
+  {
+    chip03.pco=home.chip03.pco
+  }
+  if(vis_shown.val==-1||chip04.txt!=home.chip04.txt)
+  {
+    chip04.txt=home.chip04.txt
+  }
+  if(vis_shown.val==-1||chip04.pco!=home.chip04.pco)
+  {
+    chip04.pco=home.chip04.pco
+  }
+  if(vis_shown.val==-1||chip05.txt!=home.chip05.txt)
+  {
+    chip05.txt=home.chip05.txt
+  }
+  if(vis_shown.val==-1||chip05.pco!=home.chip05.pco)
+  {
+    chip05.pco=home.chip05.pco
+  }
+  if(vis_shown.val==-1||chip06.txt!=home.chip06.txt)
+  {
+    chip06.txt=home.chip06.txt
+  }
+  if(vis_shown.val==-1||chip06.pco!=home.chip06.pco)
+  {
+    chip06.pco=home.chip06.pco
+  }
+  if(vis_shown.val==-1||chip07.txt!=home.chip07.txt)
+  {
+    chip07.txt=home.chip07.txt
+  }
+  if(vis_shown.val==-1||chip07.pco!=home.chip07.pco)
+  {
+    chip07.pco=home.chip07.pco
+  }
+  if(vis_shown.val==-1||wifi_icon.txt!=home.wifi_icon.txt)
+  {
+    wifi_icon.txt=home.wifi_icon.txt
+  }
+  if(vis_shown.val==-1||wifi_icon.pco!=home.wifi_icon.pco)
+  {
+    wifi_icon.pco=home.wifi_icon.pco
+  }
+  if(vis_shown.val==-1||time.txt!=home.time.txt)
+  {
+    time.txt=home.time.txt
+  }
+  if(vis_shown.val==-1||meridiem.txt!=home.meridiem.txt)
+  {
+    meridiem.txt=home.meridiem.txt
+  }
   if(theme==0)
   {
     if(home.weather.pic>=1&&home.weather.pic<=15)
     {
-      weather.pic=home.weather.pic+136
+      sys0=home.weather.pic+136
+      if(vis_shown.val==-1||weather.pic!=sys0)
+      {
+        weather.pic=sys0
+      }
     }else
     {
-      weather.pic=137
+      if(vis_shown.val==-1||weather.pic!=137)
+      {
+        weather.pic=137
+      }
     }
   }else
   {
-    weather.pic=home.weather.pic
+    if(vis_shown.val==-1||weather.pic!=home.weather.pic)
+    {
+      weather.pic=home.weather.pic
+    }
   }
-  outdoor_temp.txt=home.outdoor_temp.txt
-  outdoor_temp.pco=home.outdoor_temp.pco
-  date.txt=home.date.txt
-  date.pco=home.date.pco
-  time.pco=home.time.pco
-  indr_temp.txt=home.indr_temp.txt
-  indr_temp.pco=home.indr_temp.pco
-  indr_temp_icon.txt=home.indr_temp_icon.txt
-  indr_temp_icon.pco=home.indr_temp_icon.pco
+  if(vis_shown.val==-1||outdoor_temp.txt!=home.outdoor_temp.txt)
+  {
+    outdoor_temp.txt=home.outdoor_temp.txt
+  }
+  if(vis_shown.val==-1||outdoor_temp.pco!=home.outdoor_temp.pco)
+  {
+    outdoor_temp.pco=home.outdoor_temp.pco
+  }
+  if(vis_shown.val==-1||date.txt!=home.date.txt)
+  {
+    date.txt=home.date.txt
+  }
+  if(vis_shown.val==-1||date.pco!=home.date.pco)
+  {
+    date.pco=home.date.pco
+  }
+  if(vis_shown.val==-1||time.pco!=home.time.pco)
+  {
+    time.pco=home.time.pco
+  }
+  if(vis_shown.val==-1||indr_temp.txt!=home.indr_temp.txt)
+  {
+    indr_temp.txt=home.indr_temp.txt
+  }
+  if(vis_shown.val==-1||indr_temp.pco!=home.indr_temp.pco)
+  {
+    indr_temp.pco=home.indr_temp.pco
+  }
+  if(vis_shown.val==-1||indr_temp_icon.txt!=home.indr_temp_icon.txt)
+  {
+    indr_temp_icon.txt=home.indr_temp_icon.txt
+  }
+  if(vis_shown.val==-1||indr_temp_icon.pco!=home.indr_temp_icon.pco)
+  {
+    indr_temp_icon.pco=home.indr_temp_icon.pco
+  }
 
   if(appearance_ok.val==0)
   {
-    icon01.txt=home.button01.txt
-    icon02.txt=home.button02.txt
-    icon03.txt=home.button03.txt
-    icon04.txt=home.button04.txt
-    icon05.txt=home.button05.txt
-    icon06.txt=home.button07.txt
+    if(vis_shown.val==-1||icon01.txt!=home.button01.txt)
+    {
+      icon01.txt=home.button01.txt
+    }
+    if(vis_shown.val==-1||icon02.txt!=home.button02.txt)
+    {
+      icon02.txt=home.button02.txt
+    }
+    if(vis_shown.val==-1||icon03.txt!=home.button03.txt)
+    {
+      icon03.txt=home.button03.txt
+    }
+    if(vis_shown.val==-1||icon04.txt!=home.button04.txt)
+    {
+      icon04.txt=home.button04.txt
+    }
+    if(vis_shown.val==-1||icon05.txt!=home.button05.txt)
+    {
+      icon05.txt=home.button05.txt
+    }
+    if(vis_shown.val==-1||icon06.txt!=home.button07.txt)
+    {
+      icon06.txt=home.button07.txt
+    }
   }
   if(auto01.val==1&&nav01.val==10)
   {
-    icon01.pco=home.button07.pco
+    if(vis_shown.val==-1||icon01.pco!=home.button07.pco)
+    {
+      icon01.pco=home.button07.pco
+    }
   }else if(auto01.val==1&&nav01.val==11)
   {
-    icon01.pco=home.button01.pco
+    if(vis_shown.val==-1||icon01.pco!=home.button01.pco)
+    {
+      icon01.pco=home.button01.pco
+    }
   }else
   {
-    icon01.pco=col01.val
+    if(vis_shown.val==-1||icon01.pco!=col01.val)
+    {
+      icon01.pco=col01.val
+    }
   }
   if(auto02.val==1&&nav02.val==10)
   {
-    icon02.pco=home.button07.pco
+    if(vis_shown.val==-1||icon02.pco!=home.button07.pco)
+    {
+      icon02.pco=home.button07.pco
+    }
   }else if(auto02.val==1&&nav02.val==11)
   {
-    icon02.pco=home.button02.pco
+    if(vis_shown.val==-1||icon02.pco!=home.button02.pco)
+    {
+      icon02.pco=home.button02.pco
+    }
   }else
   {
-    icon02.pco=col02.val
+    if(vis_shown.val==-1||icon02.pco!=col02.val)
+    {
+      icon02.pco=col02.val
+    }
   }
   if(auto03.val==1&&nav03.val==10)
   {
-    icon03.pco=home.button07.pco
+    if(vis_shown.val==-1||icon03.pco!=home.button07.pco)
+    {
+      icon03.pco=home.button07.pco
+    }
   }else if(auto03.val==1&&nav03.val==11)
   {
-    icon03.pco=home.button03.pco
+    if(vis_shown.val==-1||icon03.pco!=home.button03.pco)
+    {
+      icon03.pco=home.button03.pco
+    }
   }else
   {
-    icon03.pco=col03.val
+    if(vis_shown.val==-1||icon03.pco!=col03.val)
+    {
+      icon03.pco=col03.val
+    }
   }
   if(auto04.val==1&&nav04.val==10)
   {
-    icon04.pco=home.button07.pco
+    if(vis_shown.val==-1||icon04.pco!=home.button07.pco)
+    {
+      icon04.pco=home.button07.pco
+    }
   }else if(auto04.val==1&&nav04.val==11)
   {
-    icon04.pco=home.button04.pco
+    if(vis_shown.val==-1||icon04.pco!=home.button04.pco)
+    {
+      icon04.pco=home.button04.pco
+    }
   }else
   {
-    icon04.pco=col04.val
+    if(vis_shown.val==-1||icon04.pco!=col04.val)
+    {
+      icon04.pco=col04.val
+    }
   }
   if(auto05.val==1&&nav05.val==10)
   {
-    icon05.pco=home.button07.pco
+    if(vis_shown.val==-1||icon05.pco!=home.button07.pco)
+    {
+      icon05.pco=home.button07.pco
+    }
   }else if(auto05.val==1&&nav05.val==11)
   {
-    icon05.pco=home.button05.pco
+    if(vis_shown.val==-1||icon05.pco!=home.button05.pco)
+    {
+      icon05.pco=home.button05.pco
+    }
   }else
   {
-    icon05.pco=col05.val
+    if(vis_shown.val==-1||icon05.pco!=col05.val)
+    {
+      icon05.pco=col05.val
+    }
   }
   if(auto06.val==1&&nav06.val==10)
   {
-    icon06.pco=home.button07.pco
+    if(vis_shown.val==-1||icon06.pco!=home.button07.pco)
+    {
+      icon06.pco=home.button07.pco
+    }
   }else if(auto06.val==1&&nav06.val==11)
   {
-    icon06.pco=home.button06.pco
+    if(vis_shown.val==-1||icon06.pco!=home.button06.pco)
+    {
+      icon06.pco=home.button06.pco
+    }
   }else
   {
-    icon06.pco=col06.val
+    if(vis_shown.val==-1||icon06.pco!=col06.val)
+    {
+      icon06.pco=col06.val
+    }
   }
+  vis_shown.val=0
 
 on time.down:
   tm_home.en=1
