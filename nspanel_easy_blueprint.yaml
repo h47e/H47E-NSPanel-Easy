@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.2.3)"
+  name: "H47E NSPanel — Умный дом (9.2.4)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.3\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.4\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -9660,10 +9660,10 @@ actions:
                             continue_on_error: true
                           - *delay_boot
 
-                      - alias: Disable empty buttons pages
+                      - alias: Batch page availability
                         sequence:
                           - variables:
-                              txt_list_payload: >
+                              h47e_button_page_masks: >
                                 {% set ns = namespace(items=[]) %}
                                 {% for page in pages.buttonpages %}
                                   {% set pns = namespace(mask=0) %}
@@ -9678,18 +9678,9 @@ actions:
                                   {% set ns.items = ns.items + ["is_" ~ page ~ "=" ~ pns.mask] %}
                                 {% endfor %}
                                 {{ ns.items }}
-                          - action: 'esphome.{{ action_prefix }}_component_text_list'
-                            data:
-                              page: mem
-                              id: command
-                              txt_list: '{{ txt_list_payload }}'
-                            continue_on_error: true
-                          - *delay_boot
 
-                      - alias: Disable empty entity pages
-                        sequence:
                           - variables:
-                              txt_list_payload: >
+                              h47e_entity_page_masks: >
                                 {% set ns = namespace(items=[], any_entities=false) %}
                                 {% for page in pages.entitypages %}
                                   {% set has_entities = entities_pages.entities
@@ -9708,7 +9699,7 @@ actions:
                             data:
                               page: mem
                               id: command
-                              txt_list: '{{ txt_list_payload }}'
+                              txt_list: '{{ h47e_button_page_masks + h47e_entity_page_masks }}'
                             continue_on_error: true
                           - *delay_boot
 
