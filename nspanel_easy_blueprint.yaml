@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.1.9)"
+  name: "H47E NSPanel — Умный дом (9.2.0)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.1.9\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.0\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -6390,19 +6390,23 @@ triggers:
         id: left_button_state
         trigger: state
         entity_id: !input left_button_entity
+        from: null
       - alias: Left button - state entity
         id: left_button_alt_state
         trigger: state
         entity_id: !input left_button_state_entity
+        from: null
 
       - alias: Right button - entity
         id: right_button_state
         trigger: state
         entity_id: !input right_button_entity
+        from: null
       - alias: Right button - state entity
         id: right_button_alt_state
         trigger: state
         entity_id: !input right_button_state_entity
+        from: null
 
   - triggers:  # QRcode page
       - alias: QRcode entity
