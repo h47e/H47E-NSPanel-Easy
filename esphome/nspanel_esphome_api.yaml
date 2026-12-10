@@ -193,6 +193,104 @@ api:
               txt_list
             );
 
+    # Bounded batch of text-list component updates.
+    - action: component_text_batch
+      variables:
+        pages: string[]
+        ids: string[]
+        lengths: int[]
+        texts: string[]
+      then:
+        - lambda: |-
+            constexpr size_t MAX_BATCH = 8;
+            constexpr size_t MAX_TEXTS = 64;
+            constexpr size_t MAX_BYTES = 4096;
+
+            const size_t count = ids.size();
+
+            if (count == 0 ||
+                count > MAX_BATCH ||
+                pages.size() != count ||
+                lengths.size() != count ||
+                texts.size() > MAX_TEXTS) {
+              ESP_LOGW("${TAG_API}",
+                "Invalid text batch size");
+              return;
+            }
+
+            size_t expected = 0;
+            size_t bytes = 0;
+
+            // Validate the entire packet before applying.
+            for (size_t i = 0; i < count; ++i) {
+              if (ids[i].empty() ||
+                  lengths[i] <= 0 ||
+                  lengths[i] > MAX_TEXTS) {
+                ESP_LOGW("${TAG_API}",
+                  "Invalid text batch entry");
+                return;
+              }
+
+              if (pages[i] == "mem" &&
+                  (ids[i] == "command" ||
+                   ids[i] == "details_overlap")) {
+                ESP_LOGW("${TAG_API}",
+                  "Special text action cannot be batched");
+                return;
+              }
+
+              expected += static_cast<size_t>(lengths[i]);
+            }
+
+            if (expected != texts.size()) {
+              ESP_LOGW("${TAG_API}",
+                "Text batch length mismatch");
+              return;
+            }
+
+            for (const auto &txt : texts) {
+              if (txt.size() > MAX_BYTES - bytes) {
+                ESP_LOGW("${TAG_API}",
+                  "Text batch byte limit exceeded");
+                return;
+              }
+              bytes += txt.size();
+            }
+
+            const uint32_t started = millis();
+
+            size_t offset = 0;
+
+            for (size_t i = 0; i < count; ++i) {
+              std::vector<std::string> items;
+
+              const size_t length =
+                  static_cast<size_t>(lengths[i]);
+
+              items.reserve(length);
+
+              for (size_t j = 0; j < length; ++j) {
+                items.emplace_back(texts[offset++]);
+              }
+
+              if (pages[i] == "mem") {
+                blueprint_setting_received();
+              }
+
+              action_component_text_list->execute(
+                pages[i].c_str(),
+                ids[i].c_str(),
+                std::move(items)
+              );
+            }
+
+            ESP_LOGI("${TAG_API}",
+              "PROFILE text batch n=%u texts=%u total=%lu ms",
+              static_cast<unsigned>(count),
+              static_cast<unsigned>(texts.size()),
+              static_cast<unsigned long>(
+                millis() - started));
+
     # Updates the value of a specified component on the display.
     - action: component_val
       variables:
