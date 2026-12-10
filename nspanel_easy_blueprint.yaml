@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.1.7)"
+  name: "H47E NSPanel — Умный дом (9.1.8)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.1.7\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.1.8\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -8713,166 +8713,64 @@ actions:
                                 - '{{ h47e_name06 | string }}'
                             continue_on_error: true
                           - *delay_boot
-                          - alias: H47E tile 01 navigation
-                            action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: nav01
-                              val: !input h47e_tile01_page
-                            continue_on_error: true
-                          - *delay_boot
-                          - alias: H47E tile 02 navigation
-                            action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: nav02
-                              val: !input h47e_tile02_page
-                            continue_on_error: true
-                          - *delay_boot
-                          - alias: H47E tile 03 navigation
-                            action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: nav03
-                              val: !input h47e_tile03_page
-                            continue_on_error: true
-                          - *delay_boot
-                          - alias: H47E tile 04 navigation
-                            action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: nav04
-                              val: !input h47e_tile04_page
-                            continue_on_error: true
-                          - *delay_boot
-                          - alias: H47E tile 05 navigation
-                            action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: nav05
-                              val: !input h47e_tile05_page
-                            continue_on_error: true
-                          - *delay_boot
-                          - alias: H47E tile 06 navigation
-                            action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: nav06
-                              val: !input h47e_tile06_page
-                            continue_on_error: true
-                          - *delay_boot
-                          - alias: H47E tile 01 appearance
+                          - alias: H47E home settings variables
                             variables:
+                              h47e_nav01: !input h47e_tile01_page
                               h47e_icon01: !input h47e_tile01_icon
-                              h47e_color: !input h47e_tile01_color
-                              h47e_auto: !input h47e_tile01_auto_color
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: col01
-                              val: '{{ ((h47e_color[0] // 8) * 2048) + ((h47e_color[1] // 4) * 32) + (h47e_color[2] // 8) }}'
-                            continue_on_error: true
-                          - *delay_boot
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: auto01
-                              val: '{{ 1 if h47e_auto else 0 }}'
-                            continue_on_error: true
-                          - *delay_boot
-                          - alias: H47E tile 02 appearance
-                            variables:
+                              h47e_rgb01: !input h47e_tile01_color
+                              h47e_auto01: !input h47e_tile01_auto_color
+                              h47e_nav02: !input h47e_tile02_page
                               h47e_icon02: !input h47e_tile02_icon
-                              h47e_color: !input h47e_tile02_color
-                              h47e_auto: !input h47e_tile02_auto_color
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: col02
-                              val: '{{ ((h47e_color[0] // 8) * 2048) + ((h47e_color[1] // 4) * 32) + (h47e_color[2] // 8) }}'
-                            continue_on_error: true
-                          - *delay_boot
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: auto02
-                              val: '{{ 1 if h47e_auto else 0 }}'
-                            continue_on_error: true
-                          - *delay_boot
-                          - alias: H47E tile 03 appearance
-                            variables:
+                              h47e_rgb02: !input h47e_tile02_color
+                              h47e_auto02: !input h47e_tile02_auto_color
+                              h47e_nav03: !input h47e_tile03_page
                               h47e_icon03: !input h47e_tile03_icon
-                              h47e_color: !input h47e_tile03_color
-                              h47e_auto: !input h47e_tile03_auto_color
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: col03
-                              val: '{{ ((h47e_color[0] // 8) * 2048) + ((h47e_color[1] // 4) * 32) + (h47e_color[2] // 8) }}'
-                            continue_on_error: true
-                          - *delay_boot
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: auto03
-                              val: '{{ 1 if h47e_auto else 0 }}'
-                            continue_on_error: true
-                          - *delay_boot
-                          - alias: H47E tile 04 appearance
-                            variables:
+                              h47e_rgb03: !input h47e_tile03_color
+                              h47e_auto03: !input h47e_tile03_auto_color
+                              h47e_nav04: !input h47e_tile04_page
                               h47e_icon04: !input h47e_tile04_icon
-                              h47e_color: !input h47e_tile04_color
-                              h47e_auto: !input h47e_tile04_auto_color
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: col04
-                              val: '{{ ((h47e_color[0] // 8) * 2048) + ((h47e_color[1] // 4) * 32) + (h47e_color[2] // 8) }}'
-                            continue_on_error: true
-                          - *delay_boot
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: auto04
-                              val: '{{ 1 if h47e_auto else 0 }}'
-                            continue_on_error: true
-                          - *delay_boot
-                          - alias: H47E tile 05 appearance
-                            variables:
+                              h47e_rgb04: !input h47e_tile04_color
+                              h47e_auto04: !input h47e_tile04_auto_color
+                              h47e_nav05: !input h47e_tile05_page
                               h47e_icon05: !input h47e_tile05_icon
-                              h47e_color: !input h47e_tile05_color
-                              h47e_auto: !input h47e_tile05_auto_color
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: col05
-                              val: '{{ ((h47e_color[0] // 8) * 2048) + ((h47e_color[1] // 4) * 32) + (h47e_color[2] // 8) }}'
-                            continue_on_error: true
-                          - *delay_boot
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: home_simple
-                              id: auto05
-                              val: '{{ 1 if h47e_auto else 0 }}'
-                            continue_on_error: true
-                          - *delay_boot
-                          - alias: H47E tile 06 appearance
-                            variables:
+                              h47e_rgb05: !input h47e_tile05_color
+                              h47e_auto05: !input h47e_tile05_auto_color
+                              h47e_nav06: !input h47e_tile06_page
                               h47e_icon06: !input h47e_tile06_icon
-                              h47e_color: !input h47e_tile06_color
-                              h47e_auto: !input h47e_tile06_auto_color
-                          - action: 'esphome.{{ action_prefix }}_component_val'
+                              h47e_rgb06: !input h47e_tile06_color
+                              h47e_auto06: !input h47e_tile06_auto_color
+                          - alias: H47E batch home navigation
+                            action: 'esphome.{{ action_prefix }}_component_text_list'
                             data:
-                              page: home_simple
-                              id: col06
-                              val: '{{ ((h47e_color[0] // 8) * 2048) + ((h47e_color[1] // 4) * 32) + (h47e_color[2] // 8) }}'
+                              page: mem
+                              id: command
+                              txt_list:
+                                - "home_simple.nav01.val={{ h47e_nav01 | int }}"
+                                - "home_simple.nav02.val={{ h47e_nav02 | int }}"
+                                - "home_simple.nav03.val={{ h47e_nav03 | int }}"
+                                - "home_simple.nav04.val={{ h47e_nav04 | int }}"
+                                - "home_simple.nav05.val={{ h47e_nav05 | int }}"
+                                - "home_simple.nav06.val={{ h47e_nav06 | int }}"
                             continue_on_error: true
                           - *delay_boot
-                          - action: 'esphome.{{ action_prefix }}_component_val'
+                          - alias: H47E batch home colors
+                            action: 'esphome.{{ action_prefix }}_component_text_list'
                             data:
-                              page: home_simple
-                              id: auto06
-                              val: '{{ 1 if h47e_auto else 0 }}'
+                              page: mem
+                              id: command
+                              txt_list:
+                                - "home_simple.col01.val={{ ((h47e_rgb01[0] // 8) * 2048) + ((h47e_rgb01[1] // 4) * 32) + (h47e_rgb01[2] // 8) }}"
+                                - "home_simple.auto01.val={{ 1 if h47e_auto01 else 0 }}"
+                                - "home_simple.col02.val={{ ((h47e_rgb02[0] // 8) * 2048) + ((h47e_rgb02[1] // 4) * 32) + (h47e_rgb02[2] // 8) }}"
+                                - "home_simple.auto02.val={{ 1 if h47e_auto02 else 0 }}"
+                                - "home_simple.col03.val={{ ((h47e_rgb03[0] // 8) * 2048) + ((h47e_rgb03[1] // 4) * 32) + (h47e_rgb03[2] // 8) }}"
+                                - "home_simple.auto03.val={{ 1 if h47e_auto03 else 0 }}"
+                                - "home_simple.col04.val={{ ((h47e_rgb04[0] // 8) * 2048) + ((h47e_rgb04[1] // 4) * 32) + (h47e_rgb04[2] // 8) }}"
+                                - "home_simple.auto04.val={{ 1 if h47e_auto04 else 0 }}"
+                                - "home_simple.col05.val={{ ((h47e_rgb05[0] // 8) * 2048) + ((h47e_rgb05[1] // 4) * 32) + (h47e_rgb05[2] // 8) }}"
+                                - "home_simple.auto05.val={{ 1 if h47e_auto05 else 0 }}"
+                                - "home_simple.col06.val={{ ((h47e_rgb06[0] // 8) * 2048) + ((h47e_rgb06[1] // 4) * 32) + (h47e_rgb06[2] // 8) }}"
+                                - "home_simple.auto06.val={{ 1 if h47e_auto06 else 0 }}"
                             continue_on_error: true
                           - *delay_boot
                           - alias: H47E batch home icons
