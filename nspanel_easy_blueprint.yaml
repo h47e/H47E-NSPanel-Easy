@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.1.6)"
+  name: "H47E NSPanel — Умный дом (9.1.7)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.1.6\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.1.7\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -8761,39 +8761,11 @@ actions:
                               val: !input h47e_tile06_page
                             continue_on_error: true
                           - *delay_boot
-                          - alias: H47E reset icon buffer
-                            action: 'esphome.{{ action_prefix }}_component_text_list'
-                            data:
-                              page: mem
-                              id: command
-                              txt_list:
-                                - 'home_simple.appearance_ok.val=0'
-                                - 'home_simple.glyph01.txt=""'
-                                - 'home_simple.glyph02.txt=""'
-                                - 'home_simple.glyph03.txt=""'
-                                - 'home_simple.glyph04.txt=""'
-                                - 'home_simple.glyph05.txt=""'
-                                - 'home_simple.glyph06.txt=""'
-                            continue_on_error: true
-                          - *delay_boot
                           - alias: H47E tile 01 appearance
                             variables:
-                              h47e_icon: !input h47e_tile01_icon
+                              h47e_icon01: !input h47e_tile01_icon
                               h47e_color: !input h47e_tile01_color
                               h47e_auto: !input h47e_tile01_auto_color
-                          - action: 'esphome.{{ action_prefix }}_component_text_list'
-                            data:
-                              page: home_simple
-                              id: glyph01
-                              txt_list:
-                                - >-
-                                  {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
-                                  {{ special_icons[icon] if icon in special_icons
-                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
-                                    if icon and ("," ~ icon ~ ",") in all_icon_names
-                                    else "\uE299" }}
-                            continue_on_error: true
-                          - *delay_boot
                           - action: 'esphome.{{ action_prefix }}_component_val'
                             data:
                               page: home_simple
@@ -8810,22 +8782,9 @@ actions:
                           - *delay_boot
                           - alias: H47E tile 02 appearance
                             variables:
-                              h47e_icon: !input h47e_tile02_icon
+                              h47e_icon02: !input h47e_tile02_icon
                               h47e_color: !input h47e_tile02_color
                               h47e_auto: !input h47e_tile02_auto_color
-                          - action: 'esphome.{{ action_prefix }}_component_text_list'
-                            data:
-                              page: home_simple
-                              id: glyph02
-                              txt_list:
-                                - >-
-                                  {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
-                                  {{ special_icons[icon] if icon in special_icons
-                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
-                                    if icon and ("," ~ icon ~ ",") in all_icon_names
-                                    else "\uE299" }}
-                            continue_on_error: true
-                          - *delay_boot
                           - action: 'esphome.{{ action_prefix }}_component_val'
                             data:
                               page: home_simple
@@ -8842,22 +8801,9 @@ actions:
                           - *delay_boot
                           - alias: H47E tile 03 appearance
                             variables:
-                              h47e_icon: !input h47e_tile03_icon
+                              h47e_icon03: !input h47e_tile03_icon
                               h47e_color: !input h47e_tile03_color
                               h47e_auto: !input h47e_tile03_auto_color
-                          - action: 'esphome.{{ action_prefix }}_component_text_list'
-                            data:
-                              page: home_simple
-                              id: glyph03
-                              txt_list:
-                                - >-
-                                  {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
-                                  {{ special_icons[icon] if icon in special_icons
-                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
-                                    if icon and ("," ~ icon ~ ",") in all_icon_names
-                                    else "\uE299" }}
-                            continue_on_error: true
-                          - *delay_boot
                           - action: 'esphome.{{ action_prefix }}_component_val'
                             data:
                               page: home_simple
@@ -8874,22 +8820,9 @@ actions:
                           - *delay_boot
                           - alias: H47E tile 04 appearance
                             variables:
-                              h47e_icon: !input h47e_tile04_icon
+                              h47e_icon04: !input h47e_tile04_icon
                               h47e_color: !input h47e_tile04_color
                               h47e_auto: !input h47e_tile04_auto_color
-                          - action: 'esphome.{{ action_prefix }}_component_text_list'
-                            data:
-                              page: home_simple
-                              id: glyph04
-                              txt_list:
-                                - >-
-                                  {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
-                                  {{ special_icons[icon] if icon in special_icons
-                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
-                                    if icon and ("," ~ icon ~ ",") in all_icon_names
-                                    else "\uE299" }}
-                            continue_on_error: true
-                          - *delay_boot
                           - action: 'esphome.{{ action_prefix }}_component_val'
                             data:
                               page: home_simple
@@ -8906,22 +8839,9 @@ actions:
                           - *delay_boot
                           - alias: H47E tile 05 appearance
                             variables:
-                              h47e_icon: !input h47e_tile05_icon
+                              h47e_icon05: !input h47e_tile05_icon
                               h47e_color: !input h47e_tile05_color
                               h47e_auto: !input h47e_tile05_auto_color
-                          - action: 'esphome.{{ action_prefix }}_component_text_list'
-                            data:
-                              page: home_simple
-                              id: glyph05
-                              txt_list:
-                                - >-
-                                  {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
-                                  {{ special_icons[icon] if icon in special_icons
-                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
-                                    if icon and ("," ~ icon ~ ",") in all_icon_names
-                                    else "\uE299" }}
-                            continue_on_error: true
-                          - *delay_boot
                           - action: 'esphome.{{ action_prefix }}_component_val'
                             data:
                               page: home_simple
@@ -8938,22 +8858,9 @@ actions:
                           - *delay_boot
                           - alias: H47E tile 06 appearance
                             variables:
-                              h47e_icon: !input h47e_tile06_icon
+                              h47e_icon06: !input h47e_tile06_icon
                               h47e_color: !input h47e_tile06_color
                               h47e_auto: !input h47e_tile06_auto_color
-                          - action: 'esphome.{{ action_prefix }}_component_text_list'
-                            data:
-                              page: home_simple
-                              id: glyph06
-                              txt_list:
-                                - >-
-                                  {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
-                                  {{ special_icons[icon] if icon in special_icons
-                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
-                                    if icon and ("," ~ icon ~ ",") in all_icon_names
-                                    else "\uE299" }}
-                            continue_on_error: true
-                          - *delay_boot
                           - action: 'esphome.{{ action_prefix }}_component_val'
                             data:
                               page: home_simple
@@ -8968,11 +8875,56 @@ actions:
                               val: '{{ 1 if h47e_auto else 0 }}'
                             continue_on_error: true
                           - *delay_boot
-                          - action: 'esphome.{{ action_prefix }}_component_val'
+                          - alias: H47E batch home icons
+                            action: 'esphome.{{ action_prefix }}_component_text_list'
                             data:
-                              page: home_simple
-                              id: appearance_ok
-                              val: 1
+                              page: mem
+                              id: command
+                              txt_list:
+                                - 'home_simple.appearance_ok.val=0'
+                                - >-
+                                  {%- set icon = h47e_icon01.split("mdi:") | last if h47e_icon01 is string else "" -%}
+                                  {%- set glyph = special_icons[icon] if icon in special_icons
+                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
+                                    if icon and ("," ~ icon ~ ",") in all_icon_names
+                                    else "\uE299" -%}
+                                  {{ 'home_simple.glyph01.txt="' ~ glyph ~ '"' }}
+                                - >-
+                                  {%- set icon = h47e_icon02.split("mdi:") | last if h47e_icon02 is string else "" -%}
+                                  {%- set glyph = special_icons[icon] if icon in special_icons
+                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
+                                    if icon and ("," ~ icon ~ ",") in all_icon_names
+                                    else "\uE299" -%}
+                                  {{ 'home_simple.glyph02.txt="' ~ glyph ~ '"' }}
+                                - >-
+                                  {%- set icon = h47e_icon03.split("mdi:") | last if h47e_icon03 is string else "" -%}
+                                  {%- set glyph = special_icons[icon] if icon in special_icons
+                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
+                                    if icon and ("," ~ icon ~ ",") in all_icon_names
+                                    else "\uE299" -%}
+                                  {{ 'home_simple.glyph03.txt="' ~ glyph ~ '"' }}
+                                - >-
+                                  {%- set icon = h47e_icon04.split("mdi:") | last if h47e_icon04 is string else "" -%}
+                                  {%- set glyph = special_icons[icon] if icon in special_icons
+                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
+                                    if icon and ("," ~ icon ~ ",") in all_icon_names
+                                    else "\uE299" -%}
+                                  {{ 'home_simple.glyph04.txt="' ~ glyph ~ '"' }}
+                                - >-
+                                  {%- set icon = h47e_icon05.split("mdi:") | last if h47e_icon05 is string else "" -%}
+                                  {%- set glyph = special_icons[icon] if icon in special_icons
+                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
+                                    if icon and ("," ~ icon ~ ",") in all_icon_names
+                                    else "\uE299" -%}
+                                  {{ 'home_simple.glyph05.txt="' ~ glyph ~ '"' }}
+                                - >-
+                                  {%- set icon = h47e_icon06.split("mdi:") | last if h47e_icon06 is string else "" -%}
+                                  {%- set glyph = special_icons[icon] if icon in special_icons
+                                    else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ icon ~ ",")].count(",")))
+                                    if icon and ("," ~ icon ~ ",") in all_icon_names
+                                    else "\uE299" -%}
+                                  {{ 'home_simple.glyph06.txt="' ~ glyph ~ '"' }}
+                                - 'home_simple.appearance_ok.val=1'
                             continue_on_error: true
                           - *delay_boot
                           - alias: Temperatures appearance
