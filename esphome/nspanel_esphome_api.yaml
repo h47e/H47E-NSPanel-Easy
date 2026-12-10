@@ -85,6 +85,72 @@ api:
               color565
             );
 
+    # Bounded batch of component color updates.
+    - action: component_color_batch
+      variables:
+        pages: string[]
+        ids: string[]
+        colors: int[]
+      then:
+        - lambda: |-
+            constexpr size_t MAX_BATCH = 8;
+            const size_t count = ids.size();
+
+            if (count == 0 ||
+                count > MAX_BATCH ||
+                pages.size() != count ||
+                colors.size() != count * 3) {
+              ESP_LOGW("${TAG_API}",
+                "Invalid color batch size");
+              return;
+            }
+
+            // Validate the entire batch before applying it.
+            for (size_t i = 0; i < count; ++i) {
+              if (ids[i].empty()) {
+                ESP_LOGW("${TAG_API}",
+                  "Empty component ID in color batch");
+                return;
+              }
+            }
+
+            for (const auto value : colors) {
+              if (value < 0 || value > 255) {
+                ESP_LOGW("${TAG_API}",
+                  "Invalid RGB value in color batch");
+                return;
+              }
+            }
+
+            const uint32_t started = millis();
+
+            auto rgb = colors;
+            rgb.resize(3);
+
+            for (size_t i = 0; i < count; ++i) {
+              const size_t pos = i * 3;
+
+              rgb[0] = colors[pos];
+              rgb[1] = colors[pos + 1];
+              rgb[2] = colors[pos + 2];
+
+              if (pages[i] == "mem") {
+                blueprint_setting_received();
+              }
+
+              action_component_color->execute(
+                pages[i].c_str(),
+                ids[i].c_str(),
+                rgbTo565(rgb)
+              );
+            }
+
+            ESP_LOGI("${TAG_API}",
+              "PROFILE color batch n=%u total=%lu ms",
+              static_cast<unsigned>(count),
+              static_cast<unsigned long>(
+                millis() - started));
+
     # Updates the text of a specified component on the display using a list of values.
     # Replaces the former `component_text` action. Single-value calls should pass a
     # one-element list. For Nextion-targeted pages, the final element wins (the script
