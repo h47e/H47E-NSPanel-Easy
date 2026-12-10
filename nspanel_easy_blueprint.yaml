@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.2.1)"
+  name: "H47E NSPanel — Умный дом (9.2.2)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.1\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.2\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -10075,6 +10075,32 @@ actions:
                                       name: '{{ repeat.item.name if repeat.item.name is defined else None }}'
                                     unit_of_measurement: '{{ state_attr(entity_id, "unit_of_measurement") | default("") }}'
                                 - *variable_entity
+                                - variables:
+                                    h47e_row_value: &value_with_unit_and_translations
+                                      - >
+                                        {{
+                                          (
+                                            (
+                                              (
+                                                (entity_state | float(0) | round(0) | int | string)
+                                                if repeat.item.page | default('') == 'entitypage01'
+                                                and state_attr(entity_id, 'device_class') == 'humidity'
+                                                else states(entity_id, rounded=true)
+                                              ) ~ (
+                                                ("" if compact_unit_display else " ") ~ unit_of_measurement
+                                                if unit_of_measurement is string and unit_of_measurement | length > 0
+                                                else ""
+                                              )
+                                            )
+                                            if is_number(entity_state)
+                                            else state_translated(entity_id)
+                                          ) | regex_replace('\s+', ' ') | trim
+                                          if entity_id_valid and entity_has_value
+                                          else "_{_unavailable_}_"
+                                        }}
+                                - variables:
+                                    h47e_row_batched: >-
+                                      {{ page_constructor and entity_id_valid and entity_has_value and (h47e_row_value[0] | string) not in ['_{_unavailable_}_', '_{_unknown_}_', '_{_no_name_}_'] }}
                                 - alias: Entities pages - Constructor
                                   if: '{{ page_constructor }}'
                                   then:
@@ -10090,36 +10116,21 @@ actions:
                                               {{ repeat.item.component }}_icon.txt=""
                                             {% endif %}
                                           - '{{ repeat.item.component }}_label.txt="{{ entity_name }}"'
+                                          - >-
+                                            {%- if h47e_row_batched -%}
+                                              {{ repeat.item.page ~ '.' ~ repeat.item.component ~ '.txt=' ~
+                                                 (h47e_row_value[0] | string | to_json(ensure_ascii=False)) }}
+                                            {%- endif -%}
                                       continue_on_error: true
                                     - *delay_default
                                 - alias: Entities pages - Values (with icons)
-                                  sequence:
+                                  if: '{{ not h47e_row_batched }}'
+                                  then:
                                     - action: 'esphome.{{ action_prefix }}_component_text_list'
                                       data:
                                         page: '{{ repeat.item.page }}'
                                         id: '{{ repeat.item.component }}'
-                                        txt_list: &value_with_unit_and_translations
-                                          - >
-                                            {{
-                                              (
-                                                (
-                                                  (
-                                                    (entity_state | float(0) | round(0) | int | string)
-                                                    if repeat.item.page | default('') == 'entitypage01'
-                                                    and state_attr(entity_id, 'device_class') == 'humidity'
-                                                    else states(entity_id, rounded=true)
-                                                  ) ~ (
-                                                    ("" if compact_unit_display else " ") ~ unit_of_measurement
-                                                    if unit_of_measurement is string and unit_of_measurement | length > 0
-                                                    else ""
-                                                  )
-                                                )
-                                                if is_number(entity_state)
-                                                else state_translated(entity_id)
-                                              ) | regex_replace('\s+', ' ') | trim
-                                              if entity_id_valid and entity_has_value
-                                              else "_{_unavailable_}_"
-                                            }}
+                                        txt_list: *value_with_unit_and_translations
                                       continue_on_error: true
                                     - *delay_default
 
