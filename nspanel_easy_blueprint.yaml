@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.2.0)"
+  name: "H47E NSPanel — Умный дом (9.2.1)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.0\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.1\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -10928,6 +10928,10 @@ actions:
                             continue_on_error: true
                           - *delay_default
 
+                  - alias: H47E skip unused detail page processing
+                    condition: template
+                    value_template: '{{ nspanel_event.page in pages.detailed_entity }}'
+
                   - variables:
                       entity_details_pages_max_refreshes: !input entity_details_pages_max_refreshes
                       entity_details_pages_debounce_ms: !input entity_details_pages_debounce
@@ -11369,7 +11373,8 @@ actions:
                         # `display_value` for the three pages, instead of one in each page's rendering (#657). Afterwards,
                         # "Update page values" keeps each value current from its own entity.
                         - alias: Page values
-                          sequence:
+                          if: '{{ repeat.index == 1 and current_page_from_sensor in [pages.climate, pages.water_heater] }}'
+                          then:
                             - &variables-climate_page
                               variables:
                                 climate_page_entities:
