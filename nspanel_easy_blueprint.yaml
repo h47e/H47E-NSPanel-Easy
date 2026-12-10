@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.2.4)"
+  name: "H47E NSPanel — Умный дом (9.2.5)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.4\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.5\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -5709,6 +5709,12 @@ blueprint:
               step: 1
               unit_of_measurement: milliseconds
               mode: box
+        h47e_batch_subscriptions:
+          name: "Пакетная передача подписок ESPHome"
+          description: "Экспериментальный режим. Требуется прошивка с сервисом api_subscribe_batch. Для старых прошивок оставьте выключенным."
+          default: false
+          selector:
+            boolean: {}
         delay_boot:
           name: "Задержка команды во время запуска"
           description: "Задержка между последовательными вызовами служб Home Assistant в панель во время последовательности запуска. Запуск включает в себя большой поток команд (настройки, иконки, инициализация компонентов), поэтому значение немного выше задержки времени выполнения является безопасным по умолчанию. Значение по умолчанию в 50 мс хорошо работает для большинства настроек. Значения выше 100 мс редко нужны."
@@ -8452,51 +8458,130 @@ actions:
                                   push_id: '{{ utcnow().strftime("%Y%m%dT%H%M%S%f") }}'
                               # The icon names are not sent here: the panel asks for them, one block at a time
                               # (event `icon_names_request`, see "Icon names request").
-                              - repeat:
-                                  for_each: '{{ api_subscriptions }}'
-                                  sequence:
-                                    - condition: '{{ repeat.item.entity.split(".") | count == 2 }}'
-                                    - variables:
-                                        entity_id: '{{ repeat.item.entity }}'
-                                        icon_color_rgb_valid: >
-                                          {{
-                                            repeat.item.icon_color_rgb is defined and
-                                            repeat.item.icon_color_rgb is list and
-                                            repeat.item.icon_color_rgb | count == 3
-                                          }}
-                                        sub_device_class: '{{ state_attr(entity_id, "device_class") | default("", true) }}'
-                                        # Icon sent by name with the binding: the override, else the entity's own `icon` attribute
-                                        # (except for the domains whose icon follows the state); otherwise none, and the panel
-                                        # resolves it from the domain, device class and state with the icon table.
-                                        sub_icon_name: >-
-                                          {%- set override = repeat.item.icon
-                                                if repeat.item.icon is defined and repeat.item.icon is string and repeat.item.icon is match "mdi:"
-                                                else "" -%}
-                                          {%- set icon_attr = state_attr(entity_id, "icon") -%}
-                                          {%- set attribute = icon_attr
-                                                if icon_attr is string and icon_attr is match "mdi:" and
-                                                  entity_id.split(".")[0] not in ["alarm_control_panel", "climate", "cover", "lock", "water_heater"]
-                                                else "" -%}
-                                          {%- set override_known = override and
-                                                (override[4:] in special_icons or ("," ~ override[4:] ~ ",") in all_icon_names) -%}
-                                          {{ override if override_known else attribute }}
+                              - variables:
+                                  h47e_batch_enabled: !input h47e_batch_subscriptions
+                              - alias: Select subscription transport
+                                if: '{{ h47e_batch_enabled }}'
+                                then:
+                                  - variables:
+                                      h47e_batch_rows: >-
+                                        {%- set ns = namespace(rows=[]) -%}
+                                        {%- for binding in api_subscriptions -%}
+                                          {%- if binding.entity.split(".") | count == 2 -%}
+                                            {%- set entity_id = binding.entity -%}
+                                            {%- set custom_color =
+                                              binding.icon_color_rgb is defined and
+                                              binding.icon_color_rgb is list and
+                                              binding.icon_color_rgb | count == 3 -%}
+                                            {%- set color_on =
+                                              binding.icon_color_rgb if custom_color
+                                              else nextion.color.on -%}
+                                            {%- set color_off =
+                                              binding.icon_color_rgb if custom_color
+                                              else nextion.color.off -%}
+                                            {%- set override = binding.icon
+                                              if binding.icon is defined and
+                                              binding.icon is string and
+                                              binding.icon is match "mdi:"
+                                              else "" -%}
+                                            {%- set icon_attr =
+                                              state_attr(entity_id, "icon") -%}
+                                            {%- set attribute_icon = icon_attr
+                                              if icon_attr is string and
+                                              icon_attr is match "mdi:" and
+                                              entity_id.split(".")[0] not in
+                                              ["alarm_control_panel", "climate",
+                                               "cover", "lock", "water_heater"]
+                                              else "" -%}
+                                            {%- set override_known = override and
+                                              (override[4:] in special_icons or
+                                              ("," ~ override[4:] ~ ",") in all_icon_names) -%}
+                                            {%- set icon_name =
+                                              override if override_known
+                                              else attribute_icon -%}
+                                            {%- set text = [
+                                              binding.page | string,
+                                              binding.component | string,
+                                              entity_id | string,
+                                              state_attr(entity_id, "device_class")
+                                                | default("", true) | string,
+                                              binding.attribute
+                                                | default("", true) | string,
+                                              "",
+                                              "",
+                                              icon_name | string
+                                            ] -%}
+                                            {%- set values =
+                                              (color_on | map("int") | list) +
+                                              (color_off | map("int") | list) +
+                                              [1 if binding.inverted
+                                                | default(false) | bool else 0] -%}
+                                            {%- set ns.rows = ns.rows + [
+                                              {"text": text, "values": values}
+                                            ] -%}
+                                          {%- endif -%}
+                                        {%- endfor -%}
+                                        {{ ns.rows }}
+                                  - repeat:
+                                      for_each: '{{ h47e_batch_rows | batch(8) | list }}'
+                                      sequence:
+                                        - action: 'esphome.{{ action_prefix }}_api_subscribe_batch'
+                                          data:
+                                            push_id: '{{ push_id }}'
+                                            binding_text: >-
+                                              {{ repeat.item | map(attribute="text")
+                                                 | sum(start=[]) }}
+                                            binding_values: >-
+                                              {{ repeat.item | map(attribute="values")
+                                                 | sum(start=[]) }}
+                                          continue_on_error: true
+                                        - *delay_default
+                                else:
+                                  - repeat:
+                                      for_each: '{{ api_subscriptions }}'
+                                      sequence:
+                                        - condition: '{{ repeat.item.entity.split(".") | count == 2 }}'
+                                        - variables:
+                                            entity_id: '{{ repeat.item.entity }}'
+                                            icon_color_rgb_valid: >
+                                              {{
+                                                repeat.item.icon_color_rgb is defined and
+                                                repeat.item.icon_color_rgb is list and
+                                                repeat.item.icon_color_rgb | count == 3
+                                              }}
+                                            sub_device_class: '{{ state_attr(entity_id, "device_class") | default("", true) }}'
+                                            # Icon sent by name with the binding: the override, else the entity's own `icon` attribute
+                                            # (except for the domains whose icon follows the state); otherwise none, and the panel
+                                            # resolves it from the domain, device class and state with the icon table.
+                                            sub_icon_name: >-
+                                              {%- set override = repeat.item.icon
+                                                    if repeat.item.icon is defined and repeat.item.icon is string and repeat.item.icon is match "mdi:"
+                                                    else "" -%}
+                                              {%- set icon_attr = state_attr(entity_id, "icon") -%}
+                                              {%- set attribute = icon_attr
+                                                    if icon_attr is string and icon_attr is match "mdi:" and
+                                                      entity_id.split(".")[0] not in ["alarm_control_panel", "climate", "cover", "lock", "water_heater"]
+                                                    else "" -%}
+                                              {%- set override_known = override and
+                                                    (override[4:] in special_icons or ("," ~ override[4:] ~ ",") in all_icon_names) -%}
+                                              {{ override if override_known else attribute }}
 
-                                    - action: 'esphome.{{ action_prefix }}_api_subscribe'
-                                      data:
-                                        push_id: '{{ push_id }}'
-                                        page: '{{ repeat.item.page }}'
-                                        component: '{{ repeat.item.component }}'
-                                        entity: '{{ entity_id }}'
-                                        device_class: '{{ sub_device_class }}'
-                                        attribute: '{{ repeat.item.attribute | default("", true) }}'
-                                        icon_on: ''
-                                        icon_off: ''
-                                        color_on: '{{ repeat.item.icon_color_rgb if icon_color_rgb_valid else nextion.color.on }}'
-                                        color_off: '{{ repeat.item.icon_color_rgb if icon_color_rgb_valid else nextion.color.off }}'
-                                        inverted: '{{ repeat.item.inverted | default(false) }}'
-                                        icon_name: '{{ sub_icon_name }}'
-                                      continue_on_error: true
-                                    - *delay_default
+                                        - action: 'esphome.{{ action_prefix }}_api_subscribe'
+                                          data:
+                                            push_id: '{{ push_id }}'
+                                            page: '{{ repeat.item.page }}'
+                                            component: '{{ repeat.item.component }}'
+                                            entity: '{{ entity_id }}'
+                                            device_class: '{{ sub_device_class }}'
+                                            attribute: '{{ repeat.item.attribute | default("", true) }}'
+                                            icon_on: ''
+                                            icon_off: ''
+                                            color_on: '{{ repeat.item.icon_color_rgb if icon_color_rgb_valid else nextion.color.on }}'
+                                            color_off: '{{ repeat.item.icon_color_rgb if icon_color_rgb_valid else nextion.color.off }}'
+                                            inverted: '{{ repeat.item.inverted | default(false) }}'
+                                            icon_name: '{{ sub_icon_name }}'
+                                          continue_on_error: true
+                                        - *delay_default
 
                               - action: 'esphome.{{ action_prefix }}_api_subscribe_end'
                                 data:
