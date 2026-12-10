@@ -36,6 +36,7 @@ Exit code: 0 when both render the same, 1 on any difference.
 """
 
 import datetime
+import json
 import itertools
 import math
 import random
@@ -146,19 +147,73 @@ def load_branch(path):
     units = find(branch, lambda d: isinstance(d.get("weather_units"), (str, dict)))
     params = find(branch, lambda d: isinstance(d.get("parameters"), (str, list)))
     repeat = find(branch, lambda d: "parameters" in str(d.get("for_each", "")))
-    if units is None or params is None or repeat is None:
-        sys.exit(f"ERROR: 'weather_units', 'parameters' or its 'for_each' not found in {path}")
-    branch_parts = (units["weather_units"], params["parameters"], repeat["for_each"], global_step["variables"]["nextion"])
+    packet = find(branch, lambda d: isinstance(d.get("weather_commands"), str))
+    if units is None or params is None or (repeat is None and packet is None):
+        sys.exit(f"ERROR: weather variables or display commands not found in {path}")
+    branch_parts = (
+        units["weather_units"],
+        params["parameters"],
+        repeat["for_each"] if repeat else None,
+        global_step["variables"]["nextion"],
+        packet["weather_commands"] if packet else None,
+    )
     return branch_parts, load_forecast(branch, path, units["weather_units"])
 
 
 def run_branch(hass, branch, db, context):
     """Render the units and parameters, then the texts sent to the panel for each visible field."""
-    units_source, params_source, for_each, nextion = branch
+    units_source, params_source, for_each, nextion, packet = branch
     hass.db = db
     context = dict(context, nextion=nextion)
     context["weather_units"] = render(hass, units_source, context)
     context["parameters"] = render(hass, params_source, context)
+    if packet is not None:
+        hass.env.filters["to_json"] = json.dumps
+
+        context.update(
+            page_name="weather01",
+            temp_min=-2,
+            temp_max=3,
+            temperature_string="-2°C / 3°C",
+        )
+
+        commands = render(hass, packet, context)
+
+        assert isinstance(commands, list)
+        assert 1 <= len(commands) <= 11
+
+        assert commands[0] == (
+            'weather01.temperature.txt="-2°C / 3°C"'
+        )
+
+        sent = []
+
+        for index in range(1, len(commands), 2):
+            slot = (index + 1) // 2
+
+            value_prefix = f"weather01.value{slot:02d}.txt="
+            icon_prefix = f"weather01.value{slot:02d}_icon.txt="
+
+            assert commands[index].startswith(value_prefix)
+            assert commands[index + 1].startswith(icon_prefix)
+
+            sent.append((
+                json.loads(commands[index][len(value_prefix):]),
+                json.loads(commands[index + 1][len(icon_prefix):]),
+            ))
+
+        context.update(
+            temp_min="unknown",
+            temp_max=None,
+            temperature_string="",
+        )
+
+        without_temperature = render(hass, packet, context)
+
+        assert without_temperature == commands[1:]
+
+        return context["weather_units"], sent
+
     items = parse_result(hass.template(for_each).render(**context))
     sent = []
     for item in items:

@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.1.8)"
+  name: "H47E NSPanel — Умный дом (9.1.9)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.1.8\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.1.9\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -10558,37 +10558,39 @@ actions:
                                         {%- set temp_high = (temp_max | round(0) ~ unit_separator ~ weather_temp_units) if is_number(temp_max) and temp_min != temp_max else "" -%}
                                         {%- set temps = [temp_high, temp_low] if weather_forecast_max_first else [temp_low, temp_high] -%}
                                         {{ temps | reject("eq", "") | join(" / ") }}
-                                  - if: '{{ (is_number(temp_min) or is_number(temp_max)) and temperature_string is string and temperature_string | length > 0 }}'
+                                  ##### H47E batch weather display #####
+                                  - variables:
+                                      weather_commands: >-
+                                        {%- set ns = namespace(commands=[]) -%}
+                                        {%- if (is_number(temp_min) or is_number(temp_max))
+                                              and temperature_string is string
+                                              and temperature_string | length > 0 -%}
+                                          {%- set ns.commands = ns.commands + [
+                                            page_name ~ '.temperature.txt=' ~
+                                            (temperature_string | to_json(ensure_ascii=False))
+                                          ] -%}
+                                        {%- endif -%}
+                                        {%- for item in (parameters | selectattr("visibility", "eq", true) | list)[:5] -%}
+                                          {%- set field = page_name ~ '.value%02d' | format(loop.index) -%}
+                                          {%- set ns.commands = ns.commands + [
+                                            field ~ '.txt=' ~
+                                            (item.value | string | to_json(ensure_ascii=False)),
+                                            field ~ '_icon.txt=' ~
+                                            (item.icon | string | to_json(ensure_ascii=False))
+                                          ] -%}
+                                        {%- endfor -%}
+                                        {{ ns.commands }}
+
+                                  - alias: H47E batch weather display
+                                    if: '{{ weather_commands | count > 0 }}'
                                     then:
                                       - action: 'esphome.{{ action_prefix }}_component_text_list'
                                         data:
-                                          page: '{{ page_name }}'
-                                          id: 'temperature'  ### Temperature MIN/MAX ###
-                                          txt_list:
-                                            - '{{ temperature_string }}'
+                                          page: mem
+                                          id: command
+                                          txt_list: '{{ weather_commands }}'
                                         continue_on_error: true
                                       - *delay_default
-
-                                  ##### fields 1 to 5 (Parameters) #####
-                                  - repeat:
-                                      for_each: '{{ (parameters | selectattr("visibility", "eq", true) | list)[:5] }}'
-                                      sequence:
-                                        - action: 'esphome.{{ action_prefix }}_component_text_list'
-                                          data:
-                                            page: '{{ page_name }}'
-                                            id: 'value0{{ repeat.index }}'
-                                            txt_list:
-                                              - '{{ repeat.item.value }}'
-                                          continue_on_error: true
-                                        - *delay_default
-                                        - action: 'esphome.{{ action_prefix }}_component_text_list'
-                                          data:
-                                            page: '{{ page_name }}'
-                                            id: 'value0{{ repeat.index }}_icon'
-                                            txt_list:
-                                              - '{{ repeat.item.icon }}'
-                                          continue_on_error: true
-                                        - *delay_default
                                 else: &forecast_unavailable
                                   - action: 'esphome.{{ action_prefix }}_component_text_list'
                                     data:
