@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.2.6)"
+  name: "H47E NSPanel — Умный дом (9.2.7)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.6\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.7\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -5721,6 +5721,12 @@ blueprint:
           default: false
           selector:
             boolean: {}
+        h47e_batch_values:
+          name: "Пакетная передача чисел ESPHome"
+          description: "Требуется прошивка с component_val_batch. Для старых прошивок оставьте выключенным."
+          default: false
+          selector:
+            boolean: {}
         delay_boot:
           name: "Задержка команды во время запуска"
           description: "Задержка между последовательными вызовами служб Home Assistant в панель во время последовательности запуска. Запуск включает в себя большой поток команд (настройки, иконки, инициализация компонентов), поэтому значение немного выше задержки времени выполнения является безопасным по умолчанию. Значение по умолчанию в 50 мс хорошо работает для большинства настроек. Значения выше 100 мс редко нужны."
@@ -8754,43 +8760,79 @@ actions:
                             sequence:
                               - variables:
                                   climate_chip_visibility: !input climate_chip_visibility
-                              - alias: climate_chip_visibility
-                                action: 'esphome.{{ action_prefix }}_component_val'
-                                data:
-                                  page: mem
-                                  id: climate_chip_visibility
-                                  val: >-
-                                    {%- if climate_chip_visibility == 'always' %}1
-                                    {%- elif climate_chip_visibility == 'never' %}2
-                                    {%- else %}0{%- endif %}
-                                continue_on_error: true
-                              - *delay_boot
-                              - alias: chip_font
-                                action: 'esphome.{{ action_prefix }}_component_val'
-                                data:
-                                  page: mem
-                                  id: chip_font
-                                  val: !input chip_font_size
-                                continue_on_error: true
-                              - *delay_boot
-                              - alias: chip_calendar_lead
-                                sequence:
+                              - variables:
+                                  h47e_values_enabled: !input h47e_batch_values
+                              - alias: "Batch values - Chips"
+                                if: '{{ h47e_values_enabled | bool }}'
+                                then:
                                   - variables:
+                                      h47e_chip_font: !input chip_font_size
                                       chip_calendar_lead: !input chip_calendar_lead
-                                  - action: 'esphome.{{ action_prefix }}_component_val'
-                                    data:
-                                      page: mem
-                                      id: chip_calendar_lead
-                                      # Duration in minutes
-                                      val: >-
-                                        {%- set lead = chip_calendar_lead if chip_calendar_lead is mapping else {} -%}
+                                      h47e_chip_visibility: >-
+                                        {{ 1 if climate_chip_visibility == "always"
+                                           else 2 if climate_chip_visibility == "never"
+                                           else 0 }}
+                                      h47e_calendar_minutes: >-
+                                        {%- set lead = chip_calendar_lead
+                                            if chip_calendar_lead is mapping else {} -%}
                                         {{
                                           (lead.days | default(0, true) | int(0)) * 1440
                                           + (lead.hours | default(0, true) | int(0)) * 60
                                           + (lead.minutes | default(0, true) | int(0))
                                         }}
+                                  - action: 'esphome.{{ action_prefix }}_component_val_batch'
+                                    data:
+                                      pages: [mem, mem, mem]
+                                      ids:
+                                        - climate_chip_visibility
+                                        - chip_font
+                                        - chip_calendar_lead
+                                      values: >-
+                                        {{ [
+                                          h47e_chip_visibility | int,
+                                          h47e_chip_font | int,
+                                          h47e_calendar_minutes | int
+                                        ] }}
                                     continue_on_error: true
                                   - *delay_boot
+                                else:
+                                  - alias: climate_chip_visibility
+                                    action: 'esphome.{{ action_prefix }}_component_val'
+                                    data:
+                                      page: mem
+                                      id: climate_chip_visibility
+                                      val: >-
+                                        {%- if climate_chip_visibility == 'always' %}1
+                                        {%- elif climate_chip_visibility == 'never' %}2
+                                        {%- else %}0{%- endif %}
+                                    continue_on_error: true
+                                  - *delay_boot
+                                  - alias: chip_font
+                                    action: 'esphome.{{ action_prefix }}_component_val'
+                                    data:
+                                      page: mem
+                                      id: chip_font
+                                      val: !input chip_font_size
+                                    continue_on_error: true
+                                  - *delay_boot
+                                  - alias: chip_calendar_lead
+                                    sequence:
+                                      - variables:
+                                          chip_calendar_lead: !input chip_calendar_lead
+                                      - action: 'esphome.{{ action_prefix }}_component_val'
+                                        data:
+                                          page: mem
+                                          id: chip_calendar_lead
+                                          # Duration in minutes
+                                          val: >-
+                                            {%- set lead = chip_calendar_lead if chip_calendar_lead is mapping else {} -%}
+                                            {{
+                                              (lead.days | default(0, true) | int(0)) * 1440
+                                              + (lead.hours | default(0, true) | int(0)) * 60
+                                              + (lead.minutes | default(0, true) | int(0))
+                                            }}
+                                        continue_on_error: true
+                                      - *delay_boot
                           - alias: custom_buttons_font
                             action: 'esphome.{{ action_prefix }}_component_val'
                             data:
@@ -9208,41 +9250,81 @@ actions:
                       # the decimals Home Assistant rounds it to (the entity's display precision), which the panel
                       # cannot see, so they are sent here. An entity without a value now gets 255 (unknown), and the
                       # panel asks again when its first number arrives (event "home_value_format").
-                      - &home_values_decimals
-                        alias: Home page - Values - Decimals
-                        repeat:
-                          for_each: >-
-                            {{
-                              home_page.entity_value
-                              | selectattr("entity", "defined")
-                              | selectattr("entity", "string")
-                              | selectattr("entity", "search", "^[^.]+\\.[^.]+$")
-                              | list
-                            }}
-                          sequence:
-                            - action: 'esphome.{{ action_prefix }}_component_val'
-                              data:
-                                page: mem
-                                id: 'home_{{ repeat.item.component }}_decimals'
-                                val: >-
-                                  {%- set rounded = states(repeat.item.entity, rounded=true) | string -%}
-                                  {{
-                                    ((rounded.split(".")[1] | length) if "." in rounded else 0)
+                      - variables:
+                          h47e_values_enabled: !input h47e_batch_values
+                      - alias: "Batch values - Home value formatting"
+                        if: '{{ h47e_values_enabled | bool }}'
+                        then:
+                          - variables:
+                              h47e_numeric_rows: >-
+                                {%- set ns = namespace(rows=[]) -%}
+                                {%- for item in home_page.entity_value
+                                      | selectattr("entity", "defined")
+                                      | selectattr("entity", "string")
+                                      | selectattr("entity", "search", "^[^.]+\\.[^.]+$")
+                                      | list -%}
+                                  {%- set rounded = states(item.entity, rounded=true) | string -%}
+                                  {%- set decimals =
+                                    ((rounded.split(".")[1] | length)
+                                     if "." in rounded else 0)
                                     if is_number(rounded)
-                                    else 255
-                                  }}
-                              continue_on_error: true
-                            - *delay_boot
+                                    else 255 -%}
+                                  {%- set ns.rows = ns.rows + [{
+                                    "id": "home_" ~ item.component ~ "_decimals",
+                                    "value": decimals
+                                  }] -%}
+                                {%- endfor -%}
+                                {%- set ns.rows = ns.rows + [{
+                                  "id": "home_values_hide_zero",
+                                  "value": 1 if hide_if_zero else 0
+                                }] -%}
+                                {{ ns.rows }}
+                          - repeat:
+                              for_each: '{{ h47e_numeric_rows | batch(8) | list }}'
+                              sequence:
+                                - action: 'esphome.{{ action_prefix }}_component_val_batch'
+                                  data:
+                                    pages: '{{ ["mem"] * (repeat.item | count) }}'
+                                    ids: '{{ repeat.item | map(attribute="id") | list }}'
+                                    values: '{{ repeat.item | map(attribute="value") | list }}'
+                                  continue_on_error: true
+                                - *delay_boot
+                        else:
+                          - &home_values_decimals
+                            alias: Home page - Values - Decimals
+                            repeat:
+                              for_each: >-
+                                {{
+                                  home_page.entity_value
+                                  | selectattr("entity", "defined")
+                                  | selectattr("entity", "string")
+                                  | selectattr("entity", "search", "^[^.]+\\.[^.]+$")
+                                  | list
+                                }}
+                              sequence:
+                                - action: 'esphome.{{ action_prefix }}_component_val'
+                                  data:
+                                    page: mem
+                                    id: 'home_{{ repeat.item.component }}_decimals'
+                                    val: >-
+                                      {%- set rounded = states(repeat.item.entity, rounded=true) | string -%}
+                                      {{
+                                        ((rounded.split(".")[1] | length) if "." in rounded else 0)
+                                        if is_number(rounded)
+                                        else 255
+                                      }}
+                                  continue_on_error: true
+                                - *delay_boot
 
-                      - alias: Home page - Values - Hide when zero
-                        sequence:
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: mem
-                              id: home_values_hide_zero
-                              val: '{{ 1 if hide_if_zero else 0 }}'
-                            continue_on_error: true
-                          - *delay_boot
+                          - alias: Home page - Values - Hide when zero
+                            sequence:
+                              - action: 'esphome.{{ action_prefix }}_component_val'
+                                data:
+                                  page: mem
+                                  id: home_values_hide_zero
+                                  val: '{{ 1 if hide_if_zero else 0 }}'
+                                continue_on_error: true
+                              - *delay_boot
 
                       - alias: Home page - Values 01 - 04
                         repeat:
@@ -9745,31 +9827,58 @@ actions:
                                 continue_on_error: true
                               - *delay_boot
 
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: mem
-                              id: button_left
-                              val: >
-                                {{
-                                  hardware.buttons.left.bar_always_visible or
-                                  hardware.buttons.left.state_entity_is_valid or
-                                  hardware.buttons.left.entity_is_valid
-                                }}
-                            continue_on_error: true
-                          - *delay_boot
+                          - variables:
+                              h47e_values_enabled: !input h47e_batch_values
+                          - alias: "Batch values - Hardware button availability"
+                            if: '{{ h47e_values_enabled | bool }}'
+                            then:
+                              - action: 'esphome.{{ action_prefix }}_component_val_batch'
+                                data:
+                                  pages: [mem, mem]
+                                  ids: [button_left, button_right]
+                                  values: >-
+                                    {{
+                                      [
+                                        1 if (
+                                          hardware.buttons.left.bar_always_visible or
+                                          hardware.buttons.left.state_entity_is_valid or
+                                          hardware.buttons.left.entity_is_valid
+                                        ) else 0,
+                                        1 if (
+                                          hardware.buttons.right.bar_always_visible or
+                                          hardware.buttons.right.state_entity_is_valid or
+                                          hardware.buttons.right.entity_is_valid
+                                        ) else 0
+                                      ]
+                                    }}
+                                continue_on_error: true
+                              - *delay_boot
+                            else:
+                              - action: 'esphome.{{ action_prefix }}_component_val'
+                                data:
+                                  page: mem
+                                  id: button_left
+                                  val: >
+                                    {{
+                                      hardware.buttons.left.bar_always_visible or
+                                      hardware.buttons.left.state_entity_is_valid or
+                                      hardware.buttons.left.entity_is_valid
+                                    }}
+                                continue_on_error: true
+                              - *delay_boot
 
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: mem
-                              id: button_right
-                              val: >
-                                {{
-                                  hardware.buttons.right.bar_always_visible or
-                                  hardware.buttons.right.state_entity_is_valid or
-                                  hardware.buttons.right.entity_is_valid
-                                }}
-                            continue_on_error: true
-                          - *delay_boot
+                              - action: 'esphome.{{ action_prefix }}_component_val'
+                                data:
+                                  page: mem
+                                  id: button_right
+                                  val: >
+                                    {{
+                                      hardware.buttons.right.bar_always_visible or
+                                      hardware.buttons.right.state_entity_is_valid or
+                                      hardware.buttons.right.entity_is_valid
+                                    }}
+                                continue_on_error: true
+                              - *delay_boot
 
                           - alias: hw_buttons_bars_visible_pages
                             sequence:
