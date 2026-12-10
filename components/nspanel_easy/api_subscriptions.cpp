@@ -14,6 +14,7 @@
 #include <ctime>  // For time and mktime, the calendar lead time
 
 #include <esp_attr.h>
+#include <esp_timer.h>
 #include <esp_heap_caps.h>
 #include <nvs.h>
 
@@ -1024,7 +1025,19 @@ void sub_push_binding(const char *push_id, const char *page, const char *compone
     // An icon waiting for its name is not drawn yet, so the fallback icon never shows in between
     rt.has_appearance = !sub_icon_pending_set(idx, pending_name);
 
+    const int64_t render_start = esp_timer_get_time();
+
     sub_apply(idx);
+
+    const int64_t render_us = esp_timer_get_time() - render_start;
+
+    if (render_us >= 10000) {
+      ESP_LOGI(TAG,
+        "PROFILE render %s.%s duration=%lu us",
+        page, component,
+        static_cast<unsigned long>(render_us));
+    }
+
     break;
   }  // for each live binding
 }

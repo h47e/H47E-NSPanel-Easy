@@ -95,6 +95,13 @@ api:
             constexpr size_t VALUE_FIELDS = 7;
             constexpr size_t MAX_BATCH = 8;
 
+            const uint32_t profile_start = millis();
+            uint32_t settings_ms = 0;
+            uint32_t binding_ms = 0;
+            uint32_t max_binding_ms = 0;
+            const char *slow_page = "";
+            const char *slow_component = "";
+
             if (push_id.empty() ||
                 binding_text.empty() ||
                 binding_text.size() % TEXT_FIELDS != 0) {
@@ -139,7 +146,10 @@ api:
             }
 
             for (size_t i = 0; i < count; ++i) {
+              const uint32_t settings_start = millis();
               blueprint_setting_received();
+              settings_ms += millis() - settings_start;
+
               const size_t t = i * TEXT_FIELDS;
               const size_t v = i * VALUE_FIELDS;
 
@@ -155,6 +165,8 @@ api:
                 binding_values[v + 5]
               });
 
+              const uint32_t binding_start = millis();
+
               sub_push_binding(
                 push_id.c_str(),
                 binding_text[t].c_str(),
@@ -169,10 +181,28 @@ api:
                 binding_values[v + 6] != 0,
                 binding_text[t + 7].c_str()
               );
+
+              const uint32_t elapsed = millis() - binding_start;
+              binding_ms += elapsed;
+
+              if (elapsed > max_binding_ms) {
+                max_binding_ms = elapsed;
+                slow_page = binding_text[t].c_str();
+                slow_component = binding_text[t + 1].c_str();
+              }
             }
 
             api_subscribe_debounce->execute();
             api_subscribe_watchdog->execute();
+
+            ESP_LOGI("${TAG_SUB}",
+              "PROFILE batch n=%u total=%lu ms settings=%lu ms bindings=%lu ms max=%lu ms target=%s.%s",
+              static_cast<unsigned>(count),
+              static_cast<unsigned long>(millis() - profile_start),
+              static_cast<unsigned long>(settings_ms),
+              static_cast<unsigned long>(binding_ms),
+              static_cast<unsigned long>(max_binding_ms),
+              slow_page, slow_component);
 
     ##### Icon names: a block of the Blueprint's all_icon_names, in reply to the event `icon_names_request`. #####
     # The names are in codepoint order (U+E000 + position), so only the names travel and the panel works out
@@ -198,7 +228,20 @@ api:
         count: int            # Number of bindings sent in this push
       then:
         - lambda: |-
-            if (sub_push_end(push_id.c_str(), static_cast<uint16_t>(count))) {
+            const uint32_t end_start = millis();
+
+            const bool restart = sub_push_end(
+              push_id.c_str(),
+              static_cast<uint16_t>(count)
+            );
+
+            ESP_LOGI("${TAG_SUB}",
+              "PROFILE end count=%d total=%lu ms restart=%s",
+              static_cast<int>(count),
+              static_cast<unsigned long>(millis() - end_start),
+              restart ? "yes" : "no");
+
+            if (restart) {
               api_subscribe_restart->execute();
             }
             // An ignored end marker (e.g. from an older push) leaves the staged push open:
