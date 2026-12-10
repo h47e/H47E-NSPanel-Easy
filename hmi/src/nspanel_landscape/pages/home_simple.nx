@@ -182,31 +182,8 @@ on tm_sync.timer:
   indr_temp_icon.txt=home.indr_temp_icon.txt
   indr_temp_icon.pco=home.indr_temp_icon.pco
 
-  // H47E 9.1.3: never overwrite configured icons
-  if(icon01.txt==""&&home.button01.txt!="")
-  {
-    icon01.txt=home.button01.txt
-  }
-  if(icon02.txt==""&&home.button02.txt!="")
-  {
-    icon02.txt=home.button02.txt
-  }
-  if(icon03.txt==""&&home.button03.txt!="")
-  {
-    icon03.txt=home.button03.txt
-  }
-  if(icon04.txt==""&&home.button04.txt!="")
-  {
-    icon04.txt=home.button04.txt
-  }
-  if(icon05.txt==""&&home.button05.txt!="")
-  {
-    icon05.txt=home.button05.txt
-  }
-  if(icon06.txt==""&&home.button07.txt!="")
-  {
-    icon06.txt=home.button07.txt
-  }
+  // H47E 9.1.4
+  // Tile icons are managed exclusively by Blueprint.
   if(auto01.val==1&&nav01.val==10)
   {
     icon01.pco=home.button07.pco
