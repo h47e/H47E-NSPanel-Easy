@@ -124,8 +124,7 @@ api:
 
             const uint32_t started = millis();
 
-            auto rgb = colors;
-            rgb.resize(3);
+            std::decay_t<decltype(colors)> rgb{0, 0, 0};
 
             for (size_t i = 0; i < count; ++i) {
               const size_t pos = i * 3;
