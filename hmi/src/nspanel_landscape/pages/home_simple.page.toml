@@ -912,3 +912,51 @@ type = "variable"
 vscope = 1
 sta = 0
 val = 0
+
+[[component]]
+name = "glyph01"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "glyph02"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "glyph03"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "glyph04"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "glyph05"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "glyph06"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 5

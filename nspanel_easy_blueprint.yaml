@@ -6,10 +6,10 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.0.7)"
+  name: "H47E NSPanel — Умный дом (9.1.6)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.0.7\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
-  source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/minimal-1.5/nspanel_easy_blueprint.yaml
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.1.6\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
     min_version: 2026.11.0
@@ -8761,6 +8761,21 @@ actions:
                               val: !input h47e_tile06_page
                             continue_on_error: true
                           - *delay_boot
+                          - alias: H47E reset icon buffer
+                            action: 'esphome.{{ action_prefix }}_component_text_list'
+                            data:
+                              page: mem
+                              id: command
+                              txt_list:
+                                - 'home_simple.appearance_ok.val=0'
+                                - 'home_simple.glyph01.txt=""'
+                                - 'home_simple.glyph02.txt=""'
+                                - 'home_simple.glyph03.txt=""'
+                                - 'home_simple.glyph04.txt=""'
+                                - 'home_simple.glyph05.txt=""'
+                                - 'home_simple.glyph06.txt=""'
+                            continue_on_error: true
+                          - *delay_boot
                           - alias: H47E tile 01 appearance
                             variables:
                               h47e_icon: !input h47e_tile01_icon
@@ -8769,7 +8784,7 @@ actions:
                           - action: 'esphome.{{ action_prefix }}_component_text_list'
                             data:
                               page: home_simple
-                              id: icon01
+                              id: glyph01
                               txt_list:
                                 - >-
                                   {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
@@ -8801,7 +8816,7 @@ actions:
                           - action: 'esphome.{{ action_prefix }}_component_text_list'
                             data:
                               page: home_simple
-                              id: icon02
+                              id: glyph02
                               txt_list:
                                 - >-
                                   {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
@@ -8833,7 +8848,7 @@ actions:
                           - action: 'esphome.{{ action_prefix }}_component_text_list'
                             data:
                               page: home_simple
-                              id: icon03
+                              id: glyph03
                               txt_list:
                                 - >-
                                   {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
@@ -8865,7 +8880,7 @@ actions:
                           - action: 'esphome.{{ action_prefix }}_component_text_list'
                             data:
                               page: home_simple
-                              id: icon04
+                              id: glyph04
                               txt_list:
                                 - >-
                                   {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
@@ -8897,7 +8912,7 @@ actions:
                           - action: 'esphome.{{ action_prefix }}_component_text_list'
                             data:
                               page: home_simple
-                              id: icon05
+                              id: glyph05
                               txt_list:
                                 - >-
                                   {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
@@ -8929,7 +8944,7 @@ actions:
                           - action: 'esphome.{{ action_prefix }}_component_text_list'
                             data:
                               page: home_simple
-                              id: icon06
+                              id: glyph06
                               txt_list:
                                 - >-
                                   {% set icon = h47e_icon.split("mdi:") | last if h47e_icon is string else "" %}
