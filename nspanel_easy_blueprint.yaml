@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.2.2)"
+  name: "H47E NSPanel — Умный дом (9.2.3)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.2\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.3\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -5827,6 +5827,13 @@ trigger_variables:
       group06: !input utilities_page01_group06_line_reference
 
 variables:
+  h47e_hw_indicator_inputs:
+    left:
+      entity: !input left_button_entity
+      state_entity: !input left_button_state_entity
+    right:
+      entity: !input right_button_entity
+      state_entity: !input right_button_state_entity
   # Blueprint version will be following release version defined automatically when merging to main
   # There's no need to change it here
   blueprint_version: 2026.12.0
@@ -6593,6 +6600,25 @@ triggers:
 
 # yamllint disable rule:line-length
 conditions:
+  - alias: H47E skip duplicate hardware indicator updates
+    condition: template
+    value_template: >-
+      {% set side = {
+        'left_button_alt_state': 'left',
+        'right_button_alt_state': 'right'
+      }.get(trigger.id | default('')) %}
+      {% if side is none %}
+        true
+      {% else %}
+        {% set button = h47e_hw_indicator_inputs[side] %}
+        {{
+          not (
+            button.state_entity is string and
+            button.state_entity | length > 0 and
+            button.state_entity == button.entity
+          )
+        }}
+      {% endif %}
   - >  # Prevent trigger when panel's version is older, unless bypassed or in special cases (handled later)
     {{
       esphome_gate_ok or trigger.id in ["automation_reloaded", "ha_started", "nspanel_event"]
