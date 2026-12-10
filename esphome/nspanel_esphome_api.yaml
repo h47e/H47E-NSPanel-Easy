@@ -208,6 +208,55 @@ api:
               val
             );
 
+    # Bounded batch of numeric component updates.
+    - action: component_val_batch
+      variables:
+        pages: string[]
+        ids: string[]
+        values: int[]
+      then:
+        - lambda: |-
+            constexpr size_t MAX_BATCH = 8;
+            const size_t count = ids.size();
+
+            if (count == 0 ||
+                count > MAX_BATCH ||
+                pages.size() != count ||
+                values.size() != count) {
+              ESP_LOGW("${TAG_API}",
+                "Invalid value batch size");
+              return;
+            }
+
+            // Validate all component IDs before applying.
+            for (size_t i = 0; i < count; ++i) {
+              if (ids[i].empty()) {
+                ESP_LOGW("${TAG_API}",
+                  "Empty component ID in value batch");
+                return;
+              }
+            }
+
+            const uint32_t started = millis();
+
+            for (size_t i = 0; i < count; ++i) {
+              if (pages[i] == "mem") {
+                blueprint_setting_received();
+              }
+
+              action_component_val->execute(
+                pages[i].c_str(),
+                ids[i].c_str(),
+                static_cast<int32_t>(values[i])
+              );
+            }
+
+            ESP_LOGI("${TAG_API}",
+              "PROFILE value batch n=%u total=%lu ms",
+              static_cast<unsigned>(count),
+              static_cast<unsigned long>(
+                millis() - started));
+
     # Hides or shows a specified component on the display.
     # Supports both simple component IDs and page-specific IDs (page.component format).
     - action: components_visibility
