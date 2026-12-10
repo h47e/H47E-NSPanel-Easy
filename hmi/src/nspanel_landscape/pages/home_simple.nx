@@ -1,6 +1,12 @@
 on home_simple.load:
   vis left_bt_text,0
   vis right_bt_text,0
+  vis icon01,0
+  vis icon02,0
+  vis icon03,0
+  vis icon04,0
+  vis icon05,0
+  vis icon06,0
   back_page_id=home_page_id
   for(sys0=7;sys0<=16;sys0++)
   {
@@ -59,78 +65,66 @@ on tm_sync.timer:
     if(nav01.val==0)
     {
       vis tile01,0
-      vis icon01,0
       vis name01,0
       vis hot01,0
     }else
     {
       vis tile01,1
-      vis icon01,1
       vis name01,1
       vis hot01,1
     }
     if(nav02.val==0)
     {
       vis tile02,0
-      vis icon02,0
       vis name02,0
       vis hot02,0
     }else
     {
       vis tile02,1
-      vis icon02,1
       vis name02,1
       vis hot02,1
     }
     if(nav03.val==0)
     {
       vis tile03,0
-      vis icon03,0
       vis name03,0
       vis hot03,0
     }else
     {
       vis tile03,1
-      vis icon03,1
       vis name03,1
       vis hot03,1
     }
     if(nav04.val==0)
     {
       vis tile04,0
-      vis icon04,0
       vis name04,0
       vis hot04,0
     }else
     {
       vis tile04,1
-      vis icon04,1
       vis name04,1
       vis hot04,1
     }
     if(nav05.val==0)
     {
       vis tile05,0
-      vis icon05,0
       vis name05,0
       vis hot05,0
     }else
     {
       vis tile05,1
-      vis icon05,1
       vis name05,1
       vis hot05,1
     }
     if(nav06.val==0)
     {
       vis tile06,0
-      vis icon06,0
       vis name06,0
       vis hot06,0
     }else
     {
       vis tile06,1
-      vis icon06,1
       vis name06,1
       vis hot06,1
     }
@@ -182,7 +176,7 @@ on tm_sync.timer:
   indr_temp_icon.txt=home.indr_temp_icon.txt
   indr_temp_icon.pco=home.indr_temp_icon.pco
 
-  // H47E 9.1.4
+  // H47E 9.1.5
   // Tile icons are managed exclusively by Blueprint.
   if(auto01.val==1&&nav01.val==10)
   {
@@ -243,6 +237,59 @@ on tm_sync.timer:
   }else
   {
     icon06.pco=col06.val
+  }
+
+  // Synchronize all icon visibility
+  sys0=nav_visible.val
+  if(appearance_ok.val!=1)
+  {
+    sys0=0
+  }
+  if(vis_shown.val!=sys0)
+  {
+    vis_shown.val=sys0
+    if(appearance_ok.val==1&&nav01.val>0)
+    {
+      vis icon01,1
+    }else
+    {
+      vis icon01,0
+    }
+    if(appearance_ok.val==1&&nav02.val>0)
+    {
+      vis icon02,1
+    }else
+    {
+      vis icon02,0
+    }
+    if(appearance_ok.val==1&&nav03.val>0)
+    {
+      vis icon03,1
+    }else
+    {
+      vis icon03,0
+    }
+    if(appearance_ok.val==1&&nav04.val>0)
+    {
+      vis icon04,1
+    }else
+    {
+      vis icon04,0
+    }
+    if(appearance_ok.val==1&&nav05.val>0)
+    {
+      vis icon05,1
+    }else
+    {
+      vis icon05,0
+    }
+    if(appearance_ok.val==1&&nav06.val>0)
+    {
+      vis icon06,1
+    }else
+    {
+      vis icon06,0
+    }
   }
 
 on time.down:
