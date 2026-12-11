@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.2.9)"
+  name: "H47E NSPanel — Умный дом (9.3.0)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.9\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.3.0\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -5733,6 +5733,12 @@ blueprint:
           default: false
           selector:
             boolean: {}
+        h47e_batch_buttons:
+          name: "Пакетная настройка страниц кнопок"
+          description: "Требуется прошивка с buttons_setup_batch."
+          default: false
+          selector:
+            boolean: {}
         h47e_batch_mixed:
           name: "Смешанные пакеты ESPHome"
           description: "Объединяет совместимые команды цвета, текста и чисел. Требуется прошивка с component_batch."
@@ -8615,50 +8621,144 @@ actions:
 
                               # Settings of the button pages, which the panel draws itself. Not persisted on the panel,
                               # so they are sent every session.
-                              - alias: Button pages settings
-                                repeat:
-                                  for_each: '{{ pages.buttonpages }}'
-                                  sequence:
-                                    - variables:
-                                        page_buttons_setup: >-
-                                          {%- set ns = namespace(labels=[], state_values=[], confirm=0) -%}
-                                          {%- for button in buttons_pages.buttons
-                                                | selectattr("page", "defined")
-                                                | selectattr("page", "eq", repeat.item)
-                                                | sort(attribute="component") -%}
-                                            {%- set entity_valid = button.entity is string and states[button.entity] is not none -%}
-                                            {%- set label =
-                                                  button.name if button.name is string and button.name | length > 0
-                                                  else (states[button.entity].name if entity_valid else "") -%}
-                                            {%- set ns.labels = ns.labels + [label | string] -%}
-                                            {%- set ns.state_values = ns.state_values
-                                                  + [button.state_value if button.state_value is string else ""] -%}
-                                            {%- if button.confirm -%}
-                                              {%- set ns.confirm = ns.confirm + 2 ** (loop.index0) -%}
-                                            {%- endif -%}
-                                          {%- endfor -%}
-                                          {%- set page_label = buttons_pages.labels[repeat.item] -%}
-                                          {{
-                                            {
-                                              "page_label": page_label | string if page_label not in [None, []] else "",
-                                              "labels": ns.labels,
-                                              "state_values": ns.state_values,
-                                              "confirm": ns.confirm
-                                            }
-                                          }}
-                                        button_pages_icon_size: !input button_pages_icon_size
-                                        button_pages_temperature_unit: !input temperature_unit
-                                    - action: 'esphome.{{ action_prefix }}_buttons_setup'
-                                      data:
-                                        page: '{{ repeat.item }}'
-                                        page_label: '{{ page_buttons_setup.page_label }}'
-                                        labels: '{{ page_buttons_setup.labels }}'
-                                        state_values: '{{ page_buttons_setup.state_values }}'
-                                        confirm: '{{ page_buttons_setup.confirm }}'
-                                        icon_font: '{{ button_pages_icon_size if is_number(button_pages_icon_size) else 8 }}'
-                                        temperature_unit: '{{ button_pages_temperature_unit }}'
-                                      continue_on_error: true
-                                    - *delay_default
+                              - variables:
+                                  h47e_buttons_enabled: !input h47e_batch_buttons
+                              - variables:
+                                  h47e_button_rows: >-
+                                    {%- set batch = namespace(rows=[]) -%}
+                                    {%- for h47e_page in pages.buttonpages -%}
+                                      {%- set ns = namespace(labels=[], state_values=[], confirm=0) -%}
+                                      {%- for button in buttons_pages.buttons
+                                            | selectattr("page", "defined")
+                                            | selectattr("page", "eq", h47e_page)
+                                            | sort(attribute="component") -%}
+                                        {%- set entity_valid = button.entity is string and states[button.entity] is not none -%}
+                                        {%- set label =
+                                              button.name if button.name is string and button.name | length > 0
+                                              else (states[button.entity].name if entity_valid else "") -%}
+                                        {%- set ns.labels = ns.labels + [label | string] -%}
+                                        {%- set ns.state_values = ns.state_values
+                                              + [button.state_value if button.state_value is string else ""] -%}
+                                        {%- if button.confirm -%}
+                                          {%- set ns.confirm = ns.confirm + 2 ** (loop.index0) -%}
+                                        {%- endif -%}
+                                      {%- endfor -%}
+                                      {%- set page_label = buttons_pages.labels[h47e_page] -%}
+                                      {%- set batch.rows = batch.rows + [{
+                                        "page": h47e_page,
+                                        "page_label": page_label | string if page_label not in [None, []] else "",
+                                        "labels": ns.labels,
+                                        "state_values": ns.state_values,
+                                        "confirm": ns.confirm
+                                      }] -%}
+                                    {%- endfor -%}
+                                    {{ batch.rows }}
+                              - variables:
+                                  h47e_button_payload: >-
+                                    {%- set ns = namespace(
+                                      pages=[], page_labels=[], lengths=[],
+                                      labels=[], state_values=[], confirms=[],
+                                      valid=true, chars=0) -%}
+                                    {%- for row in h47e_button_rows -%}
+                                      {%- if row.page not in [
+                                        "buttonpage01", "buttonpage02",
+                                        "buttonpage03", "buttonpage04"]
+                                        or row.page in ns.pages
+                                        or row.labels | count > 8
+                                        or row.labels | count != row.state_values | count
+                                        or row.confirm < 0
+                                        or row.confirm > 255 -%}
+                                        {%- set ns.valid = false -%}
+                                      {%- endif -%}
+                                      {%- set ns.pages = ns.pages + [row.page] -%}
+                                      {%- set ns.page_labels = ns.page_labels + [row.page_label] -%}
+                                      {%- set ns.lengths = ns.lengths + [row.labels | count] -%}
+                                      {%- set ns.labels = ns.labels + row.labels -%}
+                                      {%- set ns.state_values = ns.state_values + row.state_values -%}
+                                      {%- set ns.confirms = ns.confirms + [row.confirm] -%}
+                                      {%- set ns.chars = ns.chars
+                                        + (row.page_label | length)
+                                        + (row.labels | map("length") | sum)
+                                        + (row.state_values | map("length") | sum) -%}
+                                    {%- endfor -%}
+                                    {{ {
+                                      "pages": ns.pages,
+                                      "page_labels": ns.page_labels,
+                                      "lengths": ns.lengths,
+                                      "labels": ns.labels,
+                                      "state_values": ns.state_values,
+                                      "confirms": ns.confirms,
+                                      "valid": ns.valid
+                                        and 1 <= (ns.pages | count) <= 4,
+                                      "chars": ns.chars
+                                    } }}
+                              - variables:
+                                  button_pages_icon_size: !input button_pages_icon_size
+                                  button_pages_temperature_unit: !input temperature_unit
+                              - alias: Batch button pages settings
+                                if: >-
+                                  {{ h47e_buttons_enabled | bool
+                                     and h47e_button_payload.valid
+                                     and (h47e_button_payload.chars
+                                       + (button_pages_temperature_unit | string | length)) * 4 <= 8192 }}
+                                then:
+                                  - action: 'esphome.{{ action_prefix }}_buttons_setup_batch'
+                                    data:
+                                      pages: '{{ h47e_button_payload.pages }}'
+                                      page_labels: '{{ h47e_button_payload.page_labels }}'
+                                      lengths: '{{ h47e_button_payload.lengths }}'
+                                      labels: '{{ h47e_button_payload.labels }}'
+                                      state_values: '{{ h47e_button_payload.state_values }}'
+                                      confirms: '{{ h47e_button_payload.confirms }}'
+                                      icon_font: '{{ button_pages_icon_size if is_number(button_pages_icon_size) else 8 }}'
+                                      temperature_unit: '{{ button_pages_temperature_unit }}'
+                                    continue_on_error: true
+                                  - *delay_default
+                                else:
+                                  - alias: Button pages settings
+                                    repeat:
+                                      for_each: '{{ pages.buttonpages }}'
+                                      sequence:
+                                        - variables:
+                                            page_buttons_setup: >-
+                                              {%- set ns = namespace(labels=[], state_values=[], confirm=0) -%}
+                                              {%- for button in buttons_pages.buttons
+                                                    | selectattr("page", "defined")
+                                                    | selectattr("page", "eq", repeat.item)
+                                                    | sort(attribute="component") -%}
+                                                {%- set entity_valid = button.entity is string and states[button.entity] is not none -%}
+                                                {%- set label =
+                                                      button.name if button.name is string and button.name | length > 0
+                                                      else (states[button.entity].name if entity_valid else "") -%}
+                                                {%- set ns.labels = ns.labels + [label | string] -%}
+                                                {%- set ns.state_values = ns.state_values
+                                                      + [button.state_value if button.state_value is string else ""] -%}
+                                                {%- if button.confirm -%}
+                                                  {%- set ns.confirm = ns.confirm + 2 ** (loop.index0) -%}
+                                                {%- endif -%}
+                                              {%- endfor -%}
+                                              {%- set page_label = buttons_pages.labels[repeat.item] -%}
+                                              {{
+                                                {
+                                                  "page_label": page_label | string if page_label not in [None, []] else "",
+                                                  "labels": ns.labels,
+                                                  "state_values": ns.state_values,
+                                                  "confirm": ns.confirm
+                                                }
+                                              }}
+                                            button_pages_icon_size: !input button_pages_icon_size
+                                            button_pages_temperature_unit: !input temperature_unit
+                                        - action: 'esphome.{{ action_prefix }}_buttons_setup'
+                                          data:
+                                            page: '{{ repeat.item }}'
+                                            page_label: '{{ page_buttons_setup.page_label }}'
+                                            labels: '{{ page_buttons_setup.labels }}'
+                                            state_values: '{{ page_buttons_setup.state_values }}'
+                                            confirm: '{{ page_buttons_setup.confirm }}'
+                                            icon_font: '{{ button_pages_icon_size if is_number(button_pages_icon_size) else 8 }}'
+                                            temperature_unit: '{{ button_pages_temperature_unit }}'
+                                          continue_on_error: true
+                                        - *delay_default
 
                       - &variables_hardware
                         variables:
