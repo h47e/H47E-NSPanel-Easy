@@ -291,6 +291,183 @@ api:
               static_cast<unsigned long>(
                 millis() - started));
 
+    # Mixed initialization settings batch.
+    # Only explicitly supported memory settings are accepted.
+    - action: component_batch
+      variables:
+        ids: string[]
+        kinds: string[]
+        numbers: int[]
+        texts: string[]
+      then:
+        - lambda: |-
+            constexpr size_t MAX_BATCH = 8;
+            constexpr size_t MAX_BYTES = 4096;
+
+            const size_t count = ids.size();
+
+            if (count == 0 ||
+                count > MAX_BATCH ||
+                kinds.size() != count ||
+                numbers.size() > MAX_BATCH * 3 ||
+                texts.size() > MAX_BATCH) {
+              ESP_LOGW("${TAG_API}",
+                "Invalid mixed batch size");
+              return;
+            }
+
+            size_t number_pos = 0;
+            size_t text_pos = 0;
+            size_t text_bytes = 0;
+
+            // Validate every operation before applying any.
+            for (size_t i = 0; i < count; ++i) {
+              const auto &component = ids[i];
+              const auto &kind = kinds[i];
+
+              if (kind == "color") {
+                if (!(component == "date_color" ||
+                      component == "time_color" ||
+                      component == "button_left_label_color" ||
+                      component == "button_right_label_color" ||
+                      component == "relay1_icon_color" ||
+                      component == "relay2_icon_color" ||
+                      component == "button_bar_color_on" ||
+                      component == "button_bar_color_off")) {
+                  ESP_LOGW("${TAG_API}",
+                    "Unsupported mixed batch color");
+                  return;
+                }
+
+                if (numbers.size() - number_pos < 3) {
+                  ESP_LOGW("${TAG_API}",
+                    "Missing mixed batch RGB");
+                  return;
+                }
+
+                for (size_t j = 0; j < 3; ++j) {
+                  const auto value = numbers[number_pos++];
+                  if (value < 0 || value > 255) {
+                    ESP_LOGW("${TAG_API}",
+                      "Invalid mixed batch RGB");
+                    return;
+                  }
+                }
+
+              } else if (kind == "value") {
+                if (!(component == "button_left" ||
+                      component == "button_right")) {
+                  ESP_LOGW("${TAG_API}",
+                    "Unsupported mixed batch value");
+                  return;
+                }
+
+                if (number_pos >= numbers.size()) {
+                  ESP_LOGW("${TAG_API}",
+                    "Missing mixed batch value");
+                  return;
+                }
+
+                const auto value = numbers[number_pos++];
+
+                if (value != 0 && value != 1) {
+                  ESP_LOGW("${TAG_API}",
+                    "Invalid mixed batch boolean");
+                  return;
+                }
+
+              } else if (kind == "text") {
+                if (!(component == "date_format" ||
+                      component == "time_format" ||
+                      component == "button_left_label" ||
+                      component == "button_right_label" ||
+                      component == "relay1_icon" ||
+                      component == "relay2_icon")) {
+                  ESP_LOGW("${TAG_API}",
+                    "Unsupported mixed batch text");
+                  return;
+                }
+
+                if (text_pos >= texts.size()) {
+                  ESP_LOGW("${TAG_API}",
+                    "Missing mixed batch text");
+                  return;
+                }
+
+                const auto &txt = texts[text_pos++];
+
+                if (txt.size() > MAX_BYTES - text_bytes) {
+                  ESP_LOGW("${TAG_API}",
+                    "Mixed batch text limit exceeded");
+                  return;
+                }
+
+                text_bytes += txt.size();
+
+              } else {
+                ESP_LOGW("${TAG_API}",
+                  "Unknown mixed batch operation");
+                return;
+              }
+            }
+
+            if (number_pos != numbers.size() ||
+                text_pos != texts.size()) {
+              ESP_LOGW("${TAG_API}",
+                "Mixed batch length mismatch");
+              return;
+            }
+
+            const uint32_t started = millis();
+
+            number_pos = 0;
+            text_pos = 0;
+
+            std::decay_t<decltype(numbers)> rgb{0, 0, 0};
+
+            for (size_t i = 0; i < count; ++i) {
+              const auto &component = ids[i];
+              const auto &kind = kinds[i];
+
+              blueprint_setting_received();
+
+              if (kind == "color") {
+                rgb[0] = numbers[number_pos++];
+                rgb[1] = numbers[number_pos++];
+                rgb[2] = numbers[number_pos++];
+
+                action_component_color->execute(
+                  "mem",
+                  component.c_str(),
+                  rgbTo565(rgb)
+                );
+
+              } else if (kind == "value") {
+                action_component_val->execute(
+                  "mem",
+                  component.c_str(),
+                  static_cast<int32_t>(
+                    numbers[number_pos++])
+                );
+
+              } else {
+                std::vector<std::string> items;
+                items.emplace_back(texts[text_pos++]);
+
+                action_component_text_list->execute(
+                  "mem",
+                  component.c_str(),
+                  std::move(items)
+                );
+              }
+            }
+
+            ESP_LOGI("${TAG_API}",
+              "PROFILE mixed batch n=%u total=%lu ms",
+              static_cast<unsigned>(count),
+              static_cast<unsigned long>(
+                millis() - started));
+
     # Updates the value of a specified component on the display.
     - action: component_val
       variables:
