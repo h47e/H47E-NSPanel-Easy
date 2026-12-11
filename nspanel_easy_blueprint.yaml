@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.2.8)"
+  name: "H47E NSPanel — Умный дом (9.2.9)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.8\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.9\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -5733,6 +5733,12 @@ blueprint:
           default: false
           selector:
             boolean: {}
+        h47e_batch_mixed:
+          name: "Смешанные пакеты ESPHome"
+          description: "Объединяет совместимые команды цвета, текста и чисел. Требуется прошивка с component_batch."
+          default: false
+          selector:
+            boolean: {}
         delay_boot:
           name: "Задержка команды во время запуска"
           description: "Задержка между последовательными вызовами служб Home Assistant в панель во время последовательности запуска. Запуск включает в себя большой поток команд (настройки, иконки, инициализация компонентов), поэтому значение немного выше задержки времени выполнения является безопасным по умолчанию. Значение по умолчанию в 50 мс хорошо работает для большинства настроек. Значения выше 100 мс редко нужны."
@@ -8690,12 +8696,20 @@ actions:
                           - alias: DateTime on page home
                             sequence:
                               - variables:
+                                  h47e_mixed_enabled: !input h47e_batch_mixed
+                              - variables:
                                   h47e_colors_enabled: !input h47e_batch_colors
                                   h47e_color_first: !input date_label_color
                                   h47e_color_second: !input time_label_color
-                              - alias: "Batch colors - Date and time"
+                              - variables:
+                                  h47e_text_enabled: !input h47e_batch_text
+                                  h47e_texts:
+                                    - !input date_format
+                                    - !input time_format
+                              - alias: "Mixed batch - Date and time"
                                 if: >-
-                                  {{ h47e_colors_enabled | bool
+                                  {{ h47e_mixed_enabled | bool
+                                     and h47e_colors_enabled | bool
                                      and h47e_color_first is list
                                      and h47e_color_first | count == 3
                                      and h47e_color_second is list
@@ -8703,72 +8717,103 @@ actions:
                                      and ((h47e_color_first + h47e_color_second)
                                           | select("integer") | list | count == 6)
                                      and ((h47e_color_first + h47e_color_second) | min >= 0)
-                                     and ((h47e_color_first + h47e_color_second) | max <= 255) }}
+                                     and ((h47e_color_first + h47e_color_second) | max <= 255)
+                                     and h47e_text_enabled | bool
+                                     and h47e_texts is list
+                                     and h47e_texts | count == 2
+                                     and (h47e_texts | select("string") | list | count == 2)
+                                     and (h47e_texts | map("length") | max <= 512)
+                                  }}
                                 then:
-                                  - action: 'esphome.{{ action_prefix }}_component_color_batch'
+                                  - action: 'esphome.{{ action_prefix }}_component_batch'
                                     data:
-                                      pages: [mem, mem]
-                                      ids: [date_color, time_color]
-                                      colors: '{{ h47e_color_first + h47e_color_second }}'
-                                    continue_on_error: true
-                                  - *delay_boot
-                                else:
-                                  - alias: date_color
-                                    action: 'esphome.{{ action_prefix }}_component_color'
-                                    data:
-                                      page: mem
-                                      id: date_color
-                                      color: !input date_label_color
-                                    continue_on_error: true
-                                  - *delay_boot
-                                  - alias: time_color
-                                    action: 'esphome.{{ action_prefix }}_component_color'
-                                    data:
-                                      page: mem
-                                      id: time_color
-                                      color: !input time_label_color
-                                    continue_on_error: true
-                                  - *delay_boot
-                              - variables:
-                                  h47e_text_enabled: !input h47e_batch_text
-                                  h47e_texts:
-                                    - !input date_format
-                                    - !input time_format
-                              - alias: "Batch text - Date and time formats"
-                                if: >-
-                                  {{ h47e_text_enabled | bool
-                                      and h47e_texts is list
-                                      and h47e_texts | count == 2
-                                      and (h47e_texts | select("string") | list | count == 2)
-                                      and (h47e_texts | map("length") | max <= 512) }}
-                                then:
-                                  - action: 'esphome.{{ action_prefix }}_component_text_batch'
-                                    data:
-                                      pages: [mem, mem]
-                                      ids: [date_format, time_format]
-                                      lengths: [1, 1]
+                                      ids: [date_color, time_color, date_format, time_format]
+                                      kinds: [color, color, text, text]
+                                      numbers: '{{ h47e_color_first + h47e_color_second }}'
                                       texts: '{{ h47e_texts }}'
                                     continue_on_error: true
                                   - *delay_boot
                                 else:
-                                  - alias: date_format
-                                    action: 'esphome.{{ action_prefix }}_component_text_list'
-                                    data:
-                                      page: mem
-                                      id: date_format
-                                      txt_list:
+                                  - variables:
+                                      h47e_colors_enabled: !input h47e_batch_colors
+                                      h47e_color_first: !input date_label_color
+                                      h47e_color_second: !input time_label_color
+                                  - alias: "Batch colors - Date and time"
+                                    if: >-
+                                      {{ h47e_colors_enabled | bool
+                                         and h47e_color_first is list
+                                         and h47e_color_first | count == 3
+                                         and h47e_color_second is list
+                                         and h47e_color_second | count == 3
+                                         and ((h47e_color_first + h47e_color_second)
+                                              | select("integer") | list | count == 6)
+                                         and ((h47e_color_first + h47e_color_second) | min >= 0)
+                                         and ((h47e_color_first + h47e_color_second) | max <= 255) }}
+                                    then:
+                                      - action: 'esphome.{{ action_prefix }}_component_color_batch'
+                                        data:
+                                          pages: [mem, mem]
+                                          ids: [date_color, time_color]
+                                          colors: '{{ h47e_color_first + h47e_color_second }}'
+                                        continue_on_error: true
+                                      - *delay_boot
+                                    else:
+                                      - alias: date_color
+                                        action: 'esphome.{{ action_prefix }}_component_color'
+                                        data:
+                                          page: mem
+                                          id: date_color
+                                          color: !input date_label_color
+                                        continue_on_error: true
+                                      - *delay_boot
+                                      - alias: time_color
+                                        action: 'esphome.{{ action_prefix }}_component_color'
+                                        data:
+                                          page: mem
+                                          id: time_color
+                                          color: !input time_label_color
+                                        continue_on_error: true
+                                      - *delay_boot
+                                  - variables:
+                                      h47e_text_enabled: !input h47e_batch_text
+                                      h47e_texts:
                                         - !input date_format
-                                    continue_on_error: true
-                                  - *delay_boot
-                                  - alias: time_format
-                                    action: 'esphome.{{ action_prefix }}_component_text_list'
-                                    data:
-                                      page: mem
-                                      id: time_format
-                                      txt_list:
                                         - !input time_format
-                                    continue_on_error: true
-                                  - *delay_boot
+                                  - alias: "Batch text - Date and time formats"
+                                    if: >-
+                                      {{ h47e_text_enabled | bool
+                                          and h47e_texts is list
+                                          and h47e_texts | count == 2
+                                          and (h47e_texts | select("string") | list | count == 2)
+                                          and (h47e_texts | map("length") | max <= 512) }}
+                                    then:
+                                      - action: 'esphome.{{ action_prefix }}_component_text_batch'
+                                        data:
+                                          pages: [mem, mem]
+                                          ids: [date_format, time_format]
+                                          lengths: [1, 1]
+                                          texts: '{{ h47e_texts }}'
+                                        continue_on_error: true
+                                      - *delay_boot
+                                    else:
+                                      - alias: date_format
+                                        action: 'esphome.{{ action_prefix }}_component_text_list'
+                                        data:
+                                          page: mem
+                                          id: date_format
+                                          txt_list:
+                                            - !input date_format
+                                        continue_on_error: true
+                                      - *delay_boot
+                                      - alias: time_format
+                                        action: 'esphome.{{ action_prefix }}_component_text_list'
+                                        data:
+                                          page: mem
+                                          id: time_format
+                                          txt_list:
+                                            - !input time_format
+                                        continue_on_error: true
+                                      - *delay_boot
 
                       - alias: Localization - Units separator
                         sequence:
@@ -9532,12 +9577,20 @@ actions:
                           - *delay_boot
                           ### LABELS Font Color ###
                           - variables:
+                              h47e_mixed_enabled: !input h47e_batch_mixed
+                          - variables:
                               h47e_colors_enabled: !input h47e_batch_colors
                               h47e_color_first: !input left_button_color
                               h47e_color_second: !input right_button_color
-                          - alias: "Batch colors - Hardware button labels"
+                          - variables:
+                              h47e_text_enabled: !input h47e_batch_text
+                              h47e_texts:
+                                - '{{ hw_button_left_label }}'
+                                - '{{ hw_button_right_label }}'
+                          - alias: "Mixed batch - Hardware button labels"
                             if: >-
-                              {{ h47e_colors_enabled | bool
+                              {{ h47e_mixed_enabled | bool
+                                 and h47e_colors_enabled | bool
                                  and h47e_color_first is list
                                  and h47e_color_first | count == 3
                                  and h47e_color_second is list
@@ -9545,70 +9598,101 @@ actions:
                                  and ((h47e_color_first + h47e_color_second)
                                       | select("integer") | list | count == 6)
                                  and ((h47e_color_first + h47e_color_second) | min >= 0)
-                                 and ((h47e_color_first + h47e_color_second) | max <= 255) }}
+                                 and ((h47e_color_first + h47e_color_second) | max <= 255)
+                                 and h47e_text_enabled | bool
+                                 and h47e_texts is list
+                                 and h47e_texts | count == 2
+                                 and (h47e_texts | select("string") | list | count == 2)
+                                 and (h47e_texts | map("length") | max <= 512)
+                              }}
                             then:
-                              - action: 'esphome.{{ action_prefix }}_component_color_batch'
+                              - action: 'esphome.{{ action_prefix }}_component_batch'
                                 data:
-                                  pages: [mem, mem]
-                                  ids: [button_left_label_color, button_right_label_color]
-                                  colors: '{{ h47e_color_first + h47e_color_second }}'
-                                continue_on_error: true
-                              - *delay_boot
-                            else:
-                              - action: 'esphome.{{ action_prefix }}_component_color'
-                                data:
-                                  page: mem
-                                  id: button_left_label_color
-                                  color: !input left_button_color
-                                continue_on_error: true
-                              - *delay_boot
-                              - action: 'esphome.{{ action_prefix }}_component_color'
-                                data:
-                                  page: mem
-                                  id: button_right_label_color
-                                  color: !input right_button_color
-                                continue_on_error: true
-                              - *delay_boot
-                          ### LABELS Text ###
-                          # Always sent, so an empty label clears the one previously stored
-                          - variables:
-                              h47e_text_enabled: !input h47e_batch_text
-                              h47e_texts:
-                                - '{{ hw_button_left_label }}'
-                                - '{{ hw_button_right_label }}'
-                          - alias: "Batch text - Hardware button labels"
-                            if: >-
-                              {{ h47e_text_enabled | bool
-                                  and h47e_texts is list
-                                  and h47e_texts | count == 2
-                                  and (h47e_texts | select("string") | list | count == 2)
-                                  and (h47e_texts | map("length") | max <= 512) }}
-                            then:
-                              - action: 'esphome.{{ action_prefix }}_component_text_batch'
-                                data:
-                                  pages: [mem, mem]
-                                  ids: [button_left_label, button_right_label]
-                                  lengths: [1, 1]
+                                  ids: [button_left_label_color, button_right_label_color, button_left_label, button_right_label]
+                                  kinds: [color, color, text, text]
+                                  numbers: '{{ h47e_color_first + h47e_color_second }}'
                                   texts: '{{ h47e_texts }}'
                                 continue_on_error: true
                               - *delay_boot
                             else:
-                              - action: 'esphome.{{ action_prefix }}_component_text_list'
-                                data:
-                                  page: mem
-                                  id: button_left_label
-                                  txt_list:
+                              - variables:
+                                  h47e_colors_enabled: !input h47e_batch_colors
+                                  h47e_color_first: !input left_button_color
+                                  h47e_color_second: !input right_button_color
+                              - alias: "Batch colors - Hardware button labels"
+                                if: >-
+                                  {{ h47e_colors_enabled | bool
+                                     and h47e_color_first is list
+                                     and h47e_color_first | count == 3
+                                     and h47e_color_second is list
+                                     and h47e_color_second | count == 3
+                                     and ((h47e_color_first + h47e_color_second)
+                                          | select("integer") | list | count == 6)
+                                     and ((h47e_color_first + h47e_color_second) | min >= 0)
+                                     and ((h47e_color_first + h47e_color_second) | max <= 255) }}
+                                then:
+                                  - action: 'esphome.{{ action_prefix }}_component_color_batch'
+                                    data:
+                                      pages: [mem, mem]
+                                      ids: [button_left_label_color, button_right_label_color]
+                                      colors: '{{ h47e_color_first + h47e_color_second }}'
+                                    continue_on_error: true
+                                  - *delay_boot
+                                else:
+                                  - action: 'esphome.{{ action_prefix }}_component_color'
+                                    data:
+                                      page: mem
+                                      id: button_left_label_color
+                                      color: !input left_button_color
+                                    continue_on_error: true
+                                  - *delay_boot
+                                  - action: 'esphome.{{ action_prefix }}_component_color'
+                                    data:
+                                      page: mem
+                                      id: button_right_label_color
+                                      color: !input right_button_color
+                                    continue_on_error: true
+                                  - *delay_boot
+                              ### LABELS Text ###
+                              # Always sent, so an empty label clears the one previously stored
+                              - variables:
+                                  h47e_text_enabled: !input h47e_batch_text
+                                  h47e_texts:
                                     - '{{ hw_button_left_label }}'
-                                continue_on_error: true
-                              - *delay_boot
-                              - action: 'esphome.{{ action_prefix }}_component_text_list'
-                                data:
-                                  page: mem
-                                  id: button_right_label
-                                  txt_list:
                                     - '{{ hw_button_right_label }}'
-                                continue_on_error: true
-                              - *delay_boot
+                              - alias: "Batch text - Hardware button labels"
+                                if: >-
+                                  {{ h47e_text_enabled | bool
+                                      and h47e_texts is list
+                                      and h47e_texts | count == 2
+                                      and (h47e_texts | select("string") | list | count == 2)
+                                      and (h47e_texts | map("length") | max <= 512) }}
+                                then:
+                                  - action: 'esphome.{{ action_prefix }}_component_text_batch'
+                                    data:
+                                      pages: [mem, mem]
+                                      ids: [button_left_label, button_right_label]
+                                      lengths: [1, 1]
+                                      texts: '{{ h47e_texts }}'
+                                    continue_on_error: true
+                                  - *delay_boot
+                                else:
+                                  - action: 'esphome.{{ action_prefix }}_component_text_list'
+                                    data:
+                                      page: mem
+                                      id: button_left_label
+                                      txt_list:
+                                        - '{{ hw_button_left_label }}'
+                                    continue_on_error: true
+                                  - *delay_boot
+                                  - action: 'esphome.{{ action_prefix }}_component_text_list'
+                                    data:
+                                      page: mem
+                                      id: button_right_label
+                                      txt_list:
+                                        - '{{ hw_button_right_label }}'
+                                    continue_on_error: true
+                                  - *delay_boot
 
                       - alias: QRcode
                         sequence:
@@ -9679,6 +9763,8 @@ actions:
                               relay2_fallback: !input relay_2_local_fallback
 
                           - variables:
+                              h47e_mixed_enabled: !input h47e_batch_mixed
+                          - variables:
                               h47e_text_enabled: !input h47e_batch_text
                               h47e_texts:
                                 - >
@@ -9699,28 +9785,41 @@ actions:
                                     if ((relay2_icon.split("mdi:") | last) in special_icons or ("," ~ (relay2_icon.split("mdi:") | last) ~ ",") in all_icon_names)
                                     else "\uE3A8"
                                   }}{# mdi:numeric-2-box-outline #}
-                          - alias: "Batch text - Relay icons"
+                          - variables:
+                              h47e_colors_enabled: !input h47e_batch_colors
+                              h47e_color_first: !input relay01_icon_color
+                              h47e_color_second: !input relay02_icon_color
+                          - alias: "Mixed batch - Relay icons"
                             if: >-
-                              {{ h47e_text_enabled | bool
-                                  and h47e_texts is list
-                                  and h47e_texts | count == 2
-                                  and (h47e_texts | select("string") | list | count == 2)
-                                  and (h47e_texts | map("length") | max <= 512) }}
+                              {{ h47e_mixed_enabled | bool
+                                 and h47e_colors_enabled | bool
+                                 and h47e_color_first is list
+                                 and h47e_color_first | count == 3
+                                 and h47e_color_second is list
+                                 and h47e_color_second | count == 3
+                                 and ((h47e_color_first + h47e_color_second)
+                                      | select("integer") | list | count == 6)
+                                 and ((h47e_color_first + h47e_color_second) | min >= 0)
+                                 and ((h47e_color_first + h47e_color_second) | max <= 255)
+                                 and h47e_text_enabled | bool
+                                 and h47e_texts is list
+                                 and h47e_texts | count == 2
+                                 and (h47e_texts | select("string") | list | count == 2)
+                                 and (h47e_texts | map("length") | max <= 512)
+                              }}
                             then:
-                              - action: 'esphome.{{ action_prefix }}_component_text_batch'
+                              - action: 'esphome.{{ action_prefix }}_component_batch'
                                 data:
-                                  pages: [mem, mem]
-                                  ids: [relay1_icon, relay2_icon]
-                                  lengths: [1, 1]
+                                  ids: [relay1_icon, relay2_icon, relay1_icon_color, relay2_icon_color]
+                                  kinds: [text, text, color, color]
+                                  numbers: '{{ h47e_color_first + h47e_color_second }}'
                                   texts: '{{ h47e_texts }}'
                                 continue_on_error: true
                               - *delay_boot
                             else:
-                              - action: 'esphome.{{ action_prefix }}_component_text_list'
-                                data:
-                                  page: mem
-                                  id: relay1_icon
-                                  txt_list:
+                              - variables:
+                                  h47e_text_enabled: !input h47e_batch_text
+                                  h47e_texts:
                                     - >
                                       {{
                                         (special_icons[(relay1_icon.split("mdi:") | last)] if (relay1_icon.split("mdi:") | last) in special_icons
@@ -9730,14 +9829,6 @@ actions:
                                         if ((relay1_icon.split("mdi:") | last) in special_icons or ("," ~ (relay1_icon.split("mdi:") | last) ~ ",") in all_icon_names)
                                         else "\uE3A5"
                                       }}{# mdi:numeric-1-box-outline #}
-                                continue_on_error: true
-                              - *delay_boot
-
-                              - action: 'esphome.{{ action_prefix }}_component_text_list'
-                                data:
-                                  page: mem
-                                  id: relay2_icon
-                                  txt_list:
                                     - >
                                       {{
                                         (special_icons[(relay2_icon.split("mdi:") | last)] if (relay2_icon.split("mdi:") | last) in special_icons
@@ -9747,48 +9838,96 @@ actions:
                                         if ((relay2_icon.split("mdi:") | last) in special_icons or ("," ~ (relay2_icon.split("mdi:") | last) ~ ",") in all_icon_names)
                                         else "\uE3A8"
                                       }}{# mdi:numeric-2-box-outline #}
-                                continue_on_error: true
-                              - *delay_boot
+                              - alias: "Batch text - Relay icons"
+                                if: >-
+                                  {{ h47e_text_enabled | bool
+                                      and h47e_texts is list
+                                      and h47e_texts | count == 2
+                                      and (h47e_texts | select("string") | list | count == 2)
+                                      and (h47e_texts | map("length") | max <= 512) }}
+                                then:
+                                  - action: 'esphome.{{ action_prefix }}_component_text_batch'
+                                    data:
+                                      pages: [mem, mem]
+                                      ids: [relay1_icon, relay2_icon]
+                                      lengths: [1, 1]
+                                      texts: '{{ h47e_texts }}'
+                                    continue_on_error: true
+                                  - *delay_boot
+                                else:
+                                  - action: 'esphome.{{ action_prefix }}_component_text_list'
+                                    data:
+                                      page: mem
+                                      id: relay1_icon
+                                      txt_list:
+                                        - >
+                                          {{
+                                            (special_icons[(relay1_icon.split("mdi:") | last)] if (relay1_icon.split("mdi:") | last) in special_icons
+                                              else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ (relay1_icon.split("mdi:") | last) ~ ",")].count(",")))
+                                              if ("," ~ (relay1_icon.split("mdi:") | last) ~ ",") in all_icon_names
+                                              else "")
+                                            if ((relay1_icon.split("mdi:") | last) in special_icons or ("," ~ (relay1_icon.split("mdi:") | last) ~ ",") in all_icon_names)
+                                            else "\uE3A5"
+                                          }}{# mdi:numeric-1-box-outline #}
+                                    continue_on_error: true
+                                  - *delay_boot
 
-                          - variables:
-                              h47e_colors_enabled: !input h47e_batch_colors
-                              h47e_color_first: !input relay01_icon_color
-                              h47e_color_second: !input relay02_icon_color
-                          - alias: "Batch colors - Relay icons"
-                            if: >-
-                              {{ h47e_colors_enabled | bool
-                                 and h47e_color_first is list
-                                 and h47e_color_first | count == 3
-                                 and h47e_color_second is list
-                                 and h47e_color_second | count == 3
-                                 and ((h47e_color_first + h47e_color_second)
-                                      | select("integer") | list | count == 6)
-                                 and ((h47e_color_first + h47e_color_second) | min >= 0)
-                                 and ((h47e_color_first + h47e_color_second) | max <= 255) }}
-                            then:
-                              - action: 'esphome.{{ action_prefix }}_component_color_batch'
-                                data:
-                                  pages: [mem, mem]
-                                  ids: [relay1_icon_color, relay2_icon_color]
-                                  colors: '{{ h47e_color_first + h47e_color_second }}'
-                                continue_on_error: true
-                              - *delay_boot
-                            else:
-                              - action: 'esphome.{{ action_prefix }}_component_color'
-                                data:
-                                  page: mem
-                                  id: relay1_icon_color
-                                  color: !input relay01_icon_color
-                                continue_on_error: true
-                              - *delay_boot
+                                  - action: 'esphome.{{ action_prefix }}_component_text_list'
+                                    data:
+                                      page: mem
+                                      id: relay2_icon
+                                      txt_list:
+                                        - >
+                                          {{
+                                            (special_icons[(relay2_icon.split("mdi:") | last)] if (relay2_icon.split("mdi:") | last) in special_icons
+                                              else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ (relay2_icon.split("mdi:") | last) ~ ",")].count(",")))
+                                              if ("," ~ (relay2_icon.split("mdi:") | last) ~ ",") in all_icon_names
+                                              else "")
+                                            if ((relay2_icon.split("mdi:") | last) in special_icons or ("," ~ (relay2_icon.split("mdi:") | last) ~ ",") in all_icon_names)
+                                            else "\uE3A8"
+                                          }}{# mdi:numeric-2-box-outline #}
+                                    continue_on_error: true
+                                  - *delay_boot
 
-                              - action: 'esphome.{{ action_prefix }}_component_color'
-                                data:
-                                  page: mem
-                                  id: relay2_icon_color
-                                  color: !input relay02_icon_color
-                                continue_on_error: true
-                              - *delay_boot
+                              - variables:
+                                  h47e_colors_enabled: !input h47e_batch_colors
+                                  h47e_color_first: !input relay01_icon_color
+                                  h47e_color_second: !input relay02_icon_color
+                              - alias: "Batch colors - Relay icons"
+                                if: >-
+                                  {{ h47e_colors_enabled | bool
+                                     and h47e_color_first is list
+                                     and h47e_color_first | count == 3
+                                     and h47e_color_second is list
+                                     and h47e_color_second | count == 3
+                                     and ((h47e_color_first + h47e_color_second)
+                                          | select("integer") | list | count == 6)
+                                     and ((h47e_color_first + h47e_color_second) | min >= 0)
+                                     and ((h47e_color_first + h47e_color_second) | max <= 255) }}
+                                then:
+                                  - action: 'esphome.{{ action_prefix }}_component_color_batch'
+                                    data:
+                                      pages: [mem, mem]
+                                      ids: [relay1_icon_color, relay2_icon_color]
+                                      colors: '{{ h47e_color_first + h47e_color_second }}'
+                                    continue_on_error: true
+                                  - *delay_boot
+                                else:
+                                  - action: 'esphome.{{ action_prefix }}_component_color'
+                                    data:
+                                      page: mem
+                                      id: relay1_icon_color
+                                      color: !input relay01_icon_color
+                                    continue_on_error: true
+                                  - *delay_boot
+
+                                  - action: 'esphome.{{ action_prefix }}_component_color'
+                                    data:
+                                      page: mem
+                                      id: relay2_icon_color
+                                      color: !input relay02_icon_color
+                                    continue_on_error: true
+                                  - *delay_boot
 
                           - action: 'esphome.{{ action_prefix }}_component_val'
                             data:
@@ -9876,12 +10015,17 @@ actions:
                       - alias: HW Buttons settings
                         sequence:
                           - variables:
+                              h47e_mixed_enabled: !input h47e_batch_mixed
+                          - variables:
                               h47e_colors_enabled: !input h47e_batch_colors
                               h47e_color_first: !input hw_buttons_bar_color_on
                               h47e_color_second: !input hw_buttons_bar_color_off
-                          - alias: "Batch colors - Hardware button indicators"
+                          - variables:
+                              h47e_values_enabled: !input h47e_batch_values
+                          - alias: "Mixed batch - Hardware button indicators"
                             if: >-
-                              {{ h47e_colors_enabled | bool
+                              {{ h47e_mixed_enabled | bool
+                                 and h47e_colors_enabled | bool
                                  and h47e_color_first is list
                                  and h47e_color_first | count == 3
                                  and h47e_color_second is list
@@ -9889,42 +10033,12 @@ actions:
                                  and ((h47e_color_first + h47e_color_second)
                                       | select("integer") | list | count == 6)
                                  and ((h47e_color_first + h47e_color_second) | min >= 0)
-                                 and ((h47e_color_first + h47e_color_second) | max <= 255) }}
+                                 and ((h47e_color_first + h47e_color_second) | max <= 255)
+                                 and h47e_values_enabled | bool
+                              }}
                             then:
-                              - action: 'esphome.{{ action_prefix }}_component_color_batch'
-                                data:
-                                  pages: [mem, mem]
-                                  ids: [button_bar_color_on, button_bar_color_off]
-                                  colors: '{{ h47e_color_first + h47e_color_second }}'
-                                continue_on_error: true
-                              - *delay_boot
-                            else:
-                              - action: 'esphome.{{ action_prefix }}_component_color'
-                                data:
-                                  page: mem
-                                  id: button_bar_color_on
-                                  color: !input hw_buttons_bar_color_on
-                                continue_on_error: true
-                              - *delay_boot
-
-                              - action: 'esphome.{{ action_prefix }}_component_color'
-                                data:
-                                  page: mem
-                                  id: button_bar_color_off
-                                  color: !input hw_buttons_bar_color_off
-                                continue_on_error: true
-                              - *delay_boot
-
-                          - variables:
-                              h47e_values_enabled: !input h47e_batch_values
-                          - alias: "Batch values - Hardware button availability"
-                            if: '{{ h47e_values_enabled | bool }}'
-                            then:
-                              - action: 'esphome.{{ action_prefix }}_component_val_batch'
-                                data:
-                                  pages: [mem, mem]
-                                  ids: [button_left, button_right]
-                                  values: >-
+                              - variables:
+                                  h47e_mixed_values: >-
                                     {{
                                       [
                                         1 if (
@@ -9939,34 +10053,107 @@ actions:
                                         ) else 0
                                       ]
                                     }}
+                              - action: 'esphome.{{ action_prefix }}_component_batch'
+                                data:
+                                  ids: [button_bar_color_on, button_bar_color_off, button_left, button_right]
+                                  kinds: [color, color, value, value]
+                                  numbers: '{{ h47e_color_first + h47e_color_second + h47e_mixed_values }}'
+                                  texts: []
                                 continue_on_error: true
                               - *delay_boot
                             else:
-                              - action: 'esphome.{{ action_prefix }}_component_val'
-                                data:
-                                  page: mem
-                                  id: button_left
-                                  val: >
-                                    {{
-                                      hardware.buttons.left.bar_always_visible or
-                                      hardware.buttons.left.state_entity_is_valid or
-                                      hardware.buttons.left.entity_is_valid
-                                    }}
-                                continue_on_error: true
-                              - *delay_boot
+                              - variables:
+                                  h47e_colors_enabled: !input h47e_batch_colors
+                                  h47e_color_first: !input hw_buttons_bar_color_on
+                                  h47e_color_second: !input hw_buttons_bar_color_off
+                              - alias: "Batch colors - Hardware button indicators"
+                                if: >-
+                                  {{ h47e_colors_enabled | bool
+                                     and h47e_color_first is list
+                                     and h47e_color_first | count == 3
+                                     and h47e_color_second is list
+                                     and h47e_color_second | count == 3
+                                     and ((h47e_color_first + h47e_color_second)
+                                          | select("integer") | list | count == 6)
+                                     and ((h47e_color_first + h47e_color_second) | min >= 0)
+                                     and ((h47e_color_first + h47e_color_second) | max <= 255) }}
+                                then:
+                                  - action: 'esphome.{{ action_prefix }}_component_color_batch'
+                                    data:
+                                      pages: [mem, mem]
+                                      ids: [button_bar_color_on, button_bar_color_off]
+                                      colors: '{{ h47e_color_first + h47e_color_second }}'
+                                    continue_on_error: true
+                                  - *delay_boot
+                                else:
+                                  - action: 'esphome.{{ action_prefix }}_component_color'
+                                    data:
+                                      page: mem
+                                      id: button_bar_color_on
+                                      color: !input hw_buttons_bar_color_on
+                                    continue_on_error: true
+                                  - *delay_boot
 
-                              - action: 'esphome.{{ action_prefix }}_component_val'
-                                data:
-                                  page: mem
-                                  id: button_right
-                                  val: >
-                                    {{
-                                      hardware.buttons.right.bar_always_visible or
-                                      hardware.buttons.right.state_entity_is_valid or
-                                      hardware.buttons.right.entity_is_valid
-                                    }}
-                                continue_on_error: true
-                              - *delay_boot
+                                  - action: 'esphome.{{ action_prefix }}_component_color'
+                                    data:
+                                      page: mem
+                                      id: button_bar_color_off
+                                      color: !input hw_buttons_bar_color_off
+                                    continue_on_error: true
+                                  - *delay_boot
+
+                              - variables:
+                                  h47e_values_enabled: !input h47e_batch_values
+                              - alias: "Batch values - Hardware button availability"
+                                if: '{{ h47e_values_enabled | bool }}'
+                                then:
+                                  - action: 'esphome.{{ action_prefix }}_component_val_batch'
+                                    data:
+                                      pages: [mem, mem]
+                                      ids: [button_left, button_right]
+                                      values: >-
+                                        {{
+                                          [
+                                            1 if (
+                                              hardware.buttons.left.bar_always_visible or
+                                              hardware.buttons.left.state_entity_is_valid or
+                                              hardware.buttons.left.entity_is_valid
+                                            ) else 0,
+                                            1 if (
+                                              hardware.buttons.right.bar_always_visible or
+                                              hardware.buttons.right.state_entity_is_valid or
+                                              hardware.buttons.right.entity_is_valid
+                                            ) else 0
+                                          ]
+                                        }}
+                                    continue_on_error: true
+                                  - *delay_boot
+                                else:
+                                  - action: 'esphome.{{ action_prefix }}_component_val'
+                                    data:
+                                      page: mem
+                                      id: button_left
+                                      val: >
+                                        {{
+                                          hardware.buttons.left.bar_always_visible or
+                                          hardware.buttons.left.state_entity_is_valid or
+                                          hardware.buttons.left.entity_is_valid
+                                        }}
+                                    continue_on_error: true
+                                  - *delay_boot
+
+                                  - action: 'esphome.{{ action_prefix }}_component_val'
+                                    data:
+                                      page: mem
+                                      id: button_right
+                                      val: >
+                                        {{
+                                          hardware.buttons.right.bar_always_visible or
+                                          hardware.buttons.right.state_entity_is_valid or
+                                          hardware.buttons.right.entity_is_valid
+                                        }}
+                                    continue_on_error: true
+                                  - *delay_boot
 
                           - alias: hw_buttons_bars_visible_pages
                             sequence:
