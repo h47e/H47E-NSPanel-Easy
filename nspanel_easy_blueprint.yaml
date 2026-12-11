@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.2.7)"
+  name: "H47E NSPanel — Умный дом (9.2.8)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.7\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.2.8\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -5727,6 +5727,12 @@ blueprint:
           default: false
           selector:
             boolean: {}
+        h47e_batch_text:
+          name: "Пакетная передача текста ESPHome"
+          description: "Требуется прошивка с component_text_batch. Для старых прошивок оставьте выключенным."
+          default: false
+          selector:
+            boolean: {}
         delay_boot:
           name: "Задержка команды во время запуска"
           description: "Задержка между последовательными вызовами служб Home Assistant в панель во время последовательности запуска. Запуск включает в себя большой поток команд (настройки, иконки, инициализация компонентов), поэтому значение немного выше задержки времени выполнения является безопасным по умолчанию. Значение по умолчанию в 50 мс хорошо работает для большинства настроек. Значения выше 100 мс редко нужны."
@@ -8723,24 +8729,46 @@ actions:
                                       color: !input time_label_color
                                     continue_on_error: true
                                   - *delay_boot
-                              - alias: date_format
-                                action: 'esphome.{{ action_prefix }}_component_text_list'
-                                data:
-                                  page: mem
-                                  id: date_format
-                                  txt_list:
+                              - variables:
+                                  h47e_text_enabled: !input h47e_batch_text
+                                  h47e_texts:
                                     - !input date_format
-                                continue_on_error: true
-                              - *delay_boot
-                              - alias: time_format
-                                action: 'esphome.{{ action_prefix }}_component_text_list'
-                                data:
-                                  page: mem
-                                  id: time_format
-                                  txt_list:
                                     - !input time_format
-                                continue_on_error: true
-                              - *delay_boot
+                              - alias: "Batch text - Date and time formats"
+                                if: >-
+                                  {{ h47e_text_enabled | bool
+                                      and h47e_texts is list
+                                      and h47e_texts | count == 2
+                                      and (h47e_texts | select("string") | list | count == 2)
+                                      and (h47e_texts | map("length") | max <= 512) }}
+                                then:
+                                  - action: 'esphome.{{ action_prefix }}_component_text_batch'
+                                    data:
+                                      pages: [mem, mem]
+                                      ids: [date_format, time_format]
+                                      lengths: [1, 1]
+                                      texts: '{{ h47e_texts }}'
+                                    continue_on_error: true
+                                  - *delay_boot
+                                else:
+                                  - alias: date_format
+                                    action: 'esphome.{{ action_prefix }}_component_text_list'
+                                    data:
+                                      page: mem
+                                      id: date_format
+                                      txt_list:
+                                        - !input date_format
+                                    continue_on_error: true
+                                  - *delay_boot
+                                  - alias: time_format
+                                    action: 'esphome.{{ action_prefix }}_component_text_list'
+                                    data:
+                                      page: mem
+                                      id: time_format
+                                      txt_list:
+                                        - !input time_format
+                                    continue_on_error: true
+                                  - *delay_boot
 
                       - alias: Localization - Units separator
                         sequence:
@@ -9543,22 +9571,44 @@ actions:
                               - *delay_boot
                           ### LABELS Text ###
                           # Always sent, so an empty label clears the one previously stored
-                          - action: 'esphome.{{ action_prefix }}_component_text_list'
-                            data:
-                              page: mem
-                              id: button_left_label
-                              txt_list:
+                          - variables:
+                              h47e_text_enabled: !input h47e_batch_text
+                              h47e_texts:
                                 - '{{ hw_button_left_label }}'
-                            continue_on_error: true
-                          - *delay_boot
-                          - action: 'esphome.{{ action_prefix }}_component_text_list'
-                            data:
-                              page: mem
-                              id: button_right_label
-                              txt_list:
                                 - '{{ hw_button_right_label }}'
-                            continue_on_error: true
-                          - *delay_boot
+                          - alias: "Batch text - Hardware button labels"
+                            if: >-
+                              {{ h47e_text_enabled | bool
+                                  and h47e_texts is list
+                                  and h47e_texts | count == 2
+                                  and (h47e_texts | select("string") | list | count == 2)
+                                  and (h47e_texts | map("length") | max <= 512) }}
+                            then:
+                              - action: 'esphome.{{ action_prefix }}_component_text_batch'
+                                data:
+                                  pages: [mem, mem]
+                                  ids: [button_left_label, button_right_label]
+                                  lengths: [1, 1]
+                                  texts: '{{ h47e_texts }}'
+                                continue_on_error: true
+                              - *delay_boot
+                            else:
+                              - action: 'esphome.{{ action_prefix }}_component_text_list'
+                                data:
+                                  page: mem
+                                  id: button_left_label
+                                  txt_list:
+                                    - '{{ hw_button_left_label }}'
+                                continue_on_error: true
+                              - *delay_boot
+                              - action: 'esphome.{{ action_prefix }}_component_text_list'
+                                data:
+                                  page: mem
+                                  id: button_right_label
+                                  txt_list:
+                                    - '{{ hw_button_right_label }}'
+                                continue_on_error: true
+                              - *delay_boot
 
                       - alias: QRcode
                         sequence:
@@ -9628,11 +9678,9 @@ actions:
                               relay2_local_control: '{{ hardware.buttons.right.entity == relay02_entity }}'
                               relay2_fallback: !input relay_2_local_fallback
 
-                          - action: 'esphome.{{ action_prefix }}_component_text_list'
-                            data:
-                              page: mem
-                              id: relay1_icon
-                              txt_list:
+                          - variables:
+                              h47e_text_enabled: !input h47e_batch_text
+                              h47e_texts:
                                 - >
                                   {{
                                     (special_icons[(relay1_icon.split("mdi:") | last)] if (relay1_icon.split("mdi:") | last) in special_icons
@@ -9642,14 +9690,6 @@ actions:
                                     if ((relay1_icon.split("mdi:") | last) in special_icons or ("," ~ (relay1_icon.split("mdi:") | last) ~ ",") in all_icon_names)
                                     else "\uE3A5"
                                   }}{# mdi:numeric-1-box-outline #}
-                            continue_on_error: true
-                          - *delay_boot
-
-                          - action: 'esphome.{{ action_prefix }}_component_text_list'
-                            data:
-                              page: mem
-                              id: relay2_icon
-                              txt_list:
                                 - >
                                   {{
                                     (special_icons[(relay2_icon.split("mdi:") | last)] if (relay2_icon.split("mdi:") | last) in special_icons
@@ -9659,8 +9699,56 @@ actions:
                                     if ((relay2_icon.split("mdi:") | last) in special_icons or ("," ~ (relay2_icon.split("mdi:") | last) ~ ",") in all_icon_names)
                                     else "\uE3A8"
                                   }}{# mdi:numeric-2-box-outline #}
-                            continue_on_error: true
-                          - *delay_boot
+                          - alias: "Batch text - Relay icons"
+                            if: >-
+                              {{ h47e_text_enabled | bool
+                                  and h47e_texts is list
+                                  and h47e_texts | count == 2
+                                  and (h47e_texts | select("string") | list | count == 2)
+                                  and (h47e_texts | map("length") | max <= 512) }}
+                            then:
+                              - action: 'esphome.{{ action_prefix }}_component_text_batch'
+                                data:
+                                  pages: [mem, mem]
+                                  ids: [relay1_icon, relay2_icon]
+                                  lengths: [1, 1]
+                                  texts: '{{ h47e_texts }}'
+                                continue_on_error: true
+                              - *delay_boot
+                            else:
+                              - action: 'esphome.{{ action_prefix }}_component_text_list'
+                                data:
+                                  page: mem
+                                  id: relay1_icon
+                                  txt_list:
+                                    - >
+                                      {{
+                                        (special_icons[(relay1_icon.split("mdi:") | last)] if (relay1_icon.split("mdi:") | last) in special_icons
+                                          else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ (relay1_icon.split("mdi:") | last) ~ ",")].count(",")))
+                                          if ("," ~ (relay1_icon.split("mdi:") | last) ~ ",") in all_icon_names
+                                          else "")
+                                        if ((relay1_icon.split("mdi:") | last) in special_icons or ("," ~ (relay1_icon.split("mdi:") | last) ~ ",") in all_icon_names)
+                                        else "\uE3A5"
+                                      }}{# mdi:numeric-1-box-outline #}
+                                continue_on_error: true
+                              - *delay_boot
+
+                              - action: 'esphome.{{ action_prefix }}_component_text_list'
+                                data:
+                                  page: mem
+                                  id: relay2_icon
+                                  txt_list:
+                                    - >
+                                      {{
+                                        (special_icons[(relay2_icon.split("mdi:") | last)] if (relay2_icon.split("mdi:") | last) in special_icons
+                                          else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ (relay2_icon.split("mdi:") | last) ~ ",")].count(",")))
+                                          if ("," ~ (relay2_icon.split("mdi:") | last) ~ ",") in all_icon_names
+                                          else "")
+                                        if ((relay2_icon.split("mdi:") | last) in special_icons or ("," ~ (relay2_icon.split("mdi:") | last) ~ ",") in all_icon_names)
+                                        else "\uE3A8"
+                                      }}{# mdi:numeric-2-box-outline #}
+                                continue_on_error: true
+                              - *delay_boot
 
                           - variables:
                               h47e_colors_enabled: !input h47e_batch_colors
@@ -9929,23 +10017,45 @@ actions:
 
                       - alias: Global settings - Decimal separator
                         sequence:
-                          - action: 'esphome.{{ action_prefix }}_component_text_list'
-                            data:
-                              page: mem
-                              id: decimal_separator
-                              txt_list:
+                          - variables:
+                              h47e_text_enabled: !input h47e_batch_text
+                              h47e_texts:
                                 - !input decimal_separator
-                            continue_on_error: true
-                          - *delay_boot
-
-                          - action: 'esphome.{{ action_prefix }}_component_text_list'
-                            data:
-                              page: mem
-                              id: temp_unit
-                              txt_list:
                                 - !input temperature_unit
-                            continue_on_error: true
-                          - *delay_boot
+                          - alias: "Batch text - Decimal and temperature units"
+                            if: >-
+                              {{ h47e_text_enabled | bool
+                                  and h47e_texts is list
+                                  and h47e_texts | count == 2
+                                  and (h47e_texts | select("string") | list | count == 2)
+                                  and (h47e_texts | map("length") | max <= 512) }}
+                            then:
+                              - action: 'esphome.{{ action_prefix }}_component_text_batch'
+                                data:
+                                  pages: [mem, mem]
+                                  ids: [decimal_separator, temp_unit]
+                                  lengths: [1, 1]
+                                  texts: '{{ h47e_texts }}'
+                                continue_on_error: true
+                              - *delay_boot
+                            else:
+                              - action: 'esphome.{{ action_prefix }}_component_text_list'
+                                data:
+                                  page: mem
+                                  id: decimal_separator
+                                  txt_list:
+                                    - !input decimal_separator
+                                continue_on_error: true
+                              - *delay_boot
+
+                              - action: 'esphome.{{ action_prefix }}_component_text_list'
+                                data:
+                                  page: mem
+                                  id: temp_unit
+                                  txt_list:
+                                    - !input temperature_unit
+                                continue_on_error: true
+                              - *delay_boot
 
                           - action: 'esphome.{{ action_prefix }}_component_val'
                             data:
