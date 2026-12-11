@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.3.0)"
+  name: "H47E NSPanel — Умный дом (9.3.1)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.3.0\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.3.1\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -9006,28 +9006,14 @@ actions:
                                             }}
                                         continue_on_error: true
                                       - *delay_boot
-                          - alias: custom_buttons_font
-                            action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: mem
-                              id: custom_buttons_font
-                              val: !input custom_buttons_font_size
-                            continue_on_error: true
-                          - *delay_boot
-                          - alias: unavailable_behavior
-                            # Held on the panel rather than passed per call: the home page custom
-                            # buttons are rendered on-device from API subscriptions, with no
-                            # blueprint round trip to carry a parameter.
-                            action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: mem
-                              id: unavailable_behavior
-                              val: !input unavailable_behavior
-                            continue_on_error: true
-                          - *delay_boot
-                          - alias: custom_buttons_confirm
-                            sequence:
+                          - variables:
+                              h47e_values_enabled: !input h47e_batch_values
+                          - alias: "Batch values - Custom buttons"
+                            if: '{{ h47e_values_enabled | bool }}'
+                            then:
                               - variables:
+                                  h47e_custom_font: !input custom_buttons_font_size
+                                  h47e_unavailable: !input unavailable_behavior
                                   home_custom_buttons_confirm:
                                     - !input home_custom_button01_confirm
                                     - !input home_custom_button02_confirm
@@ -9036,20 +9022,75 @@ actions:
                                     - !input home_custom_button05_confirm
                                     - !input home_custom_button06_confirm
                                     - !input home_custom_button07_confirm
-                              - action: 'esphome.{{ action_prefix }}_component_val'
-                                data:
-                                  page: mem
-                                  id: custom_buttons_confirm
-                                  val: >
+                              - variables:
+                                  h47e_custom_confirm: >-
                                     {% set ns = namespace(decimal_value = 0) %}
                                     {% for confirm_item in home_custom_buttons_confirm %}
-                                        {% if (confirm_item) %}
-                                            {% set ns.decimal_value = ns.decimal_value + (2 ** loop.index0) %}
-                                        {% endif %}
+                                      {% if confirm_item %}
+                                        {% set ns.decimal_value = ns.decimal_value + (2 ** loop.index0) %}
+                                      {% endif %}
                                     {% endfor %}
                                     {{ ns.decimal_value }}
+                              - action: 'esphome.{{ action_prefix }}_component_val_batch'
+                                data:
+                                  pages: [mem, mem, mem]
+                                  ids:
+                                    - custom_buttons_font
+                                    - unavailable_behavior
+                                    - custom_buttons_confirm
+                                  values: >-
+                                    {{ [
+                                      h47e_custom_font | int,
+                                      h47e_unavailable | int,
+                                      h47e_custom_confirm | int
+                                    ] }}
                                 continue_on_error: true
                               - *delay_boot
+                            else:
+                              - alias: custom_buttons_font
+                                action: 'esphome.{{ action_prefix }}_component_val'
+                                data:
+                                  page: mem
+                                  id: custom_buttons_font
+                                  val: !input custom_buttons_font_size
+                                continue_on_error: true
+                              - *delay_boot
+                              - alias: unavailable_behavior
+                                # Held on the panel rather than passed per call: the home page custom
+                                # buttons are rendered on-device from API subscriptions, with no
+                                # blueprint round trip to carry a parameter.
+                                action: 'esphome.{{ action_prefix }}_component_val'
+                                data:
+                                  page: mem
+                                  id: unavailable_behavior
+                                  val: !input unavailable_behavior
+                                continue_on_error: true
+                              - *delay_boot
+                              - alias: custom_buttons_confirm
+                                sequence:
+                                  - variables:
+                                      home_custom_buttons_confirm:
+                                        - !input home_custom_button01_confirm
+                                        - !input home_custom_button02_confirm
+                                        - !input home_custom_button03_confirm
+                                        - !input home_custom_button04_confirm
+                                        - !input home_custom_button05_confirm
+                                        - !input home_custom_button06_confirm
+                                        - !input home_custom_button07_confirm
+                                  - action: 'esphome.{{ action_prefix }}_component_val'
+                                    data:
+                                      page: mem
+                                      id: custom_buttons_confirm
+                                      val: >
+                                        {% set ns = namespace(decimal_value = 0) %}
+                                        {% for confirm_item in home_custom_buttons_confirm %}
+                                            {% if (confirm_item) %}
+                                                {% set ns.decimal_value = ns.decimal_value + (2 ** loop.index0) %}
+                                            {% endif %}
+                                        {% endfor %}
+                                        {{ ns.decimal_value }}
+                                    continue_on_error: true
+                                  - *delay_boot
                           # Names of the tiles of the simple home page (#339): the button's title, or the entity's name.
                           # The panel wraps them on two lines, as the names of the buttons on the button pages.
                           - alias: H47E home tile names
@@ -10043,74 +10084,108 @@ actions:
                             continue_on_error: true
                           - *delay_boot
 
-                      - alias: Climate entity
-                        sequence:
-                          - variables:
-                              climate_entity_id_valid: '{{ climate is string and climate is match "climate." }}'
-                              climate_friendly_name: '{{ state_attr(climate, "friendly_name") if climate_entity_id_valid else "" }}'
-
-                          - action: 'esphome.{{ action_prefix }}_component_val'
+                      - variables:
+                          h47e_values_enabled: !input h47e_batch_values
+                          climate_page_button_font_size: !input climate_page_button_font_size
+                      - variables:
+                          climate_entity_id_valid: '{{ climate is string and climate is match "climate." }}'
+                          embedded_climate: '{{ climate == thermostat_embedded }}'
+                          embedded_indoor_temperature: '{{ indoor_temperature_sensor == nspaneltemp }}'
+                      - alias: "Batch values - Climate settings"
+                        if: >-
+                          {{ h47e_values_enabled | bool
+                             and not (
+                               climate == thermostat_embedded
+                               and climate_entity_id_valid
+                               and state_attr(climate, "friendly_name") | string | length > 0
+                             ) }}
+                        then:
+                          - action: 'esphome.{{ action_prefix }}_component_val_batch'
                             data:
-                              page: mem
-                              id: is_climate
-                              val: '{{ 1 if climate_entity_id_valid else 0 }}'
+                              pages: [mem, mem, mem, climate]
+                              ids:
+                                - is_climate
+                                - embedded_climate
+                                - embedded_indoor_temperature
+                                - button_font
+                              values: >-
+                                {{ [
+                                  1 if climate_entity_id_valid else 0,
+                                  1 if embedded_climate else 0,
+                                  1 if embedded_indoor_temperature else 0,
+                                  climate_page_button_font_size | int(8)
+                                ] }}
                             continue_on_error: true
                           - *delay_boot
-
-                          - alias: Climate friendly name
-                            if:
-                              - >-
-                                {{
-                                  climate == thermostat_embedded and
-                                  climate_entity_id_valid and
-                                  state_attr(climate, "friendly_name") | string | length > 0
-                                }}
-                            then:
-                              - action: 'esphome.{{ action_prefix }}_component_text_list'
-                                data:
-                                  page: mem
-                                  id: addon_climate_friendly_name
-                                  txt_list:
-                                    - '{{ climate_friendly_name if climate_friendly_name is string else "" }}'
-                                continue_on_error: true
-                              - *delay_boot
-
-                          - alias: Embedded climate
+                        else:
+                          - alias: Climate entity
                             sequence:
                               - variables:
-                                  embedded_climate: '{{ climate == thermostat_embedded }}'
+                                  climate_entity_id_valid: '{{ climate is string and climate is match "climate." }}'
+                                  climate_friendly_name: '{{ state_attr(climate, "friendly_name") if climate_entity_id_valid else "" }}'
+
                               - action: 'esphome.{{ action_prefix }}_component_val'
                                 data:
                                   page: mem
-                                  id: embedded_climate
-                                  val: '{{ 1 if embedded_climate else 0 }}'
+                                  id: is_climate
+                                  val: '{{ 1 if climate_entity_id_valid else 0 }}'
                                 continue_on_error: true
                               - *delay_boot
 
-                          - alias: Embedded indoor temperature
+                              - alias: Climate friendly name
+                                if:
+                                  - >-
+                                    {{
+                                      climate == thermostat_embedded and
+                                      climate_entity_id_valid and
+                                      state_attr(climate, "friendly_name") | string | length > 0
+                                    }}
+                                then:
+                                  - action: 'esphome.{{ action_prefix }}_component_text_list'
+                                    data:
+                                      page: mem
+                                      id: addon_climate_friendly_name
+                                      txt_list:
+                                        - '{{ climate_friendly_name if climate_friendly_name is string else "" }}'
+                                    continue_on_error: true
+                                  - *delay_boot
+
+                              - alias: Embedded climate
+                                sequence:
+                                  - variables:
+                                      embedded_climate: '{{ climate == thermostat_embedded }}'
+                                  - action: 'esphome.{{ action_prefix }}_component_val'
+                                    data:
+                                      page: mem
+                                      id: embedded_climate
+                                      val: '{{ 1 if embedded_climate else 0 }}'
+                                    continue_on_error: true
+                                  - *delay_boot
+
+                              - alias: Embedded indoor temperature
+                                sequence:
+                                  - variables:
+                                      embedded_indoor_temperature: '{{ indoor_temperature_sensor == nspaneltemp }}'
+                                  - action: 'esphome.{{ action_prefix }}_component_val'
+                                    data:
+                                      page: mem
+                                      id: embedded_indoor_temperature
+                                      val: '{{ 1 if embedded_indoor_temperature else 0 }}'
+                                    continue_on_error: true
+                                  - *delay_boot
+
+                          - alias: Climate page
                             sequence:
                               - variables:
-                                  embedded_indoor_temperature: '{{ indoor_temperature_sensor == nspaneltemp }}'
-                              - action: 'esphome.{{ action_prefix }}_component_val'
+                                  climate_page_button_font_size: !input climate_page_button_font_size
+                              - alias: climate_page_button_font_size
+                                action: 'esphome.{{ action_prefix }}_component_val'
                                 data:
-                                  page: mem
-                                  id: embedded_indoor_temperature
-                                  val: '{{ 1 if embedded_indoor_temperature else 0 }}'
+                                  page: climate
+                                  id: button_font
+                                  val: '{{ climate_page_button_font_size | int(8) }}'
                                 continue_on_error: true
                               - *delay_boot
-
-                      - alias: Climate page
-                        sequence:
-                          - variables:
-                              climate_page_button_font_size: !input climate_page_button_font_size
-                          - alias: climate_page_button_font_size
-                            action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: climate
-                              id: button_font
-                              val: '{{ climate_page_button_font_size | int(8) }}'
-                            continue_on_error: true
-                          - *delay_boot
 
                       - alias: HW Buttons settings
                         sequence:
@@ -10286,21 +10361,38 @@ actions:
                                       if hardware.buttons.right.state_entity_is_valid
                                       else (states(hardware.buttons.right.entity) | default("unavailable")
                                         if hardware.buttons.right.entity_is_valid else "unavailable")) in enum.states.on }}
-                              # Send individual calls if the buttons have different states
-                              - action: 'esphome.{{ action_prefix }}_component_val'
-                                data:
-                                  page: mem
-                                  id: hw_bt_left  # Left button
-                                  val: '{{ 1 if hw_btn_left_state else 0 }}'
-                                continue_on_error: true
-                              - *delay_boot
-                              - action: 'esphome.{{ action_prefix }}_component_val'
-                                data:
-                                  page: mem
-                                  id: hw_bt_right  # Right button
-                                  val: '{{ 1 if hw_btn_right_state else 0 }}'
-                                continue_on_error: true
-                              - *delay_boot
+                              - variables:
+                                  h47e_values_enabled: !input h47e_batch_values
+                              - alias: "Batch values - Hardware button states"
+                                if: '{{ h47e_values_enabled | bool }}'
+                                then:
+                                  - action: 'esphome.{{ action_prefix }}_component_val_batch'
+                                    data:
+                                      pages: [mem, mem]
+                                      ids: [hw_bt_left, hw_bt_right]
+                                      values: >-
+                                        {{ [
+                                          1 if hw_btn_left_state else 0,
+                                          1 if hw_btn_right_state else 0
+                                        ] }}
+                                    continue_on_error: true
+                                  - *delay_boot
+                                else:
+                                  # Send individual calls if the buttons have different states
+                                  - action: 'esphome.{{ action_prefix }}_component_val'
+                                    data:
+                                      page: mem
+                                      id: hw_bt_left  # Left button
+                                      val: '{{ 1 if hw_btn_left_state else 0 }}'
+                                    continue_on_error: true
+                                  - *delay_boot
+                                  - action: 'esphome.{{ action_prefix }}_component_val'
+                                    data:
+                                      page: mem
+                                      id: hw_bt_right  # Right button
+                                      val: '{{ 1 if hw_btn_right_state else 0 }}'
+                                    continue_on_error: true
+                                  - *delay_boot
 
                       - alias: Global settings - Decimal separator
                         sequence:
@@ -10344,6 +10436,35 @@ actions:
                                 continue_on_error: true
                               - *delay_boot
 
+                      - variables:
+                          h47e_values_enabled: !input h47e_batch_values
+                      - alias: "Batch values - Interface and screensaver"
+                        if: '{{ h47e_values_enabled | bool }}'
+                        then:
+                          - variables:
+                              h47e_back_font: !input button_back_font_size
+                              entitypages_value_alignment: !input entitypages_value_alignment
+                              screensaver_display_time: !input screensaver_display_time
+                              screensaver_time_font: !input screensaver_display_time_font_size
+                          - action: 'esphome.{{ action_prefix }}_component_val_batch'
+                            data:
+                              pages: [mem, mem, mem, mem]
+                              ids:
+                                - button_back_font
+                                - ent_value_xcen
+                                - screensaver_display_time
+                                - screensaver_time_font
+                              values: >-
+                                {{ [
+                                  h47e_back_font | int,
+                                  int(entitypages_value_alignment)
+                                    if is_number(entitypages_value_alignment) else 0,
+                                  1 if screensaver_display_time else 0,
+                                  int(screensaver_time_font)
+                                ] }}
+                            continue_on_error: true
+                          - *delay_boot
+                        else:
                           - action: 'esphome.{{ action_prefix }}_component_val'
                             data:
                               page: mem
@@ -10351,40 +10472,41 @@ actions:
                               val: !input button_back_font_size
                             continue_on_error: true
                           - *delay_boot
+                          - alias: Entity pages alignment
+                            sequence:
+                              - variables:
+                                  entitypages_value_alignment: !input entitypages_value_alignment
+                              - action: 'esphome.{{ action_prefix }}_component_val'
+                                data:
+                                  page: mem
+                                  id: ent_value_xcen
+                                  val: '{{ int(entitypages_value_alignment) if is_number(entitypages_value_alignment) else 0 }}'
+                                continue_on_error: true
+                              - *delay_boot
 
-                      - alias: Entity pages alignment
+                          - alias: Screensaver settings
+                            sequence:
+                              - variables:
+                                  screensaver_display_time: !input screensaver_display_time
+                                  screensaver_time_font: !input screensaver_display_time_font_size
+                              - action: 'esphome.{{ action_prefix }}_component_val'
+                                data:
+                                  page: mem
+                                  id: screensaver_display_time
+                                  val: '{{ 1 if screensaver_display_time else 0 }}'
+                                continue_on_error: true
+                              - *delay_boot
+
+                              - action: 'esphome.{{ action_prefix }}_component_val'
+                                data:
+                                  page: mem
+                                  id: screensaver_time_font
+                                  val: '{{ int(screensaver_time_font) }}'
+                                continue_on_error: true
+                              - *delay_boot
+
+                      - alias: Screensaver colors
                         sequence:
-                          - variables:
-                              entitypages_value_alignment: !input entitypages_value_alignment
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: mem
-                              id: ent_value_xcen
-                              val: '{{ int(entitypages_value_alignment) if is_number(entitypages_value_alignment) else 0 }}'
-                            continue_on_error: true
-                          - *delay_boot
-
-                      - alias: Screensaver settings
-                        sequence:
-                          - variables:
-                              screensaver_display_time: !input screensaver_display_time
-                              screensaver_time_font: !input screensaver_display_time_font_size
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: mem
-                              id: screensaver_display_time
-                              val: '{{ 1 if screensaver_display_time else 0 }}'
-                            continue_on_error: true
-                          - *delay_boot
-
-                          - action: 'esphome.{{ action_prefix }}_component_val'
-                            data:
-                              page: mem
-                              id: screensaver_time_font
-                              val: '{{ int(screensaver_time_font) }}'
-                            continue_on_error: true
-                          - *delay_boot
-
                           - variables:
                               h47e_colors_enabled: !input h47e_batch_colors
                               h47e_color_first: !input screensaver_background_color
