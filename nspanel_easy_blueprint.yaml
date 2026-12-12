@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.3.3)"
+  name: "H47E NSPanel — Умный дом (9.3.4)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.3.3\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.3.4\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -9553,109 +9553,266 @@ actions:
                                 continue_on_error: true
                               - *delay_boot
 
-                      - alias: Home page - Values 01 - 04
-                        repeat:
-                          for_each: '{{ home_page.entity_value | list }}'
-                          sequence:
-                            - condition:
-                                - >-
-                                  {{
-                                    repeat.item.entity is defined and
-                                    repeat.item.entity is string and
-                                    repeat.item.entity.split(".") | count == 2
-                                  }}
-                            - variables:
-                                default_color: *default_home_value_color
-                            - variables:
-                                h47e_colors_enabled: !input h47e_batch_colors
-                            - alias: "Batch colors - Home value"
-                              if: >-
-                                {{
-                                  h47e_colors_enabled | bool and
-                                  repeat.item.label_color_rgb is defined and
-                                  repeat.item.label_color_rgb is list and
-                                  repeat.item.label_color_rgb | count == 3 and
-                                  repeat.item.label_color_rgb != default_color and
-                                  repeat.item.icon_color_rgb is defined and
-                                  repeat.item.icon_color_rgb is list and
-                                  repeat.item.icon_color_rgb | count == 3 and
-                                  repeat.item.icon_color_rgb != default_color and
-                                  (
-                                    (repeat.item.label_color_rgb + repeat.item.icon_color_rgb)
-                                    | select("integer") | list | count == 6
-                                  ) and
-                                  ((repeat.item.label_color_rgb + repeat.item.icon_color_rgb) | min >= 0) and
-                                  ((repeat.item.label_color_rgb + repeat.item.icon_color_rgb) | max <= 255)
-                                }}
-                              then:
-                                - action: 'esphome.{{ action_prefix }}_component_color_batch'
-                                  data:
-                                    pages: [home, home]
-                                    ids:
-                                      - '{{ repeat.item.component }}'
-                                      - '{{ repeat.item.component }}_icon'
-                                    colors: >-
-                                      {{ repeat.item.label_color_rgb + repeat.item.icon_color_rgb }}
-                                  continue_on_error: true
-                                - *delay_boot
-                              else:
-                                - alias: Text color
-                                  if:
+                      - variables:
+                          h47e_home_colors_enabled: !input h47e_batch_colors
+                          h47e_home_text_enabled: !input h47e_batch_text
+                          default_color: *default_home_value_color
+
+                      - variables:
+                          h47e_home_appearance: >-
+                            {%- set ns = namespace(
+                              color_ids=[],
+                              colors=[],
+                              text_pages=[],
+                              text_ids=[],
+                              texts=[],
+                              valid=true
+                            ) -%}
+
+                            {%- for item in home_page.entity_value -%}
+
+                              {%- if item.entity is defined
+                                and item.entity is string
+                                and item.entity.split(".") | count == 2 -%}
+
+                                {%- for field, suffix in [
+                                  ("label_color_rgb", ""),
+                                  ("icon_color_rgb", "_icon")
+                                ] -%}
+
+                                  {%- set rgb = item[field] | default(none) -%}
+
+                                  {%- if rgb is list
+                                    and rgb | count == 3
+                                    and rgb != default_color -%}
+
+                                    {%- if rgb | select("integer") | list | count == 3
+                                      and rgb | min >= 0
+                                      and rgb | max <= 255 -%}
+
+                                      {%- set ns.color_ids =
+                                        ns.color_ids + [item.component ~ suffix] -%}
+
+                                      {%- set ns.colors =
+                                        ns.colors + rgb -%}
+
+                                    {%- else -%}
+                                      {%- set ns.valid = false -%}
+                                    {%- endif -%}
+
+                                  {%- endif -%}
+
+                                {%- endfor -%}
+
+                                {%- if item.icon is defined
+                                  and item.icon is string
+                                  and item.icon is match "mdi:"
+                                  and (
+                                    (item.icon.split("mdi:") | last) in special_icons
+                                    or
+                                    ("," ~ (item.icon.split("mdi:") | last) ~ ",")
+                                      in all_icon_names
+                                  ) -%}
+
+                                  {%- set icon = item.icon.split("mdi:") | last -%}
+
+                                  {%- set glyph =
+                                    special_icons[icon]
+                                    if icon in special_icons
+                                    else (
+                                      "%c" | format(
+                                        57344 +
+                                        all_icon_names[
+                                          :all_icon_names.find("," ~ icon ~ ",")
+                                        ].count(",")
+                                      )
+                                    )
+                                    if ("," ~ icon ~ ",") in all_icon_names
+                                    else ""
+                                  -%}
+
+                                  {%- set ns.text_pages =
+                                    ns.text_pages + [item.page] -%}
+
+                                  {%- set ns.text_ids =
+                                    ns.text_ids + [item.component ~ "_icon"] -%}
+
+                                  {%- set ns.texts =
+                                    ns.texts + [glyph] -%}
+
+                                {%- endif -%}
+
+                              {%- endif -%}
+
+                            {%- endfor -%}
+
+                            {{
+                              {
+                                "valid": ns.valid,
+                                "color_ids": ns.color_ids,
+                                "colors": ns.colors,
+                                "text_pages": ns.text_pages,
+                                "text_ids": ns.text_ids,
+                                "texts": ns.texts
+                              }
+                            }}
+
+                      - alias: "Batch appearance - Home values 01 - 04"
+                        if: >-
+                          {{
+                            h47e_home_colors_enabled | bool
+                            and h47e_home_text_enabled | bool
+                            and h47e_home_appearance.valid
+                            and h47e_home_appearance.color_ids | count <= 8
+                            and h47e_home_appearance.colors | count ==
+                                (h47e_home_appearance.color_ids | count * 3)
+                            and h47e_home_appearance.text_ids | count <= 4
+                            and h47e_home_appearance.text_pages | count ==
+                                h47e_home_appearance.text_ids | count
+                            and h47e_home_appearance.texts | count ==
+                                h47e_home_appearance.text_ids | count
+                            and (
+                              h47e_home_appearance.text_pages
+                              | reject("eq", "home")
+                              | list | count == 0
+                            )
+                          }}
+                        then:
+                          - alias: "Batch colors - All home values"
+                            if: '{{ h47e_home_appearance.color_ids | count > 0 }}'
+                            then:
+                              - action: 'esphome.{{ action_prefix }}_component_color_batch'
+                                data:
+                                  pages: >-
+                                    {{
+                                      ["home"] *
+                                      (h47e_home_appearance.color_ids | count)
+                                    }}
+                                  ids: '{{ h47e_home_appearance.color_ids }}'
+                                  colors: '{{ h47e_home_appearance.colors }}'
+                                continue_on_error: true
+                              - *delay_boot
+
+                          - alias: "Batch icons - All home values"
+                            if: '{{ h47e_home_appearance.text_ids | count > 0 }}'
+                            then:
+                              - action: 'esphome.{{ action_prefix }}_component_text_batch'
+                                data:
+                                  pages: '{{ h47e_home_appearance.text_pages }}'
+                                  ids: '{{ h47e_home_appearance.text_ids }}'
+                                  lengths: >-
+                                    {{
+                                      [1] *
+                                      (h47e_home_appearance.text_ids | count)
+                                    }}
+                                  texts: '{{ h47e_home_appearance.texts }}'
+                                continue_on_error: true
+                              - *delay_boot
+
+                        else:
+                          - alias: Home page - Values 01 - 04
+                            repeat:
+                              for_each: '{{ home_page.entity_value | list }}'
+                              sequence:
+                                - condition:
                                     - >-
                                       {{
-                                        repeat.item.label_color_rgb is defined and
-                                        repeat.item.label_color_rgb is list and
-                                        repeat.item.label_color_rgb | count == 3 and
-                                        repeat.item.label_color_rgb != default_color
+                                        repeat.item.entity is defined and
+                                        repeat.item.entity is string and
+                                        repeat.item.entity.split(".") | count == 2
                                       }}
+                                - variables:
+                                    default_color: *default_home_value_color
+                                - variables:
+                                    h47e_colors_enabled: !input h47e_batch_colors
+                                - alias: "Batch colors - Home value"
+                                  if: >-
+                                    {{
+                                      h47e_colors_enabled | bool and
+                                      repeat.item.label_color_rgb is defined and
+                                      repeat.item.label_color_rgb is list and
+                                      repeat.item.label_color_rgb | count == 3 and
+                                      repeat.item.label_color_rgb != default_color and
+                                      repeat.item.icon_color_rgb is defined and
+                                      repeat.item.icon_color_rgb is list and
+                                      repeat.item.icon_color_rgb | count == 3 and
+                                      repeat.item.icon_color_rgb != default_color and
+                                      (
+                                        (repeat.item.label_color_rgb + repeat.item.icon_color_rgb)
+                                        | select("integer") | list | count == 6
+                                      ) and
+                                      ((repeat.item.label_color_rgb + repeat.item.icon_color_rgb) | min >= 0) and
+                                      ((repeat.item.label_color_rgb + repeat.item.icon_color_rgb) | max <= 255)
+                                    }}
                                   then:
-                                    - action: 'esphome.{{ action_prefix }}_component_color'
+                                    - action: 'esphome.{{ action_prefix }}_component_color_batch'
                                       data:
-                                        page: home
-                                        id: '{{ repeat.item.component }}'
-                                        color: '{{ repeat.item.label_color_rgb }}'
+                                        pages: [home, home]
+                                        ids:
+                                          - '{{ repeat.item.component }}'
+                                          - '{{ repeat.item.component }}_icon'
+                                        colors: >-
+                                          {{ repeat.item.label_color_rgb + repeat.item.icon_color_rgb }}
                                       continue_on_error: true
                                     - *delay_boot
+                                  else:
+                                    - alias: Text color
+                                      if:
+                                        - >-
+                                          {{
+                                            repeat.item.label_color_rgb is defined and
+                                            repeat.item.label_color_rgb is list and
+                                            repeat.item.label_color_rgb | count == 3 and
+                                            repeat.item.label_color_rgb != default_color
+                                          }}
+                                      then:
+                                        - action: 'esphome.{{ action_prefix }}_component_color'
+                                          data:
+                                            page: home
+                                            id: '{{ repeat.item.component }}'
+                                            color: '{{ repeat.item.label_color_rgb }}'
+                                          continue_on_error: true
+                                        - *delay_boot
 
-                                - alias: Icon color
+                                    - alias: Icon color
+                                      if:
+                                        - >-
+                                          {{
+                                            repeat.item.icon_color_rgb is defined and
+                                            repeat.item.icon_color_rgb is list and
+                                            repeat.item.icon_color_rgb | count == 3 and
+                                            repeat.item.icon_color_rgb != default_color
+                                          }}
+                                      then:
+                                        - action: 'esphome.{{ action_prefix }}_component_color'
+                                          data:
+                                            page: home
+                                            id: '{{ repeat.item.component }}_icon'
+                                            color: '{{ repeat.item.icon_color_rgb }}'
+                                          continue_on_error: true
+                                        - *delay_boot
+
+                                - alias: Icon
                                   if:
                                     - >-
                                       {{
-                                        repeat.item.icon_color_rgb is defined and
-                                        repeat.item.icon_color_rgb is list and
-                                        repeat.item.icon_color_rgb | count == 3 and
-                                        repeat.item.icon_color_rgb != default_color
+                                        repeat.item.icon is defined and
+                                        repeat.item.icon is string and
+                                        repeat.item.icon is match "mdi:" and
+                                        ((repeat.item.icon.split("mdi:") | last) in special_icons or ("," ~ (repeat.item.icon.split("mdi:") | last) ~ ",") in all_icon_names)
                                       }}
                                   then:
-                                    - action: 'esphome.{{ action_prefix }}_component_color'
+                                    - action: 'esphome.{{ action_prefix }}_component_text_list'
                                       data:
-                                        page: home
+                                        page: '{{ repeat.item.page }}'
                                         id: '{{ repeat.item.component }}_icon'
-                                        color: '{{ repeat.item.icon_color_rgb }}'
+                                        txt_list:
+                                          - '{{ (special_icons[(repeat.item.icon.split("mdi:") | last)] if (repeat.item.icon.split("mdi:") | last) in special_icons
+                                            else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ (repeat.item.icon.split("mdi:") | last) ~ ",")].count(",")))
+                                            if ("," ~ (repeat.item.icon.split("mdi:") | last) ~ ",") in all_icon_names
+                                            else "") }}'
                                       continue_on_error: true
                                     - *delay_boot
-
-                            - alias: Icon
-                              if:
-                                - >-
-                                  {{
-                                    repeat.item.icon is defined and
-                                    repeat.item.icon is string and
-                                    repeat.item.icon is match "mdi:" and
-                                    ((repeat.item.icon.split("mdi:") | last) in special_icons or ("," ~ (repeat.item.icon.split("mdi:") | last) ~ ",") in all_icon_names)
-                                  }}
-                              then:
-                                - action: 'esphome.{{ action_prefix }}_component_text_list'
-                                  data:
-                                    page: '{{ repeat.item.page }}'
-                                    id: '{{ repeat.item.component }}_icon'
-                                    txt_list:
-                                      - '{{ (special_icons[(repeat.item.icon.split("mdi:") | last)] if (repeat.item.icon.split("mdi:") | last) in special_icons
-                                        else ("%c" | format(57344 + all_icon_names[:all_icon_names.find("," ~ (repeat.item.icon.split("mdi:") | last) ~ ",")].count(",")))
-                                        if ("," ~ (repeat.item.icon.split("mdi:") | last) ~ ",") in all_icon_names
-                                        else "") }}'
-                                  continue_on_error: true
-                                - *delay_boot
 
                       - alias: Home page - Values with a graph
                         sequence:
