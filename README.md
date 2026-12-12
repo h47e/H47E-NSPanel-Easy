@@ -151,9 +151,9 @@ NSPanel Pro не поддерживается.
 
 ### Обновление существующей панели H47E
 
-Blueprint 9.3.5 доступен в тестовой ветке:
+Blueprint 9.3.5 закреплён за релизным тегом:
 
-[Проверенная версия Blueprint 9.3.5](https://github.com/h47e/H47E-NSPanel-Easy/tree/h47e/blueprint-9.3.5-test)
+[Проверенная версия Blueprint 9.3.5](https://github.com/h47e/H47E-NSPanel-Easy/tree/h47e-v9.3.5-rc.1)
 
 Перед обновлением сохраните существующий Blueprint.
 Замените файл в его текущем каталоге Home Assistant.

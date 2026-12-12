@@ -150,9 +150,9 @@ Check H47E component compatibility before proceeding.
 
 ### Existing H47E panel
 
-Blueprint 9.3.5 is available in the test branch:
+Blueprint 9.3.5 is pinned to the release tag:
 
-[Tested Blueprint 9.3.5](https://github.com/h47e/H47E-NSPanel-Easy/tree/h47e/blueprint-9.3.5-test)
+[Tested Blueprint 9.3.5](https://github.com/h47e/H47E-NSPanel-Easy/tree/h47e-v9.3.5-rc.1)
 
 Back up the existing Blueprint.
 Replace the file in its current Home Assistant directory.

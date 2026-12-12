@@ -9,7 +9,7 @@ substitutions:
   language: ru
 
   ref_url: https://github.com/h47e/H47E-NSPanel-Easy
-  ref_name: h47e/minimal-1.5
+  ref_name: h47e-v9.3.5-rc.1
 
   home_page_simple: true
 
@@ -22,12 +22,12 @@ substitutions:
 
   upload_tft_automatically: false
 
-  nextion_update_url: "https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/minimal-1.5/hmi/nspanel_landscape.tft"
+  nextion_update_url: "https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/tags/h47e-v9.3.5-rc.1/hmi/nspanel_landscape.tft"
 
 packages:
   remote_package:
     url: https://github.com/h47e/H47E-NSPanel-Easy
-    ref: h47e/minimal-1.5
+    ref: h47e-v9.3.5-rc.1
     refresh: 0s
     files:
       - nspanel_esphome.yaml
@@ -41,3 +41,4 @@ esp32:
 api:
   encryption:
     key: !secret nspanel_api_key
+...

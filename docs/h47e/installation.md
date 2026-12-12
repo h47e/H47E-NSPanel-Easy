@@ -59,7 +59,7 @@ NSPanel Pro не поддерживается.
 Этот способ предназначен для существующей
 совместимой установки H47E.
 
-Проверенный исходный коммит:
+Исходный коммит испытаний:
 
 0107d0f2820cecf85814d2453e9ac613d104a1c9
 
@@ -82,16 +82,16 @@ FILE="$DIR/nspanel_easy_blueprint.yaml"
 TMP="$FILE.download"
 
 REPO="https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy"
-COMMIT="0107d0f2820cecf85814d2453e9ac613d104a1c9"
+RELEASE="h47e-v9.3.5-rc.1"
 
-SHA="8e3e70f73f9dcd5ef4d69d3d844c0500e18e5d86a3cb29b3354d887de3964b3d"
+SHA="e6a305f9b23d47ce45af34bb82cca0c9bf49aeef4546bc86ccd527ea27e421b3"
 
 test -f "$FILE"
 
 trap 'rm -f "$TMP"' EXIT
 
 curl -fL \
-  "$REPO/$COMMIT/nspanel_easy_blueprint.yaml" \
+  "$REPO/refs/tags/$RELEASE/nspanel_easy_blueprint.yaml" \
   -o "$TMP"
 
 echo "$SHA  $TMP" | sha256sum -c -
@@ -243,3 +243,11 @@ Blueprint 9.3.5 проходит подготовку к релизу.
 
 Полная установка с чистого устройства
 для этой комбинации компонентов ещё не проверена.
+
+## Готовые бинарные прошивки
+
+Файлы из каталога prebuilt не подтверждены
+как сборки H47E 9.3.5.
+
+Используйте сборку ESPHome из исходного кода
+соответствующего релизного тега.

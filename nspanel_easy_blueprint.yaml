@@ -10,7 +10,7 @@ blueprint:
   author: Edward Firmo (https://github.com/edwardtfn)
   description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.3.5\
     \n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
-  source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
+  source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/tags/h47e-v9.3.5-rc.1/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
     min_version: 2026.11.0
