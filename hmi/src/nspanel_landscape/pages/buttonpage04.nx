@@ -90,15 +90,58 @@ on buttonpage04.load:
     {
       // Slot configured - set off state background picture
       sys3=sys0+11  // pic
-      b[sys3].picc=pic_button_off
+      if(theme==1)
+      {
+        b[sys3].picc=162
+      }else
+      {
+        b[sys3].picc=160
+      }
       sys3=sys0+19  // text
-      b[sys3].picc=pic_button_off
+      if(theme==1)
+      {
+        b[sys3].picc=162
+      }else
+      {
+        b[sys3].picc=160
+      }
       sys3=sys0+27  // icon
-      b[sys3].picc=pic_button_off
+      if(theme==1)
+      {
+        b[sys3].picc=162
+      }else
+      {
+        b[sys3].picc=160
+      }
       sys3=sys0+35  // bri
-      b[sys3].picc=pic_button_off
+      if(theme==1)
+      {
+        b[sys3].picc=162
+      }else
+      {
+        b[sys3].picc=160
+      }
     }
   }
+  if(theme==1)
+  {
+    mikk_label.picc=pic_background_main
+    mikk_label.pco=color_pco_main
+  }
+  if(theme==1)
+  {
+    mikk_day.picc=162
+    mikk_day.picc2=163
+    mikk_eve.picc=162
+    mikk_eve.picc2=163
+    mikk_night.picc=162
+    mikk_night.picc2=163
+    mikk_off.picc=162
+    mikk_off.picc2=163
+    mikk_door.picc=162
+    mikk_door.picc2=163
+  }
+  vis page_index,0
   dim=brightness
   sendme
 
@@ -424,4 +467,64 @@ on button08.up:
       printh 00
       printh FF FF FF
     }
+  }
+
+on mikk_day.up:
+  if(api==1)
+  {
+    lastclick.txt="buttonpage04,short_click,mikk_day"
+    printh 92
+    prints "localevent",0
+    printh 00
+    prints lastclick.txt,0
+    printh 00
+    printh FF FF FF
+  }
+
+on mikk_eve.up:
+  if(api==1)
+  {
+    lastclick.txt="buttonpage04,short_click,mikk_eve"
+    printh 92
+    prints "localevent",0
+    printh 00
+    prints lastclick.txt,0
+    printh 00
+    printh FF FF FF
+  }
+
+on mikk_night.up:
+  if(api==1)
+  {
+    lastclick.txt="buttonpage04,short_click,mikk_night"
+    printh 92
+    prints "localevent",0
+    printh 00
+    prints lastclick.txt,0
+    printh 00
+    printh FF FF FF
+  }
+
+on mikk_off.up:
+  if(api==1)
+  {
+    lastclick.txt="buttonpage04,short_click,mikk_off"
+    printh 92
+    prints "localevent",0
+    printh 00
+    prints lastclick.txt,0
+    printh 00
+    printh FF FF FF
+  }
+
+on mikk_door.up:
+  if(api==1)
+  {
+    lastclick.txt="buttonpage04,short_click,mikk_door"
+    printh 92
+    prints "localevent",0
+    printh 00
+    prints lastclick.txt,0
+    printh 00
+    printh FF FF FF
   }

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+
+<defs>
+  <linearGradient id="bg" x2="1" y2="1">
+    <stop stop-color="#0B1118"/>
+    <stop offset="1" stop-color="#192B3B"/>
+  </linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#94A3B8" stroke-opacity=".06"/>
+  </pattern>
+</defs>
+
+<rect width="1280" height="640" fill="url(#bg)"/>
+<rect width="1280" height="640" fill="url(#grid)"/>
+
+<g transform="translate(895 70) scale(1.35)">
+
+<g>
+  <rect width="218" height="286" rx="24"
+        fill="#293642" stroke="#64748B" stroke-width="2"/>
+
+  <rect x="14" y="14" width="190" height="216" rx="9"
+        fill="#0B1118"/>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="28" y="48" fill="#EDF3F8"
+          font-size="26" font-weight="700">12:20</text>
+    <text x="190" y="48" fill="#6BDFC5"
+          font-size="17" text-anchor="end">23°</text>
+  </g>
+
+  <g fill="#263643">
+    <rect x="26" y="68" width="50" height="64" rx="8"/>
+    <rect x="84" y="68" width="50" height="64" rx="8"/>
+    <rect x="142" y="68" width="50" height="64" rx="8"/>
+
+    <rect x="26" y="140" width="50" height="64" rx="8"/>
+    <rect x="84" y="140" width="50" height="64" rx="8"/>
+    <rect x="142" y="140" width="50" height="64" rx="8"/>
+  </g>
+
+  <g fill="none" stroke="#6BDFC5" stroke-width="3"
+     stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M36 97L51 84L66 97V116H36Z
+             M47 116V104H55V116"/>
+
+    <circle cx="109" cy="96" r="11"/>
+    <path d="M103 106V117H115V106
+             M109 79V75"/>
+
+    <rect x="155" y="85" width="24" height="32" rx="3"/>
+    <path d="M161 92H173 M161 100H173"/>
+
+    <path d="M36 187V158H66V187
+             M36 174H66 M43 153H59"/>
+
+    <circle cx="109" cy="172" r="15"/>
+    <path d="M109 162V182 M99 172H119"/>
+
+    <path d="M154 185L167 157L180 185Z
+             M161 178H173"/>
+  </g>
+
+  <rect x="14" y="244" width="89" height="28" rx="6"
+        fill="#17222C"/>
+
+  <rect x="115" y="244" width="89" height="28" rx="6"
+        fill="#17222C"/>
+
+  <circle cx="58.5" cy="258" r="3" fill="#6BDFC5"/>
+  <circle cx="159.5" cy="258" r="3" fill="#6BDFC5"/>
+</g>
+
+</g>
+
+<g font-family="Arial, Helvetica, sans-serif">
+
+  <text x="64" y="80" fill="#6BDFC5"
+        font-size="30" font-weight="700"
+        letter-spacing="6">H47E</text>
+
+  <text x="60" y="180" fill="#EDF3F8"
+        font-size="88" font-weight="700">NSPanel Easy</text>
+
+  <text x="66" y="233" fill="#94A3B8"
+        font-size="29">Optimized smart home control</text>
+
+  <text x="66" y="282" fill="#6BDFC5"
+        font-size="23">Blueprint 9.3.5</text>
+
+  <g fill="#1E293B">
+    <rect x="64" y="332" width="246" height="146" rx="14"/>
+    <rect x="326" y="332" width="246" height="146" rx="14"/>
+    <rect x="588" y="332" width="246" height="146" rx="14"/>
+  </g>
+
+  <g fill="#6BDFC5" font-size="57" font-weight="700">
+    <text x="84" y="399">47</text>
+    <text x="346" y="399">497</text>
+    <text x="608" y="399">700</text>
+  </g>
+
+  <g fill="#EDF3F8" font-size="21">
+    <text x="84" y="439">API calls</text>
+    <text x="346" y="439">Mean init, ms</text>
+    <text x="608" y="439">Jinja templates</text>
+  </g>
+
+  <text x="64" y="519" fill="#94A3B8" font-size="18">
+    Measured on the H47E test installation
+  </text>
+
+  <path d="M64 553H1216" stroke="#334155"/>
+
+  <text x="64" y="593" fill="#94A3B8"
+        font-size="20">HOME ASSISTANT / ESPHOME / NEXTION</text>
+
+  <text x="1216" y="593" text-anchor="end"
+        fill="#6BDFC5" font-size="20">OPEN SOURCE</text>
+</g>
+
+</svg>
