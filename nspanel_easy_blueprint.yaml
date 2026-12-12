@@ -6,9 +6,9 @@
 ##################################################################################################
 ---
 blueprint:
-  name: "H47E NSPanel — Умный дом (9.3.2)"
+  name: "H47E NSPanel — Умный дом (9.3.3)"
   author: Edward Firmo (https://github.com/edwardtfn)
-  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.3.2\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
+  description: "# H47E NSPanel — Управление умным домом\n\nНастройка сенсорной панели, освещения, климата и сценариев Home Assistant.\n\n**Версия H47E:** 9.3.3\n\n**Основа:** NSPanel Easy 2026.12.0\n\nРусскоязычная модификация проекта Edward Firmo."
   source_url: https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/performance-1.6/nspanel_easy_blueprint.yaml
   domain: automation
   homeassistant:
@@ -9140,7 +9140,7 @@ actions:
                               h47e_icon06: !input h47e_tile06_icon
                               h47e_rgb06: !input h47e_tile06_color
                               h47e_auto06: !input h47e_tile06_auto_color
-                          - alias: H47E batch home navigation
+                          - alias: H47E batch home navigation and colors
                             action: 'esphome.{{ action_prefix }}_component_text_list'
                             data:
                               page: mem
@@ -9152,14 +9152,6 @@ actions:
                                 - "home_simple.nav04.val={{ h47e_nav04 | int }}"
                                 - "home_simple.nav05.val={{ h47e_nav05 | int }}"
                                 - "home_simple.nav06.val={{ h47e_nav06 | int }}"
-                            continue_on_error: true
-                          - *delay_boot
-                          - alias: H47E batch home colors
-                            action: 'esphome.{{ action_prefix }}_component_text_list'
-                            data:
-                              page: mem
-                              id: command
-                              txt_list:
                                 - "home_simple.col01.val={{ ((h47e_rgb01[0] // 8) * 2048) + ((h47e_rgb01[1] // 4) * 32) + (h47e_rgb01[2] // 8) }}"
                                 - "home_simple.auto01.val={{ 1 if h47e_auto01 else 0 }}"
                                 - "home_simple.col02.val={{ ((h47e_rgb02[0] // 8) * 2048) + ((h47e_rgb02[1] // 4) * 32) + (h47e_rgb02[2] // 8) }}"
