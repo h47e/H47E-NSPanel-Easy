@@ -1032,10 +1032,7 @@ void sub_push_binding(const char *push_id, const char *page, const char *compone
     const int64_t render_us = esp_timer_get_time() - render_start;
 
     if (render_us >= 10000) {
-      ESP_LOGI(TAG,
-        "PROFILE render %s.%s duration=%lu us",
-        page, component,
-        static_cast<unsigned long>(render_us));
+      ESP_LOGI(TAG, "PROFILE render %s.%s duration=%lu us", page, component, static_cast<unsigned long>(render_us));
     }
 
     break;
@@ -1203,19 +1200,15 @@ static constexpr size_t SUB_ICON_CACHE_SIZE = 256;
 
 static SubIconCacheEntry sub_icon_cache[SUB_ICON_CACHE_SIZE]{};
 
-static_assert(sizeof(SubIconCacheEntry) == 8,
-              "Unexpected icon cache entry size");
+static_assert(sizeof(SubIconCacheEntry) == 8, "Unexpected icon cache entry size");
 
 static uint32_t sub_icon_cache_hits = 0;
 static uint32_t sub_icon_cache_scans = 0;
 static uint64_t sub_icon_cache_scan_us = 0;
 
-static void sub_icon_cache_reset() {
-  memset(sub_icon_cache, 0, sizeof(sub_icon_cache));
-}
+static void sub_icon_cache_reset() { memset(sub_icon_cache, 0, sizeof(sub_icon_cache)); }
 
-static SubIconCacheEntry &sub_icon_cache_slot(
-    const char *name, size_t length) {
+static SubIconCacheEntry &sub_icon_cache_slot(const char *name, size_t length) {
   uint32_t hash = 2166136261u;
 
   for (size_t i = 0; i < length; ++i) {
@@ -1225,7 +1218,6 @@ static SubIconCacheEntry &sub_icon_cache_slot(
 
   return sub_icon_cache[hash % SUB_ICON_CACHE_SIZE];
 }
-
 
 /// @brief Block asked for and not yet received: its first position and its number of names.
 static bool sub_icon_names_waiting = false;
@@ -1437,18 +1429,12 @@ bool sub_icon_lookup(const char *name, char *glyph, size_t size) {
   // Cache only successful lookups from a complete table.
   const bool cacheable = sub_icon_names_complete();
 
-  SubIconCacheEntry &slot =
-      sub_icon_cache_slot(name, name_len);
+  SubIconCacheEntry &slot = sub_icon_cache_slot(name, name_len);
 
-  const bool hit =
-      cacheable &&
-      slot.length == name_len &&
-      static_cast<size_t>(slot.offset) + name_len + 1
-          < sub_icon_names_len &&
-      sub_icon_names[slot.offset] == ',' &&
-      sub_icon_names[slot.offset + name_len + 1] == ',' &&
-      memcmp(sub_icon_names + slot.offset + 1,
-             name, name_len) == 0;
+  const bool hit = cacheable && slot.length == name_len &&
+                   static_cast<size_t>(slot.offset) + name_len + 1 < sub_icon_names_len &&
+                   sub_icon_names[slot.offset] == ',' && sub_icon_names[slot.offset + name_len + 1] == ',' &&
+                   memcmp(sub_icon_names + slot.offset + 1, name, name_len) == 0;
 
   if (hit) {
     index = slot.index;
@@ -1464,22 +1450,17 @@ bool sub_icon_lookup(const char *name, char *glyph, size_t size) {
     const char *found = strstr(sub_icon_names, needle);
 
     if (found != nullptr) {
-      index = static_cast<uint32_t>(
-          std::count(
-              static_cast<const char *>(sub_icon_names),
-              found, ','));
+      index = static_cast<uint32_t>(std::count(static_cast<const char *>(sub_icon_names), found, ','));
     }
 
-    sub_icon_cache_scan_us +=
-        esp_timer_get_time() - scan_start;
+    sub_icon_cache_scan_us += esp_timer_get_time() - scan_start;
 
     if (found == nullptr) {
       return false;
     }
 
     if (cacheable && index <= 0x1FFFu) {
-      slot.offset = static_cast<uint32_t>(
-          found - sub_icon_names);
+      slot.offset = static_cast<uint32_t>(found - sub_icon_names);
       slot.index = static_cast<uint16_t>(index);
       slot.length = static_cast<uint8_t>(name_len);
     }
@@ -1666,13 +1647,8 @@ bool sub_push_end(const char *push_id, uint16_t count) {
     ESP_LOGD(TAG, "End marker of superseded push '%s' ignored", push_id);
     return false;
   }
-  ESP_LOGI(TAG,
-           "PROFILE icon cache hits=%" PRIu32
-           " scans=%" PRIu32
-           " scan_us=%" PRIu64,
-           sub_icon_cache_hits,
-           sub_icon_cache_scans,
-           sub_icon_cache_scan_us);
+  ESP_LOGI(TAG, "PROFILE icon cache hits=%" PRIu32 " scans=%" PRIu32 " scan_us=%" PRIu64, sub_icon_cache_hits,
+           sub_icon_cache_scans, sub_icon_cache_scan_us);
 
   sub_icon_cache_hits = 0;
   sub_icon_cache_scans = 0;

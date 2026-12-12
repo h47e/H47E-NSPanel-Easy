@@ -75,20 +75,11 @@ void button_draw(uint8_t page_id, const char *button_id, bool state, const char 
 #endif  // NSPANEL_EASY_HW_DISPLAY
   const uint8_t button_pic_id = light_theme ? BUTTON_PIC_LIGHT : BUTTON_PIC_DARK;
   const uint8_t button_pressed_pic_id = light_theme ? BUTTON_PIC_LIGHT_PRESSED : BUTTON_PIC_DARK_PRESSED;
-  const bool mikk_page =
-      page_id == get_page_id("buttonpage04");
+  const bool mikk_page = page_id == get_page_id("buttonpage04");
 
-  const uint16_t pic_id = mikk_page
-      ? (light_theme
-          ? (effective_state ? 163 : 162)
-          : (effective_state ? 161 : 160))
-      : (effective_state
-          ? button_pressed_pic_id
-          : button_pic_id);
-  const uint16_t fg_color =
-      (light_theme && effective_state)
-          ? Colors::RGB565_BLUE_INDIGO
-          : Colors::RGB565_WHITE;
+  const uint16_t pic_id = mikk_page ? (light_theme ? (effective_state ? 163 : 162) : (effective_state ? 161 : 160))
+                                    : (effective_state ? button_pressed_pic_id : button_pic_id);
+  const uint16_t fg_color = (light_theme && effective_state) ? Colors::RGB565_BLUE_INDIGO : Colors::RGB565_WHITE;
 
   // Nextion object name limit: 14 chars + NUL = 15
   // Longest case: "button07" (8) + "icon"/"text" (4) = 12 chars - within limit
@@ -136,14 +127,9 @@ void button_draw(uint8_t page_id, const char *button_id, bool state, const char 
   nextion_display->set_component_foreground_color(comp_bri, fg_color);
   nextion_display->set_component_foreground_color(comp_text, fg_color);
   nextion_display->set_component_font_color(comp_icon, effective_icon_color);
-  const bool mikk_small_icon =
-      mikk_page &&
-      strlen(button_id) == 8 &&
-      button_id[7] >= '4' &&
-      button_id[7] <= '8';
+  const bool mikk_small_icon = mikk_page && strlen(button_id) == 8 && button_id[7] >= '4' && button_id[7] <= '8';
 
-  nextion_display->set_component_font(
-      comp_icon, mikk_small_icon ? 8 : icon_font);
+  nextion_display->set_component_font(comp_icon, mikk_small_icon ? 8 : icon_font);
 
   // Text content
   if (current_page_id != page_id) {
