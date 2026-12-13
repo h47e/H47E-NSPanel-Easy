@@ -1,156 +1,191 @@
 ---
-description: Code-free customization of the Sonoff NSPanel with ESPHome and Home Assistant.
+description: H47E NSPanel Easy — локальное управление умным домом.
 hide:
   - navigation
   - toc
 ---
 
 <!-- markdownlint-disable MD033 MD041 -->
-<div class="pe-hero" markdown>
+
+<div class="pe-hero h47e-hero" markdown>
 
 <div class="pe-hero-text" markdown>
 
-# Your Sonoff NSPanel, configured from Home Assistant
+<span class="h47e-release">BLUEPRINT 9.3.5 · RELEASE CANDIDATE</span>
 
-NSPanel Easy turns the Sonoff NSPanel into a fully local wall panel for [Home Assistant](https://www.home-assistant.io/),
-built on [ESPHome](https://esphome.io/).
-Every page, button and value is set up in a Blueprint, with no code to write.
+# H47E NSPanel Easy
 
-[Get started](install.md){ .md-button .md-button--primary }
-[Migrate from Blackymas](migration_from_blackymas.md){ .md-button }
+Управление умным домом через SONOFF NSPanel.
 
-</div>
+Модификация NSPanel Easy с собственным интерфейсом,
+оптимизированным Blueprint и пакетной передачей данных.
 
-<div class="pe-hero-image" markdown>
+Панель работает локально через Home Assistant и ESPHome.
 
-![NSPanel Easy home page](pics/eu_home.png)
-
-</div>
+[Установка](h47e/installation.md){ .md-button .md-button--primary }
+[Релиз RC.1](https://github.com/h47e/H47E-NSPanel-Easy/releases/tag/h47e-v9.3.5-rc.1){ .md-button }
 
 </div>
 
-## Why NSPanel Easy
+<div class="pe-hero-image h47e-panel" markdown>
+
+![Физическая SONOFF NSPanel EU](h47e/screenshots/home-panel.jpg)
+
+</div>
+
+</div>
+
+## Результаты оптимизации
+
+<div class="h47e-metrics" markdown>
+
+<div class="h47e-metric" markdown>
+
+<span class="h47e-metric-value">157 → 47</span>
+
+Вызовы ESPHome API (−70,06%)
+
+</div>
+
+<div class="h47e-metric" markdown>
+
+<span class="h47e-metric-value">40/40</span>
+
+Успешные инициализации RC.1
+
+</div>
+
+<div class="h47e-metric" markdown>
+
+<span class="h47e-metric-value">22/22</span>
+
+Регрессионные тесты
+
+</div>
+
+<div class="h47e-metric" markdown>
+
+<span class="h47e-metric-value">700</span>
+
+Уникальных шаблонов Blueprint
+
+</div>
+
+</div>
+
+[Методика измерений и результаты](h47e/performance.md)
+
+## Интерфейс панели
+
+<div class="grid cards h47e-screens" markdown>
+
+- **Главный экран**
+
+    ---
+
+    ![Главный экран](h47e/screenshots/home.jpg)
+
+- **Управление освещением**
+
+    ---
+
+    ![Освещение](h47e/screenshots/lighting.jpg)
+
+- **Управление климатом**
+
+    ---
+
+    ![Климат](h47e/screenshots/climate.jpg)
+
+- **Цвет и яркость**
+
+    ---
+
+    ![RGB](h47e/screenshots/rgb.jpg)
+
+</div>
+
+[Все фотографии интерфейса](h47e/screenshots/gallery.md){ .md-button }
+
+## Возможности H47E
 
 <div class="grid cards" markdown>
 
-- :material-cursor-default-click-outline: **No code**
+- :material-home-outline: **Home Simple**
 
     ---
 
-    Choose entities, icons and colours in a Home Assistant Blueprint.
-    The panel follows your changes without recompiling.
+    Компактный главный экран с пользовательскими плитками.
 
-- :material-lan-disconnect: **Fully local**
-
-    ---
-
-    No cloud and no internet needed after setup.
-    The relays and the embedded thermostat keep working even without Wi-Fi.
-
-- :material-puzzle-outline: **Modular**
+- :material-lightbulb-on-outline: **Освещение**
 
     ---
 
-    Add only what you need: a local thermostat, cover control, Bluetooth proxy, and more,
-    as [add-ons](addon_climate.md).
+    Управление яркостью, цветом и группами светильников.
+
+- :material-lightning-bolt-outline: **Batch API**
+
+    ---
+
+    Пакетная передача настроек сокращает число вызовов ESPHome.
+
+- :material-chart-line: **Диагностика**
+
+    ---
+
+    Измерение времени инициализации и переходов между страницами.
 
 </div>
 
-## Everything on one panel
-
-<div class="grid cards" markdown>
-
-- :material-home-outline: **Home and screensaver**
-
-    ---
-
-    Clock, weather, indoor temperature, up to four values and ten status chips.
-
-- :material-gesture-tap-button: **Buttons and entities**
-
-    ---
-
-    Up to 32 buttons and 32 entities, across four pages each, with states shown live.
-
-- :material-lightbulb-on-outline: **Lights, covers and fans**
-
-    ---
-
-    Brightness, colour temperature, colour wheel, effects, positions, tilt and speeds.
-
-- :material-thermostat: **Climate**
-
-    ---
-
-    Target temperature, HVAC modes, presets and fan modes, for any Home Assistant climate.
-
-- :material-speaker: **Media and alarm**
-
-    ---
-
-    Playback, volume and track details; arming modes with a PIN keypad.
-
-- :material-weather-partly-cloudy: **Weather and energy**
-
-    ---
-
-    Five-day forecast and a utilities dashboard with energy flows.
-
-</div>
-
-## Get started in three steps
+## Начало работы
 
 <div class="pe-steps" markdown>
 
-1. **Flash the firmware.**
-   Add NSPanel Easy to ESPHome and install it on the panel.
-   See [Installation](install.md).
-2. **Upload the display (TFT).**
-   The firmware downloads the right display file for your model.
-   See [Upload TFT](addon_upload_tft.md).
-3. **Import the Blueprint.**
-   Create an automation from it and pick your entities.
-   See [Blueprint](blueprint.md).
+1. **Проверьте совместимость.**
+   [Поддерживаемое оборудование](h47e/compatibility.md).
+2. **Подготовьте компоненты H47E.**
+   [Инструкция по установке](h47e/installation.md).
+3. **Проверьте работу панели.**
+   [Performance Monitor](https://github.com/h47e/nspanel-performance-monitor).
 
 </div>
 
-[![Import the NSPanel Easy Blueprint into Home Assistant](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fedwardtfn%2FNSPanel-Easy%2Frefs%2Ftags%2Flatest%2Fnspanel_easy_blueprint.yaml)
+!!! warning "Предварительный релиз"
 
-!!! tip "Coming from Blackymas/NSPanel_HA_Blueprint?"
-    Migrating takes less than 10 minutes, with no serial flashing and no reconfiguration.
-    Follow the [migration guide](migration_from_blackymas.md).
+    Версия 9.3.5 RC.1 проходит испытания.
+    Модифицированный TFT проверен на SONOFF NSPanel EU.
+    Не используйте его на других моделях без проверки.
 
-## What you need
-
-- A **Sonoff NSPanel**, EU or US model (the original, not the NSPanel Pro). See [where to buy](where_to_buy.md).
-- **Home Assistant** with **ESPHome**.
-  See the [version compatibility](version_compatibility.md).
-
-The panel is [translated](localization.md) into many languages, with metric and imperial units.
-
-## Community and support
+## Документация и исходный код
 
 <div class="grid cards" markdown>
 
-- :fontawesome-brands-github: **Issues and ideas**
+- :material-book-open-outline: **Документация**
 
     ---
 
-    Report a problem or suggest a feature on [GitHub](https://github.com/edwardtfn/NSPanel-Easy/issues).
+    [Архитектура](h47e/architecture.md),
+    [Batch API](h47e/api.md),
+    [восстановление](h47e/recovery.md).
 
-- :fontawesome-brands-discord: **Discord**
-
-    ---
-
-    Chat with other users on the [NSPanel Easy Discord](https://discord.gg/KyVPd33znv).
-
-- :material-forum-outline: **Forum**
+- :fontawesome-brands-github: **GitHub**
 
     ---
 
-    Follow the [Home Assistant Community thread](https://community.home-assistant.io/t/nspanel-easy-blueprint-configured-nspanel-customization/1005033).
+    [Исходный код](https://github.com/h47e/H47E-NSPanel-Easy)
+    и [сообщения об ошибках](https://github.com/h47e/H47E-NSPanel-Easy/issues).
+
+- :material-source-fork: **Оригинальный проект**
+
+    ---
+
+    H47E основан на NSPanel Easy.
+    Автор оригинального проекта — Edward Firmo.
+
+    [English documentation](upstream-index.md)
 
 </div>
 
-If NSPanel Easy makes your home a little smarter, consider [buying me an ice cream](https://www.buymeacoffee.com/edwardfirmo).
+Проект распространяется по лицензии MIT.
+
 <!-- markdownlint-enable MD033 MD041 -->

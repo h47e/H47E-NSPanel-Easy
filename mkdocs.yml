@@ -2,14 +2,14 @@
 # Documentation site for NSPanel Easy, built with Zensical (https://zensical.org/).
 # Zensical reads this MkDocs-compatible configuration; the pages stay as plain Markdown in `docs/`,
 # so they still read well on GitHub, where the firmware and the TFT link to them.
-site_name: NSPanel Easy
-site_url: https://edwardtfn.github.io/NSPanel-Easy/
+site_name: H47E NSPanel Easy
+site_url: https://h47e.github.io/H47E-NSPanel-Easy/
 site_description: >-
-  Code-free customization of the Sonoff NSPanel with ESPHome and Home Assistant.
-repo_url: https://github.com/edwardtfn/NSPanel-Easy
-repo_name: edwardtfn/NSPanel-Easy
+  H47E NSPanel Easy — управление умным домом через Home Assistant.
+repo_url: https://github.com/h47e/H47E-NSPanel-Easy
+repo_name: h47e/H47E-NSPanel-Easy
 edit_uri: edit/main/docs/
-copyright: NSPanel Easy is open source, licensed under the MIT license.
+copyright: H47E NSPanel Easy — MIT. Based on NSPanel Easy by Edward Firmo.
 
 docs_dir: docs
 
@@ -22,9 +22,9 @@ exclude_docs: |
 
 theme:
   name: material
-  language: en
-  logo: assets/logo.svg
-  favicon: assets/favicon.svg
+  language: ru
+  logo: h47e/branding/logo.svg
+  favicon: h47e/branding/logo.png
   icon:
     repo: fontawesome/brands/github
   palette:
@@ -32,21 +32,21 @@ theme:
     - media: "(prefers-color-scheme)"
       toggle:
         icon: material/brightness-auto
-        name: Switch to light mode
+        name: Светлая тема
     - media: "(prefers-color-scheme: light)"
       scheme: default
       primary: custom
       accent: custom
       toggle:
         icon: material/brightness-7
-        name: Switch to dark mode
+        name: Тёмная тема
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       primary: custom
       accent: custom
       toggle:
         icon: material/brightness-4
-        name: Switch to system preference
+        name: Системная тема
   features:
     - content.action.edit
     - content.code.copy
@@ -66,11 +66,11 @@ extra_css:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/edwardtfn/NSPanel-Easy
-      name: NSPanel Easy on GitHub
+      link: https://github.com/h47e/H47E-NSPanel-Easy
+      name: H47E NSPanel Easy на GitHub
     - icon: fontawesome/brands/discord
       link: https://discord.gg/KyVPd33znv
-      name: NSPanel Easy on Discord
+      name: Discord оригинального проекта
 
 markdown_extensions:
   # GitHub alerts (`> [!NOTE]`) rendered as admonitions, so the same pages work on GitHub and on the site
@@ -99,46 +99,64 @@ markdown_extensions:
       custom_checkbox: true
 
 nav:
-  - Home: index.md
-  - Getting started:
-      - Where to buy: where_to_buy.md
-      - Panel models: nspanel_models.md
-      - Installation: install.md
-      - Migrating from Blackymas: migration_from_blackymas.md
-      - Backing up the stock firmware: backup_stock_firmware.md
-  - Configuration:
-      - Blueprint: blueprint.md
-      - Substitutions: substitutions.md
-      - Localization: localization.md
-      - Network: network.md
-      - Customization: customization.md
-      - Pin customization: pins_customization.md
-      - Hardware UART: hw_uart.md
-  - Add-ons:
-      - Upload TFT: addon_upload_tft.md
-      - Bluetooth proxy: addon_bluetooth_proxy.md
-      - Climate: addon_climate.md
-      - Cover: addon_cover.md
-      - Display light: addon_display_light.md
-      - ESPectre: addon_espectre.md
-  - Guides:
-      - How-to: howto.md
-      - Alarm control panel: alarm.md
-      - NSPanel Blank: nspanel_blank.md
-      - Using a different version: different_version.md
-  - Reference:
-      - API: api.md
-      - API subscriptions: api_subscribe.md
-      - Page canvas: page_canvas.md
-      - MDI icons cheatsheet: icons/cheatsheet.html
-  - Troubleshooting:
-      - Panel startup issues: error_initializing.md
-      - Compiling errors: error_compiling.md
-      - TFT upload issues: tft_upload.md
-      - Version compatibility: version_compatibility.md
-  - Project:
-      - How AI is used: ai_usage.md
-      - Contributing: https://github.com/edwardtfn/NSPanel-Easy/blob/main/CONTRIBUTING.md
-      - Code of conduct: https://github.com/edwardtfn/NSPanel-Easy/blob/main/CODE_OF_CONDUCT.md
-      - Security policy: https://github.com/edwardtfn/NSPanel-Easy/blob/main/SECURITY.md
+  - Главная: index.md
+  - Начало работы:
+      - Установка: h47e/installation.md
+      - Совместимость: h47e/compatibility.md
+      - Восстановление: h47e/recovery.md
+  - Интерфейс:
+      - Галерея: h47e/screenshots/gallery.md
+  - Разработка:
+      - Архитектура: h47e/architecture.md
+      - Batch API: h47e/api.md
+      - Производительность: h47e/performance.md
+      - Разработка: h47e/development.md
+  - Проект:
+      - GitHub: https://github.com/h47e/H47E-NSPanel-Easy
+      - Релиз RC.1: https://github.com/h47e/H47E-NSPanel-Easy/releases/tag/h47e-v9.3.5-rc.1
+      - Performance Monitor: https://github.com/h47e/nspanel-performance-monitor
+      - Архив: h47e/archive/README-9.0.7.md
+  - Оригинальный проект:
+      - Overview: upstream-index.md
+      - Getting started:
+          - Where to buy: where_to_buy.md
+          - Panel models: nspanel_models.md
+          - Installation: install.md
+          - Migrating from Blackymas: migration_from_blackymas.md
+          - Backing up the stock firmware: backup_stock_firmware.md
+      - Configuration:
+          - Blueprint: blueprint.md
+          - Substitutions: substitutions.md
+          - Localization: localization.md
+          - Network: network.md
+          - Customization: customization.md
+          - Pin customization: pins_customization.md
+          - Hardware UART: hw_uart.md
+      - Add-ons:
+          - Upload TFT: addon_upload_tft.md
+          - Bluetooth proxy: addon_bluetooth_proxy.md
+          - Climate: addon_climate.md
+          - Cover: addon_cover.md
+          - Display light: addon_display_light.md
+          - ESPectre: addon_espectre.md
+      - Guides:
+          - How-to: howto.md
+          - Alarm control panel: alarm.md
+          - NSPanel Blank: nspanel_blank.md
+          - Using a different version: different_version.md
+      - Reference:
+          - API: api.md
+          - API subscriptions: api_subscribe.md
+          - Page canvas: page_canvas.md
+          - MDI icons cheatsheet: icons/cheatsheet.html
+      - Troubleshooting:
+          - Panel startup issues: error_initializing.md
+          - Compiling errors: error_compiling.md
+          - TFT upload issues: tft_upload.md
+          - Version compatibility: version_compatibility.md
+      - Project:
+          - How AI is used: ai_usage.md
+          - Contributing: https://github.com/edwardtfn/NSPanel-Easy/blob/main/CONTRIBUTING.md
+          - Code of conduct: https://github.com/edwardtfn/NSPanel-Easy/blob/main/CODE_OF_CONDUCT.md
+          - Security policy: https://github.com/edwardtfn/NSPanel-Easy/blob/main/SECURITY.md
 ...
