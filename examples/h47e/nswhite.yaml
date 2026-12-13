@@ -1,0 +1,44 @@
+---
+substitutions:
+  device_name: "nswhite"
+
+  wifi_ssid: !secret wifi_ssid
+  wifi_password: !secret wifi_password
+  ota_password: !secret nspanel_ota_password
+
+  language: ru
+
+  ref_url: https://github.com/h47e/H47E-NSPanel-Easy
+  ref_name: h47e-v9.3.5-rc.1
+
+  home_page_simple: true
+
+  chips_page_screensaver: false
+  chips_page_buttons: false
+  chips_page_alarm: false
+
+  hw_button_left_double_click: true
+  hw_button_right_double_click: true
+
+  upload_tft_automatically: false
+
+  nextion_update_url: "https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/tags/h47e-v9.3.5-rc.1/hmi/nspanel_landscape.tft"
+
+packages:
+  remote_package:
+    url: https://github.com/h47e/H47E-NSPanel-Easy
+    ref: h47e-v9.3.5-rc.1
+    refresh: 0s
+    files:
+      - nspanel_esphome.yaml
+      - esphome/nspanel_esphome_h47e_diagnostics.yaml
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+api:
+  encryption:
+    key: !secret nspanel_api_key
+...

@@ -14,6 +14,7 @@
 #include <ctime>  // For time and mktime, the calendar lead time
 
 #include <esp_attr.h>
+#include <esp_timer.h>
 #include <esp_heap_caps.h>
 #include <nvs.h>
 
@@ -1024,7 +1025,16 @@ void sub_push_binding(const char *push_id, const char *page, const char *compone
     // An icon waiting for its name is not drawn yet, so the fallback icon never shows in between
     rt.has_appearance = !sub_icon_pending_set(idx, pending_name);
 
+    const int64_t render_start = esp_timer_get_time();
+
     sub_apply(idx);
+
+    const int64_t render_us = esp_timer_get_time() - render_start;
+
+    if (render_us >= 10000) {
+      ESP_LOGI(TAG, "PROFILE render %s.%s duration=%lu us", page, component, static_cast<unsigned long>(render_us));
+    }
+
     break;
   }  // for each live binding
 }
@@ -1177,6 +1187,38 @@ static uint16_t sub_icon_names_count = 0;
 /// @brief Number of names in the whole list, from the Blueprint's replies; 0 until the first reply.
 static uint16_t sub_icon_names_total = 0;
 
+// Small positive lookup cache.
+// Offsets refer to the current icon-name table.
+// Exact name comparison protects against hash collisions.
+struct SubIconCacheEntry {
+  uint32_t offset;
+  uint16_t index;
+  uint8_t length;
+};
+
+static constexpr size_t SUB_ICON_CACHE_SIZE = 256;
+
+static SubIconCacheEntry sub_icon_cache[SUB_ICON_CACHE_SIZE]{};
+
+static_assert(sizeof(SubIconCacheEntry) == 8, "Unexpected icon cache entry size");
+
+static uint32_t sub_icon_cache_hits = 0;
+static uint32_t sub_icon_cache_scans = 0;
+static uint64_t sub_icon_cache_scan_us = 0;
+
+static void sub_icon_cache_reset() { memset(sub_icon_cache, 0, sizeof(sub_icon_cache)); }
+
+static SubIconCacheEntry &sub_icon_cache_slot(const char *name, size_t length) {
+  uint32_t hash = 2166136261u;
+
+  for (size_t i = 0; i < length; ++i) {
+    hash ^= static_cast<uint8_t>(name[i]);
+    hash *= 16777619u;
+  }
+
+  return sub_icon_cache[hash % SUB_ICON_CACHE_SIZE];
+}
+
 /// @brief Block asked for and not yet received: its first position and its number of names.
 static bool sub_icon_names_waiting = false;
 static uint16_t sub_icon_names_asked_start = UINT16_MAX;
@@ -1311,6 +1353,7 @@ void sub_icon_names_add(uint16_t start, uint16_t total, const std::string &names
   }
   // A different total means another list, e.g. after a Blueprint update: start it over
   if (total != sub_icon_names_total) {
+    sub_icon_cache_reset();
     if (sub_icon_names_total > 0) {
       ESP_LOGW(TAG, "Icon names: the list changed (%" PRIu16 " names, was %" PRIu16 "); asking for it again", total,
                sub_icon_names_total);
@@ -1381,13 +1424,47 @@ bool sub_icon_lookup(const char *name, char *glyph, size_t size) {
   }
 
   // ",name," marks the whole name; its position is the number of names before it
-  char needle[68];
-  snprintf(needle, sizeof(needle), ",%s,", name);
-  const char *found = strstr(sub_icon_names, needle);
-  if (found == nullptr) {
-    return false;
+  uint32_t index = 0;
+
+  // Cache only successful lookups from a complete table.
+  const bool cacheable = sub_icon_names_complete();
+
+  SubIconCacheEntry &slot = sub_icon_cache_slot(name, name_len);
+
+  const bool hit = cacheable && slot.length == name_len &&
+                   static_cast<size_t>(slot.offset) + name_len + 1 < sub_icon_names_len &&
+                   sub_icon_names[slot.offset] == ',' && sub_icon_names[slot.offset + name_len + 1] == ',' &&
+                   memcmp(sub_icon_names + slot.offset + 1, name, name_len) == 0;
+
+  if (hit) {
+    index = slot.index;
+    ++sub_icon_cache_hits;
+  } else {
+    const int64_t scan_start = esp_timer_get_time();
+
+    ++sub_icon_cache_scans;
+
+    char needle[68];
+    snprintf(needle, sizeof(needle), ",%s,", name);
+
+    const char *found = strstr(sub_icon_names, needle);
+
+    if (found != nullptr) {
+      index = static_cast<uint32_t>(std::count(static_cast<const char *>(sub_icon_names), found, ','));
+    }
+
+    sub_icon_cache_scan_us += esp_timer_get_time() - scan_start;
+
+    if (found == nullptr) {
+      return false;
+    }
+
+    if (cacheable && index <= 0x1FFFu) {
+      slot.offset = static_cast<uint32_t>(found - sub_icon_names);
+      slot.index = static_cast<uint16_t>(index);
+      slot.length = static_cast<uint8_t>(name_len);
+    }
   }
-  const uint32_t index = static_cast<uint32_t>(std::count(static_cast<const char *>(sub_icon_names), found, ','));
   const uint32_t codepoint = 0xE000 + index;
   if (codepoint > 0xFFFF) {
     return false;
@@ -1570,6 +1647,13 @@ bool sub_push_end(const char *push_id, uint16_t count) {
     ESP_LOGD(TAG, "End marker of superseded push '%s' ignored", push_id);
     return false;
   }
+  ESP_LOGI(TAG, "PROFILE icon cache hits=%" PRIu32 " scans=%" PRIu32 " scan_us=%" PRIu64, sub_icon_cache_hits,
+           sub_icon_cache_scans, sub_icon_cache_scan_us);
+
+  sub_icon_cache_hits = 0;
+  sub_icon_cache_scans = 0;
+  sub_icon_cache_scan_us = 0;
+
   if (sub_pushing && strcmp(push_id, sub_push_id) > 0) {
     // A newer push sent its end marker before any binding reached the panel,
     // so it can only be an empty push. It replaces the one being staged.

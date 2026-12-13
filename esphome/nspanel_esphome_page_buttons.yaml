@@ -34,6 +34,158 @@ api:
                           ${LANG_BYTES_PER_CHAR});
             #endif  // NSPANEL_EASY_SUBSCRIBE
 
+    # Bounded batch of button-page settings.
+    - action: buttons_setup_batch
+      variables:
+        pages: string[]
+        page_labels: string[]
+        lengths: int[]
+        labels: string[]
+        state_values: string[]
+        confirms: int[]
+        icon_font: int
+        temperature_unit: string
+      then:
+        - lambda: |-
+            #ifdef NSPANEL_EASY_SUBSCRIBE
+
+            constexpr size_t MAX_PAGES = 4;
+            constexpr size_t MAX_BUTTONS = 8;
+            constexpr size_t MAX_BYTES = 8192;
+
+            const size_t count = pages.size();
+
+            if (count == 0 ||
+                count > MAX_PAGES ||
+                page_labels.size() != count ||
+                lengths.size() != count ||
+                confirms.size() != count ||
+                labels.size() != state_values.size() ||
+                labels.size() > MAX_PAGES * MAX_BUTTONS) {
+              ESP_LOGW("${TAG_API}",
+                "Invalid buttons batch size");
+              return;
+            }
+
+            size_t expected = 0;
+            uint8_t seen = 0;
+
+            for (size_t i = 0; i < count; ++i) {
+              const auto &page = pages[i];
+
+              int index = -1;
+
+              if      (page == "buttonpage01") index = 0;
+              else if (page == "buttonpage02") index = 1;
+              else if (page == "buttonpage03") index = 2;
+              else if (page == "buttonpage04") index = 3;
+
+              if (index < 0 ||
+                  lengths[i] < 0 ||
+                  lengths[i] > MAX_BUTTONS ||
+                  confirms[i] < 0 ||
+                  confirms[i] > 255) {
+                ESP_LOGW("${TAG_API}",
+                  "Invalid buttons batch entry");
+                return;
+              }
+
+              const uint8_t mask = 1U << index;
+
+              if (seen & mask) {
+                ESP_LOGW("${TAG_API}",
+                  "Duplicate button page");
+                return;
+              }
+
+              seen |= mask;
+
+              expected += static_cast<size_t>(lengths[i]);
+            }
+
+            if (expected != labels.size()) {
+              ESP_LOGW("${TAG_API}",
+                "Buttons batch length mismatch");
+              return;
+            }
+
+            size_t bytes = temperature_unit.size();
+
+            if (bytes > MAX_BYTES) return;
+
+            for (const auto &txt : page_labels) {
+              if (txt.size() > MAX_BYTES - bytes) {
+                ESP_LOGW("${TAG_API}",
+                  "Buttons batch byte limit");
+                return;
+              }
+              bytes += txt.size();
+            }
+
+            for (const auto &txt : labels) {
+              if (txt.size() > MAX_BYTES - bytes) {
+                ESP_LOGW("${TAG_API}",
+                  "Buttons batch byte limit");
+                return;
+              }
+              bytes += txt.size();
+            }
+
+            for (const auto &txt : state_values) {
+              if (txt.size() > MAX_BYTES - bytes) {
+                ESP_LOGW("${TAG_API}",
+                  "Buttons batch byte limit");
+                return;
+              }
+              bytes += txt.size();
+            }
+
+            const uint32_t started = millis();
+
+            size_t offset = 0;
+
+            for (size_t i = 0; i < count; ++i) {
+              const size_t length =
+                static_cast<size_t>(lengths[i]);
+
+              std::vector<std::string> page_buttons;
+              std::vector<std::string> page_states;
+
+              page_buttons.reserve(length);
+              page_states.reserve(length);
+
+              for (size_t j = 0; j < length; ++j) {
+                page_buttons.emplace_back(
+                  labels[offset + j].c_str());
+
+                page_states.emplace_back(
+                  state_values[offset + j].c_str());
+              }
+
+              offset += length;
+
+              buttons_setup(
+                pages[i].c_str(),
+                page_labels[i].c_str(),
+                page_buttons,
+                page_states,
+                confirms[i],
+                icon_font,
+                temperature_unit.c_str(),
+                ${LANG_BYTES_PER_CHAR}
+              );
+            }
+
+            ESP_LOGI("${TAG_API}",
+              "PROFILE buttons batch pages=%u buttons=%u total=%lu ms",
+              static_cast<unsigned>(count),
+              static_cast<unsigned>(expected),
+              static_cast<unsigned long>(
+                millis() - started));
+
+            #endif  // NSPANEL_EASY_SUBSCRIBE
+
+
 esphome:
   build_flags:
     - -D NSPANEL_EASY_PAGE_BUTTONS

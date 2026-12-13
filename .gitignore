@@ -24,3 +24,9 @@ local
 
 # Documentation site build output (zensical build)
 /site
+
+# H47E translation artifacts
+/h47e/tools/blueprint_ru_cache.json
+/h47e/tools/blueprint_ru_failed.json
+/nspanel_easy_blueprint.ru.yaml
+/nspanel_easy_blueprint.ru.fixed.yaml

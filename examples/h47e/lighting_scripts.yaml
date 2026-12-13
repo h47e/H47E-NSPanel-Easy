@@ -1,0 +1,50 @@
+---
+nspanel_mikk_day:
+  alias: "NSPanel — Дневное освещение"
+  icon: mdi:white-balance-sunny
+  mode: restart
+  sequence:
+    - action: light.turn_on
+      target:
+        entity_id: light.mikk_all
+      data:
+        brightness_pct: 100
+        color_temp_kelvin: 4500
+        transition: 1
+
+nspanel_mikk_evening:
+  alias: "NSPanel — Вечернее освещение"
+  icon: mdi:weather-sunset
+  mode: restart
+  sequence:
+    - action: light.turn_on
+      target:
+        entity_id: light.mikk_all
+      data:
+        brightness_pct: 55
+        color_temp_kelvin: 3000
+        transition: 1
+
+nspanel_mikk_night:
+  alias: "NSPanel — Ночное освещение"
+  icon: mdi:weather-night
+  mode: restart
+  sequence:
+    - action: light.turn_on
+      target:
+        entity_id: light.mikk_all
+      data:
+        brightness_pct: 10
+        color_temp_kelvin: 2700
+        transition: 1
+
+nspanel_mikk_off:
+  alias: "NSPanel — Выключение освещения"
+  icon: mdi:lightbulb-off
+  mode: restart
+  sequence:
+    - action: light.turn_off
+      target:
+        entity_id: light.mikk_all
+      data:
+        transition: 1
