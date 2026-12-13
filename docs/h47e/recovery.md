@@ -185,9 +185,9 @@ substitutions:
 
 ## Дополнительные материалы
 
-- [Основная документация](../../README.md)
-- [История изменений](../../CHANGELOG.h47e.md)
-- [Примеры конфигурации](../../examples/h47e/README.md)
+- [Основная документация](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/README.md)
+- [История изменений](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/CHANGELOG.h47e.md)
+- [Примеры конфигурации](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/examples/h47e/README.md)
 - [Документация API](../api.md)
 - [Ошибки сборки](../error_compiling.md)
 - [Ошибки запуска](../error_initializing.md)

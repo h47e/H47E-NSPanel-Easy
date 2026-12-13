@@ -1,6 +1,6 @@
 # H47E NSPanel Easy — Installation
 
-[Главная страница](../../README.md) |
+[Главная страница](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/README.md) |
 [Совместимость](compatibility.md) |
 [Восстановление](recovery.md)
 

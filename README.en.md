@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD033 MD041 -->
+
 <p align="center">
   <img src="docs/h47e/branding/banner.svg" alt="H47E NSPanel Easy" width="100%">
 </p>

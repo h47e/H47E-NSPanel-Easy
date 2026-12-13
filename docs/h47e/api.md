@@ -1,6 +1,6 @@
 # H47E NSPanel Easy — Batch API
 
-[Главная страница](../../README.md) |
+[Главная страница](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/README.md) |
 [Архитектура](architecture.md) |
 [Производительность](performance.md)
 
@@ -49,7 +49,7 @@
 
 Передача числовых значений компонентов.
 
-### Parameters
+### Parameters (component_val_batch)
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -57,14 +57,14 @@
 | ids | string[] | Component identifiers |
 | values | int[] | Component values |
 
-### Constraints
+### Constraints (component_val_batch)
 
 - От одного до восьми компонентов.
 - Все массивы имеют одинаковую длину.
 - Идентификаторы компонентов не могут быть пустыми.
 - Значения передаются как int32.
 
-### Example
+### Example (component_val_batch)
 
 ```yaml
 action: esphome.example_panel_component_val_batch
@@ -103,7 +103,7 @@ Blueprint 9.3.5 использует этот метод
 
 Передача цветов компонентов.
 
-### Parameters
+### Parameters (component_color_batch)
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ Blueprint 9.3.5 использует этот метод
 | ids | string[] | Component identifiers |
 | colors | int[] | Flattened RGB values |
 
-### Constraints
+### Constraints (component_color_batch)
 
 - От одного до восьми компонентов.
 - Количество страниц равно количеству компонентов.
@@ -119,7 +119,7 @@ Blueprint 9.3.5 использует этот метод
 - Каждый канал RGB находится в диапазоне 0–255.
 - Идентификаторы не могут быть пустыми.
 
-### Example
+### Example (component_color_batch)
 
 ```yaml
 action: esphome.example_panel_component_color_batch
@@ -147,7 +147,7 @@ data:
 
 Передача текстовых значений и символов.
 
-### Parameters
+### Parameters (component_text_batch)
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -156,7 +156,7 @@ data:
 | lengths | int[] | Number of strings per component |
 | texts | string[] | Flattened text values |
 
-### Constraints
+### Constraints (component_text_batch)
 
 - От одного до восьми компонентов.
 - Не более 64 строк текста в пакете.
@@ -172,7 +172,7 @@ data:
 
 Для них сохраняются специальные способы обработки.
 
-### Example
+### Example (component_text_batch)
 
 ```yaml
 action: esphome.example_panel_component_text_batch
@@ -194,7 +194,7 @@ data:
 Этот метод принимает цвета, числа и текст
 в одном вызове API.
 
-### Parameters
+### Parameters (component_batch)
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -211,7 +211,7 @@ data:
 | value | 1 | 0 |
 | text | 0 | 1 |
 
-### Constraints
+### Constraints (component_batch)
 
 - От одной до восьми операций.
 - Длина ids равна длине kinds.
@@ -250,7 +250,7 @@ data:
 - relay1_icon
 - relay2_icon
 
-### Example
+### Example (component_batch)
 
 ```yaml
 action: esphome.example_panel_component_batch
@@ -288,7 +288,7 @@ data:
 
 Пакетная регистрация подписок на сущности.
 
-### Parameters
+### Parameters (api_subscribe_batch)
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -321,7 +321,7 @@ data:
 | 6 | Inactive color B |
 | 7 | Inverted flag |
 
-### Constraints
+### Constraints (api_subscribe_batch)
 
 - От одной до восьми подписок.
 - push_id не может быть пустым.
@@ -334,7 +334,7 @@ data:
 Все пакеты одной регистрации используют
 одинаковый push_id.
 
-### Example
+### Example (api_subscribe_batch)
 
 Условный пакет с одной подпиской:
 
@@ -372,7 +372,7 @@ data:
 
 Маркер завершения передачи подписок.
 
-### Parameters
+### Parameters (api_subscribe_end)
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -384,7 +384,7 @@ data:
 Значение count содержит общее число подписок,
 а не количество пакетных вызовов.
 
-### Example
+### Example (api_subscribe_end)
 
 ```yaml
 action: esphome.example_panel_api_subscribe_end
@@ -406,7 +406,7 @@ data:
 
 Пакетная настройка страниц кнопок.
 
-### Parameters
+### Parameters (buttons_setup_batch)
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -419,7 +419,7 @@ data:
 | icon_font | int | Icon font setting |
 | temperature_unit | string | Temperature unit |
 
-### Constraints
+### Constraints (buttons_setup_batch)
 
 - От одной до четырёх страниц.
 - От нуля до восьми кнопок на страницу.
@@ -441,7 +441,7 @@ data:
 
 Метод требует сборки с NSPANEL_EASY_SUBSCRIBE.
 
-### Example
+### Example (buttons_setup_batch)
 
 ```yaml
 action: esphome.example_panel_buttons_setup_batch

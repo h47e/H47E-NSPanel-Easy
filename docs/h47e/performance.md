@@ -1,6 +1,6 @@
 # H47E NSPanel Easy — Performance
 
-[Главная страница](../../README.md)
+[Главная страница](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/README.md)
 
 ## Цели оптимизации
 
@@ -207,6 +207,8 @@ SHA-256 файла Blueprint:
 
 SHA-256 релизного Blueprint:
 
-    e6a305f9b23d47ce45af34bb82cca0c9bf49aeef4546bc86ccd527ea27e421b3
+```text
+e6a305f9b23d47ce45af34bb82cca0c9bf49aeef4546bc86ccd527ea27e421b3
+```
 
 Исходная контрольная сумма испытаний сохранена.

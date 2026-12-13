@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD033 -->
+
 # Интерфейс H47E NSPanel Easy
 
 [Главная страница](../../../README.md) | [English README](../../../README.en.md)

@@ -1,6 +1,6 @@
 # H47E NSPanel Easy — Architecture
 
-[Главная страница](../../README.md)
+[Главная страница](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/README.md)
 
 ## Обзор системы
 
@@ -228,5 +228,5 @@ H47E Blueprint CI проверяет:
 
 - [Performance](performance.md)
 - [Recovery](recovery.md)
-- [Upstream documentation](../../README.upstream.md)
+- [Upstream documentation](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/README.upstream.md)
 - [Performance Monitor](https://github.com/h47e/nspanel-performance-monitor)

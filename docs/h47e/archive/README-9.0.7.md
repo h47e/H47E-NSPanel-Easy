@@ -1,7 +1,7 @@
 # H47E NSPanel Easy
 
 [![H47E](https://img.shields.io/badge/H47E-1.5-26A69A)](https://github.com/h47e/H47E-NSPanel-Easy)
-[![Blueprint](https://img.shields.io/badge/Blueprint-9.0.7-blue)](nspanel_easy_blueprint.yaml)
+[![Blueprint](https://img.shields.io/badge/Blueprint-9.0.7-blue)](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/nspanel_easy_blueprint.yaml)
 [![Status](https://img.shields.io/badge/Status-RC-orange)](https://github.com/h47e/H47E-NSPanel-Easy)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.11+-blue)](https://www.home-assistant.io/)
 [![ESPHome](https://img.shields.io/badge/ESPHome-ESP--IDF-green)](https://esphome.io/)
@@ -139,11 +139,11 @@ NSPanel Pro не поддерживается.
 Для первой установки ESPHome используйте инструкцию
 оригинального проекта:
 
-[Установка NSPanel Easy](docs/install.md)
+[Установка NSPanel Easy](../../install.md)
 
 Для перехода с Blackymas:
 
-[Миграция с Blackymas](docs/migration_from_blackymas.md)
+[Миграция с Blackymas](../../migration_from_blackymas.md)
 
 Перед миграцией сохраните текущую конфигурацию,
 автоматизации и рабочую прошивку дисплея.
@@ -217,7 +217,7 @@ esp32:
 
 Используется файл:
 
-[hmi/nspanel_landscape.tft](hmi/nspanel_landscape.tft)
+[hmi/nspanel_landscape.tft](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/hmi/nspanel_landscape.tft)
 
 Не отключайте питание во время обновления дисплея.
 
@@ -240,11 +240,9 @@ https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/minimal
 
 ## Настройка
 
-### Главный экран
+### Настройка главного экрана
 
-Откройте раздел:
-
-**H47E — Главный экран**
+Откройте раздел **H47E — Главный экран**.
 
 Для каждой плитки доступны:
 
@@ -284,9 +282,7 @@ https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/heads/h47e/minimal
 
 ### Сценарии освещения
 
-Откройте раздел:
-
-**H47E — Сценарии освещения**
+Откройте раздел **H47E — Сценарии освещения**.
 
 Назначьте собственные скрипты Home Assistant
 для кнопок «День», «Вечер», «Ночь» и «Выкл.».
@@ -409,10 +405,10 @@ Blueprint без проверки совместимости.
 
 Дополнительные инструкции:
 
-- [Проблемы загрузки панели](docs/error_initializing.md).
-- [Проблемы сборки ESPHome](docs/error_compiling.md).
-- [Проблемы обновления TFT](docs/tft_upload.md).
-- [Документация API](docs/api.md).
+- [Проблемы загрузки панели](../../error_initializing.md).
+- [Проблемы сборки ESPHome](../../error_compiling.md).
+- [Проблемы обновления TFT](../../tft_upload.md).
+- [Документация API](../../api.md).
 
 ## Разработка
 
@@ -541,14 +537,14 @@ git status
 
 ## Дополнительные материалы
 
-- [Фотографии интерфейса](docs/h47e/screenshots/README.md)
+- [Фотографии интерфейса](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/docs/h47e/screenshots/README.md)
 
-- [Аварийное восстановление](docs/h47e/recovery.md)
+- [Аварийное восстановление](../recovery.md)
 
-- [История изменений H47E](CHANGELOG.h47e.md)
-- [Примеры конфигурации](examples/h47e/README.md)
-- [Конфигурация ESPHome](examples/h47e/nswhite.yaml)
-- [Сценарии освещения](examples/h47e/lighting_scripts.yaml)
+- [История изменений H47E](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/CHANGELOG.h47e.md)
+- [Примеры конфигурации](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/examples/h47e/README.md)
+- [Конфигурация ESPHome](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/examples/h47e/nswhite.yaml)
+- [Сценарии освещения](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/examples/h47e/lighting_scripts.yaml)
 
 ## Авторы
 
@@ -558,15 +554,15 @@ H47E NSPanel Easy основан на проекте NSPanel Easy.
 
 Оригинальный репозиторий:
 
-https://github.com/edwardtfn/NSPanel-Easy
+<https://github.com/edwardtfn/NSPanel-Easy>
 
 Модификация H47E:
 
-https://github.com/h47e/H47E-NSPanel-Easy
+<https://github.com/h47e/H47E-NSPanel-Easy>
 
 Оригинальная документация и сведения об авторстве:
 
-[README.upstream.md](README.upstream.md)
+[README.upstream.md](https://github.com/h47e/H47E-NSPanel-Easy/blob/h47e-v9.3.5-rc.1/README.upstream.md)
 
 Условия использования определяются лицензиями
 исходного проекта и входящих в него компонентов.
