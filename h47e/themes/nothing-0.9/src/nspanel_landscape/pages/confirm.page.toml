@@ -1,0 +1,139 @@
+[page]
+name = "confirm"
+type = "page"
+sendkey = 3
+x = 0
+y = 0
+w = 480
+h = 320
+sta = 1
+bco = "#000000"
+
+[[component]]
+name = "t0"
+type = "text"
+sendkey = 3
+x = 120
+y = 20
+w = 215
+h = 276
+style = 1
+borderc = "#424242"
+bco = "#101010"
+txt = ""
+
+[[component]]
+name = "bclose"
+type = "button"
+sendkey = 3
+x = 297
+y = 23
+w = 35
+h = 35
+style = 0
+font = "font-08"
+bco = "#212121"
+bco2 = "#ffffff"
+pco = "#ff5959"
+ycen = 0
+txt = ""
+pco2 = "#000000"
+
+[[component]]
+name = "page_id"
+type = "variable"
+vscope = 1
+txt = "home"
+
+[[component]]
+name = "title"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 129
+y = 24
+w = 168
+h = 70
+font = "font-02"
+bco = "#101010"
+pco = "#ffffff"
+xcen = 0
+ycen = 1
+txt = "Please confirm"
+txt_maxl = 50
+isbr = 1
+
+[[component]]
+name = "aux"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 255
+
+[[component]]
+name = "bt_accept"
+type = "button"
+sendkey = 3
+x = 127
+y = 224
+w = 100
+h = 68
+style = 0
+font = "font-10"
+picc = "picture-0000"
+bco = "#212121"
+picc2 = "picture-0000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 3
+bco2 = "#ffffff"
+pco2 = "#000000"
+
+[[component]]
+name = "bt_clear"
+type = "button"
+sendkey = 3
+x = 228
+y = 224
+w = 100
+h = 68
+style = 0
+font = "font-10"
+bco = "#212121"
+bco2 = "#ffffff"
+pco = "#ff5959"
+txt = ""
+pco2 = "#000000"
+
+[[component]]
+name = "body"
+type = "text"
+vscope = 1
+sendkey = 3
+x = 129
+y = 95
+w = 197
+h = 126
+font = "font-02"
+bco = "#101010"
+pco = "#ffffff"
+xcen = 0
+ycen = 1
+txt = "Please confirm"
+txt_maxl = 96
+isbr = 1
+
+[[component]]
+name = "page_name"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 12
+
+[[component]]
+name = "component"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""

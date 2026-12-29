@@ -4,6 +4,11 @@
   <img src="docs/h47e/branding/banner.svg" alt="H47E NSPanel Easy" width="100%">
 </p>
 
+## [Classic 9.3.5 / Nothing Dark 0.9](docs/h47e/themes/README.md)
+
+Выбор темы в Home Assistant · [ZIP](https://github.com/h47e/H47E-NSPanel-Easy/releases/download/h47e-themes-0.9/H47E-NSPanel-Themes-0.9.zip)
+
+
 <p align="center">
   <a href="README.md">Русский</a> |
   <a href="README.en.md">English</a>

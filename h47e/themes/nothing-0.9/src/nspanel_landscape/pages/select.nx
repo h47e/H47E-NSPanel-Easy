@@ -1,0 +1,17 @@
+on select.load:
+  if(api==0)
+  {
+    page home_page_id
+  }
+  // set background image based on theme
+  select.pic=pic_background_main
+  dim=brightness
+  sendme
+
+on select.loadend:
+  if(theme==0)
+  {
+    cirs 211,158,4,16904
+    cirs 227,158,4,33808
+    cirs 243,158,4,65535
+  }

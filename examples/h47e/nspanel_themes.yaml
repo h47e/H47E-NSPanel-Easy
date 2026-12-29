@@ -1,0 +1,23 @@
+input_select:
+  h47e_nspanel_theme:
+    name: Тема для установки
+    options:
+      - Nothing Dark 0.9
+      - Classic 9.3.5
+
+script:
+  h47e_nspanel_install_theme:
+    alias: Установить тему NSPanel
+    mode: single
+    variables:
+      base_url: "http://homeassistant.local:8123/local/nspanel-themes"
+      theme: "{{ states('input_select.h47e_nspanel_theme') }}"
+      files:
+        Nothing Dark 0.9: H47E-Nothing-Dark-0.9.tft
+        Classic 9.3.5: H47E-Classic-9.3.5.tft
+    sequence:
+      - condition: template
+        value_template: "{{ (confirm | default(false)) is sameas true and theme in files }}"
+      - action: esphome.nswhite_upload_tft
+        data:
+          url: "{{ base_url }}/{{ files[theme] }}"

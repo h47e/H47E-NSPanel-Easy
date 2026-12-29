@@ -1,0 +1,18 @@
+type: vertical-stack
+cards:
+  - type: entities
+    title: NSPanel EU
+    entities:
+      - input_select.h47e_nspanel_theme
+  - type: button
+    name: Установить выбранную тему
+    icon: mdi:palette
+    tap_action:
+      action: perform-action
+      perform_action: script.h47e_nspanel_install_theme
+      data:
+        confirm: true
+      confirmation:
+        text: Перезаписать TFT дисплея? Дождитесь перезапуска, не отключая питание.
+    hold_action:
+      action: none
