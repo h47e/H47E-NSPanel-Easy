@@ -6,11 +6,15 @@
 
 ## Choose a theme for NSPanel EU
 
-[ESPHome example](examples/h47e/nswhite.yaml) · [Both TFT files in one ZIP](https://github.com/h47e/H47E-NSPanel-Easy/releases/download/h47e-themes-0.9/H47E-NSPanel-Themes-0.9.zip) · [Setup guide in Russian](docs/h47e/themes/README.md)
+[ESPHome example](examples/h47e/nswhite.yaml) · [Setup guide in Russian](docs/h47e/themes/README.md)
 
-1. Host the two TFT files on your LAN. Set `h47e_tft_base_url` and add the ESPHome theme package as shown in the example. Install the ESP32 firmware once.
-2. Select **Nothing Dark 0.9** or **Classic 9.3.5** under **TFT theme** on the ESPHome device in Home Assistant. No custom card is required.
-3. Press **Install TFT theme** to write the display. Keep power connected until it restarts. The standard **Update TFT display** button ignores this selector.
+The panel downloads the TFT directly from GitHub Releases. Add the theme package after the base package as shown in the example. Remove any local `nextion_update_url` override, even an empty one. Choose a theme in `substitutions`.
+
+```yaml
+  h47e_theme: "nothing_dark"  # nothing_dark | classic
+```
+
+Install the ESP32 firmware after changing the theme, then press **Update TFT display** once. Keep power connected until the display restarts.
 
 Simulator screenshots with sample data, from top to bottom — screensaver, home and lighting.
 

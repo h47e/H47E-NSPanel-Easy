@@ -2,8 +2,7 @@
 
 ## [Classic 9.3.5 / Nothing Dark 0.9](docs/h47e/themes/README.md)
 
-Выбор темы NSPanel EU через ESPHome, отдельная кнопка установки и необязательная карточка Home Assistant · [ZIP](https://github.com/h47e/H47E-NSPanel-Easy/releases/download/h47e-themes-0.9/H47E-NSPanel-Themes-0.9.zip)
-
+Панель получает TFT напрямую из GitHub Releases. Тема задаётся через `h47e_theme` в ESPHome. Для установки используется штатная кнопка Update TFT display.
 
 ## Blueprint 9.3.5 — Release Candidate
 

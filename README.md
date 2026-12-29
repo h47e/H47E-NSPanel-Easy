@@ -6,11 +6,15 @@
 
 ## Выбор темы для NSPanel EU
 
-[Пример ESPHome](examples/h47e/nswhite.yaml) · [Оба TFT в ZIP](https://github.com/h47e/H47E-NSPanel-Easy/releases/download/h47e-themes-0.9/H47E-NSPanel-Themes-0.9.zip) · [Пошаговая настройка](docs/h47e/themes/README.md)
+[Пример ESPHome](examples/h47e/nswhite.yaml) · [Как подключить пакет тем](docs/h47e/themes/README.md)
 
-1. Разместите оба TFT в локальной сети. Укажите адрес папки в `h47e_tft_base_url`, подключите пакет тем и один раз обновите ESP32.
-2. В настройках устройства ESPHome в Home Assistant выберите **Nothing Dark 0.9** или **Classic 9.3.5** в списке **TFT theme**. Отдельная карточка не нужна.
-3. Нажмите **Install TFT theme**. Не отключайте питание до перезапуска дисплея. Штатная кнопка **Update TFT display** игнорирует этот список.
+Панель скачивает TFT напрямую из GitHub Releases. Подключите пакет тем после основного пакета и удалите из своей конфигурации `nextion_update_url`, даже если строка пустая. В разделе `substitutions` выберите тему одной строкой.
+
+```yaml
+  h47e_theme: "nothing_dark"  # nothing_dark — Nothing Dark 0.9, classic — Classic 9.3.5
+```
+
+После изменения темы установите прошивку ESP32 через ESPHome и один раз нажмите **Update TFT display**. Не отключайте питание до перезапуска дисплея.
 
 На снимках симулятора с тестовыми данными сверху вниз показаны заставка, главный экран и управление светом.
 
