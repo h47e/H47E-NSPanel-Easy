@@ -4,10 +4,21 @@
   <img src="docs/h47e/branding/banner.svg" alt="H47E NSPanel Easy" width="100%">
 </p>
 
-## [Classic 9.3.5 / Nothing Dark 0.9](docs/h47e/themes/README.md)
+## Выбор темы для NSPanel EU
 
-Выбор темы в Home Assistant · [ZIP](https://github.com/h47e/H47E-NSPanel-Easy/releases/download/h47e-themes-0.9/H47E-NSPanel-Themes-0.9.zip)
+[Скачать обе темы и карточку Home Assistant](https://github.com/h47e/H47E-NSPanel-Easy/releases/download/h47e-themes-0.9/H47E-NSPanel-Themes-0.9.zip) · [Инструкция по установке](docs/h47e/themes/README.md)
 
+1. Установите пакет и карточку по инструкции. Укажите адрес Home Assistant и действие ESPHome для своей панели.
+2. В списке **«Тема для установки»** выберите **Classic 9.3.5** для штатного интерфейса или **Nothing Dark 0.9** для точечных часов.
+3. Нажмите **«Установить выбранную тему»** и подтвердите. Каждая смена перезаписывает TFT. Не отключайте питание до перезапуска экрана.
+
+На снимках симулятора с тестовыми данными сверху вниз показаны заставка, главный экран и управление светом.
+
+| Classic 9.3.5 | Nothing Dark 0.9 |
+| :---: | :---: |
+| ![Заставка · Classic](docs/h47e/themes/classic-screensaver.png) | ![Заставка · Nothing Dark](docs/h47e/themes/02-screensaver.png) |
+| ![Главный экран · Classic](docs/h47e/themes/classic-home_simple.png) | ![Главный экран · Nothing Dark](docs/h47e/themes/37-home_simple.png) |
+| ![Освещение · Classic](docs/h47e/themes/classic-light.png) | ![Освещение · Nothing Dark](docs/h47e/themes/20-light.png) |
 
 <p align="center">
   <a href="README.md">Русский</a> |

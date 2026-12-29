@@ -4,10 +4,21 @@
   <img src="docs/h47e/branding/banner.svg" alt="H47E NSPanel Easy" width="100%">
 </p>
 
-## [Classic 9.3.5 / Nothing Dark 0.9](docs/h47e/themes/README.md)
+## Choose a theme for NSPanel EU
 
-Home Assistant theme selector (Russian guide) · [ZIP](https://github.com/h47e/H47E-NSPanel-Easy/releases/download/h47e-themes-0.9/H47E-NSPanel-Themes-0.9.zip)
+[Download both themes and the Home Assistant card](https://github.com/h47e/H47E-NSPanel-Easy/releases/download/h47e-themes-0.9/H47E-NSPanel-Themes-0.9.zip) · [Setup guide in Russian](docs/h47e/themes/README.md)
 
+1. Follow the guide to install the package and card. Set your Home Assistant address and ESPHome upload action.
+2. Select **Classic 9.3.5** for the original interface or **Nothing Dark 0.9** for the dotted clock.
+3. Tap **Установить выбранную тему** and confirm. Each switch rewrites the TFT. Keep power connected until the display restarts.
+
+Simulator screenshots with sample data, from top to bottom — screensaver, home and lighting.
+
+| Classic 9.3.5 | Nothing Dark 0.9 |
+| :---: | :---: |
+| ![Screensaver · Classic](docs/h47e/themes/classic-screensaver.png) | ![Screensaver · Nothing Dark](docs/h47e/themes/02-screensaver.png) |
+| ![Home · Classic](docs/h47e/themes/classic-home_simple.png) | ![Home · Nothing Dark](docs/h47e/themes/37-home_simple.png) |
+| ![Lights · Classic](docs/h47e/themes/classic-light.png) | ![Lights · Nothing Dark](docs/h47e/themes/20-light.png) |
 
 <p align="center">
   <a href="README.md">Русский</a> |

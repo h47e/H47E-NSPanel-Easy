@@ -34,10 +34,12 @@
 
 Для заставки Nothing Dark используйте обычную заставку без chips, шрифт 12, белый цвет 65535, тему 0 и ненулевую яркость сна. Для показанного главного экрана включите home_page_simple.
 
-## Nothing Dark 0.9 в симуляторе
+## Сравнение тем в симуляторе
 
-![Заставка](02-screensaver.png)
-![Главный экран](37-home_simple.png)
-![Управление светом](20-light.png)
+| Classic 9.3.5 | Nothing Dark 0.9 |
+| :---: | :---: |
+| ![Заставка · Classic](classic-screensaver.png) | ![Заставка · Nothing Dark](02-screensaver.png) |
+| ![Главный экран · Classic](classic-home_simple.png) | ![Главный экран · Nothing Dark](37-home_simple.png) |
+| ![Освещение · Classic](classic-light.png) | ![Освещение · Nothing Dark](20-light.png) |
 
 [Исходники Nothing Dark](../../../h47e/themes/nothing-0.9/) · [Штатный TFT](../../../hmi/nspanel_landscape.tft)
