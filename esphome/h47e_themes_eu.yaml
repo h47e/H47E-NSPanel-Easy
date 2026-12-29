@@ -1,0 +1,42 @@
+---
+# Optional package for H47E NSPanel EU landscape, Blueprint 9.3.5.
+substitutions:
+  h47e_theme: "Nothing Dark 0.9"
+  h47e_tft_base_url: "http://homeassistant.local:8123/local/nspanel-themes"
+
+select:
+  - platform: template
+    id: h47e_tft_theme
+    name: "TFT theme"
+    entity_category: config
+    icon: mdi:palette
+    optimistic: true
+    restore_value: true
+    initial_option: "${h47e_theme}"
+    options:
+      - "Nothing Dark 0.9"
+      - "Classic 9.3.5"
+
+button:
+  - platform: template
+    id: h47e_install_theme
+    name: "Install TFT theme"
+    icon: mdi:download
+    entity_category: config
+    on_press:
+      - lambda: |-
+          if (system_flags.tft_upload_active || id(upload_tft).is_running())
+            return;
+          if (id(display_model).active_index().value_or(255) != 0 || "${nextion_update_url}"[0] != '\0') {
+            ESP_LOGE("h47e.theme", "Select NSPanel EU and clear nextion_update_url first");
+            return;
+          }
+          const auto theme = id(h47e_tft_theme).active_index().value_or(255);
+          if (theme > 1)
+            return;
+          const char *url = theme == 0
+              ? "${h47e_tft_base_url}/H47E-Nothing-Dark-0.9.tft"
+              : "${h47e_tft_base_url}/H47E-Classic-9.3.5.tft";
+          tft_upload_manual_request = true;
+          id(upload_tft).execute(url);
+...

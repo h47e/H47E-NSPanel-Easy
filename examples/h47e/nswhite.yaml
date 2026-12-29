@@ -22,9 +22,14 @@ substitutions:
 
   upload_tft_automatically: false
 
-  nextion_update_url: "https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/tags/h47e-v9.3.5-rc.1/hmi/nspanel_landscape.tft"
+  nextion_update_url: ""
+  nextion_update_base_url: "https://raw.githubusercontent.com/h47e/H47E-NSPanel-Easy/refs/tags/h47e-v9.3.5-rc.1/hmi"
+  include_action_upload_tft: true
+  h47e_theme: "Nothing Dark 0.9"  # or "Classic 9.3.5"
+  h47e_tft_base_url: "http://homeassistant.local:8123/local/nspanel-themes"
 
 packages:
+  themes_eu: github://h47e/H47E-NSPanel-Easy/esphome/h47e_themes_eu.yaml@h47e-themes-esp-0.9
   remote_package:
     url: https://github.com/h47e/H47E-NSPanel-Easy
     ref: h47e-v9.3.5-rc.1
