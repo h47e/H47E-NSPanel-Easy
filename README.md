@@ -11,20 +11,21 @@
 Панель скачивает TFT напрямую из GitHub Releases. Подключите пакет тем после основного пакета и удалите из своей конфигурации `nextion_update_url`, даже если строка пустая. В разделе `substitutions` выберите тему одной строкой.
 
 ```yaml
-  h47e_theme: "nothing_dark"  # nothing_dark — Nothing Dark 0.10, classic — Classic 9.3.5
+  h47e_theme: "nothing_light"  # classic | nothing_dark | nothing_light
 ```
 
-При переходе с 0.9 замените тег в строке `themes_eu` на `@h47e-themes-0.10`. Для основного пакета оставьте `h47e-v9.3.5-rc.1`.
+При переходе с 0.9 или 0.10 замените тег в строке `themes_eu` на `@h47e-themes-light-0.2`. Для основного пакета оставьте `h47e-v9.3.5-rc.1`.
 
 После изменения темы установите прошивку ESP32 через ESPHome и один раз нажмите **Update TFT display**. Не отключайте питание до перезапуска дисплея.
 
-На снимках симулятора с тестовыми данными сверху вниз показаны заставка, главный экран и управление светом.
+На снимках симулятора с тестовыми данными сверху вниз показаны главный экран, управление светом и заставка.
 
-| Classic 9.3.5 | Nothing Dark 0.10 |
-| :---: | :---: |
-| ![Заставка · Classic](docs/h47e/themes/classic-screensaver.png) | ![Заставка · Nothing Dark](docs/h47e/themes/02-screensaver.png) |
-| ![Главный экран · Classic](docs/h47e/themes/classic-home_simple.png) | ![Главный экран · Nothing Dark](docs/h47e/themes/37-home_simple.png) |
-| ![Освещение · Classic](docs/h47e/themes/classic-light.png) | ![Освещение · Nothing Dark](docs/h47e/themes/20-light.png) |
+| Classic 9.3.5 | Nothing Dark 0.10 | Nothing Light 0.2 |
+| :---: | :---: | :---: |
+| `classic` | `nothing_dark` | `nothing_light` |
+| ![Главный экран · Classic](docs/h47e/themes/classic-home_simple.png) | ![Главный экран · Nothing Dark](docs/h47e/themes/37-home_simple.png) | ![Главный экран · Nothing Light](docs/h47e/themes/light-home_simple.png) |
+| ![Освещение · Classic](docs/h47e/themes/classic-light.png) | ![Освещение · Nothing Dark](docs/h47e/themes/20-light.png) | ![Освещение · Nothing Light](docs/h47e/themes/light-light.png) |
+| ![Заставка · Classic](docs/h47e/themes/classic-screensaver.png) | ![Заставка · Nothing Dark](docs/h47e/themes/02-screensaver.png) | ![Заставка · Nothing Light](docs/h47e/themes/02-screensaver.png) |
 
 <p align="center">
   <a href="README.md">Русский</a> |

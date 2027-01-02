@@ -11,20 +11,21 @@
 The panel downloads the TFT directly from GitHub Releases. Add the theme package after the base package as shown in the example. Remove any local `nextion_update_url` override, even an empty one. Choose a theme in `substitutions`.
 
 ```yaml
-  h47e_theme: "nothing_dark"  # nothing_dark | classic
+  h47e_theme: "nothing_light"  # classic | nothing_dark | nothing_light
 ```
 
-Upgrading from 0.9? Change the tag on the `themes_eu` line to `@h47e-themes-0.10`. Keep the base package at `h47e-v9.3.5-rc.1`.
+Upgrading from 0.9 or 0.10? Change the tag on the `themes_eu` line to `@h47e-themes-light-0.2`. Keep the base package at `h47e-v9.3.5-rc.1`.
 
 Install the ESP32 firmware after changing the theme, then press **Update TFT display** once. Keep power connected until the display restarts.
 
-Simulator screenshots with sample data, from top to bottom — screensaver, home and lighting.
+Simulator screenshots with sample data, from top to bottom — home, lighting and screensaver.
 
-| Classic 9.3.5 | Nothing Dark 0.10 |
-| :---: | :---: |
-| ![Screensaver · Classic](docs/h47e/themes/classic-screensaver.png) | ![Screensaver · Nothing Dark](docs/h47e/themes/02-screensaver.png) |
-| ![Home · Classic](docs/h47e/themes/classic-home_simple.png) | ![Home · Nothing Dark](docs/h47e/themes/37-home_simple.png) |
-| ![Lights · Classic](docs/h47e/themes/classic-light.png) | ![Lights · Nothing Dark](docs/h47e/themes/20-light.png) |
+| Classic 9.3.5 | Nothing Dark 0.10 | Nothing Light 0.2 |
+| :---: | :---: | :---: |
+| `classic` | `nothing_dark` | `nothing_light` |
+| ![Home · Classic](docs/h47e/themes/classic-home_simple.png) | ![Home · Nothing Dark](docs/h47e/themes/37-home_simple.png) | ![Home · Nothing Light](docs/h47e/themes/light-home_simple.png) |
+| ![Lights · Classic](docs/h47e/themes/classic-light.png) | ![Lights · Nothing Dark](docs/h47e/themes/20-light.png) | ![Lights · Nothing Light](docs/h47e/themes/light-light.png) |
+| ![Screensaver · Classic](docs/h47e/themes/classic-screensaver.png) | ![Screensaver · Nothing Dark](docs/h47e/themes/02-screensaver.png) | ![Screensaver · Nothing Light](docs/h47e/themes/02-screensaver.png) |
 
 <p align="center">
   <a href="README.md">Русский</a> |

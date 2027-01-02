@@ -3,14 +3,15 @@
 substitutions:
   h47e_theme: "nothing_dark"
   h47e_tft_files:
+    nothing_light: H47E-Nothing-Light-0.2.tft
     nothing_dark: H47E-Nothing-Dark-0.10.tft
     classic: H47E-Classic-9.3.5.tft
-  nextion_update_url: "https://github.com/h47e/H47E-NSPanel-Easy/releases/download/h47e-themes-0.10/${h47e_tft_files[h47e_theme]}"
+  nextion_update_url: "https://github.com/h47e/H47E-NSPanel-Easy/releases/download/h47e-themes-light-0.2/${h47e_tft_files[h47e_theme]}"
 
 display:
   - id: !extend disp1
     # GitHub Releases redirects to a long signed request URL.
     # Reject misspelled themes during validation, before compiling a bad URL.
     tft_upload_http_buffer_size_tx: >-
-      ${2048 if h47e_theme in h47e_tft_files else "Invalid h47e_theme (nothing_dark or classic)"}
+      ${2048 if h47e_theme in h47e_tft_files else "Invalid h47e_theme (classic, nothing_dark or nothing_light)"}
 ...

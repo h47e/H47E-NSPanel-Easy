@@ -23,7 +23,7 @@ substitutions:
   upload_tft_automatically: false
 
   include_action_upload_tft: true
-  h47e_theme: "nothing_dark"  # nothing_dark | classic
+  h47e_theme: "nothing_dark"  # classic | nothing_dark | nothing_light
 
 packages:
   remote_package:
@@ -33,7 +33,7 @@ packages:
     files:
       - nspanel_esphome.yaml
       - esphome/nspanel_esphome_h47e_diagnostics.yaml
-  themes_eu: github://h47e/H47E-NSPanel-Easy/esphome/h47e_themes_eu.yaml@h47e-themes-0.10
+  themes_eu: github://h47e/H47E-NSPanel-Easy/esphome/h47e_themes_eu.yaml@h47e-themes-light-0.2
 
 esp32:
   variant: esp32

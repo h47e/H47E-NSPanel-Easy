@@ -1,5 +1,9 @@
 # История изменений H47E NSPanel Easy
 
+## [Nothing Light 0.2](docs/h47e/themes/README.md)
+
+В пакете `h47e-themes-light-0.2` добавлен вариант `h47e_theme: "nothing_light"`. Светлые страницы, графитовые значки и тёмная заставка. Classic 9.3.5 и Nothing Dark 0.10 сохранены без изменений.
+
 ## [Nothing Dark 0.10](docs/h47e/themes/README.md)
 
 Убраны рамки и подложки у шести значков главного экрана. Заставка и зоны нажатия сохранены. Для ESPHome используйте пакет `h47e-themes-0.10` и значение `nothing_dark`. Штатная тема Classic 9.3.5 не изменилась.

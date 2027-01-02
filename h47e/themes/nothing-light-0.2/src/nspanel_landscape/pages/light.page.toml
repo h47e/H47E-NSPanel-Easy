@@ -1,0 +1,522 @@
+[page]
+name = "light"
+type = "page"
+sendkey = 3
+x = 0
+y = 0
+w = 480
+h = 320
+sta = 2
+bco = "#f8f8f8"
+pic = "picture-0000"
+
+[[component]]
+name = "light_value"
+type = "text"
+x = 125
+y = 116
+w = 230
+h = 50
+sta = 0
+font = "font-05"
+bco = "#f8f8f8"
+picc = "picture-0000"
+pco = "#101010"
+txt = ""
+xcen = 1
+ycen = 1
+
+[[component]]
+name = "page_label"
+type = "text"
+sendkey = 3
+x = 48
+y = 8
+w = 300
+h = 30
+sta = 0
+font = "font-02"
+bco = "#f8f8f8"
+picc = "picture-0000"
+pco = "#383c40"
+xcen = 0
+txt = ""
+txt_maxl = 100
+
+[[component]]
+name = "lightslider"
+type = "slider"
+sendkey = 3
+x = 80
+y = 177
+w = 320
+h = 44
+mode = 0
+sta = 2
+psta = 1
+pic = "picture-0028"
+pic1 = "picture-0029"
+pic2 = "picture-0018"
+pco = "#f8f8f8"
+val = 0
+
+[[component]]
+name = "ring"
+type = "number"
+sendkey = 3
+x = 332
+y = 245
+w = 21
+h = 40
+sta = 0
+font = "font-01"
+bco = "#f8f8f8"
+picc = "picture-0000"
+xcen = 2
+
+[[component]]
+name = "field"
+type = "number"
+sendkey = 3
+x = 356
+y = 245
+w = 21
+h = 40
+sta = 0
+font = "font-01"
+bco = "#f8f8f8"
+picc = "picture-0000"
+xcen = 2
+
+[[component]]
+name = "hsv2rgb"
+type = "hotspot"
+sendkey = 3
+x = 332
+y = 268
+w = 40
+h = 20
+
+[[component]]
+name = "rgb888to565"
+type = "hotspot"
+sendkey = 3
+x = 332
+y = 293
+w = 40
+h = 20
+
+[[component]]
+name = "temp_value"
+type = "text"
+sendkey = 3
+x = 110
+y = 116
+w = 260
+h = 50
+sta = 0
+font = "font-04"
+bco = "#f8f8f8"
+picc = "picture-0000"
+pco = "#101010"
+txt = ""
+xcen = 1
+ycen = 1
+
+[[component]]
+name = "tempslider"
+type = "slider"
+sendkey = 3
+x = 80
+y = 177
+w = 320
+h = 44
+mode = 0
+sta = 2
+psta = 1
+pic = "picture-0021"
+pic1 = "picture-0021"
+pic2 = "picture-0095"
+val = 0
+maxval = 6535
+minval = 2000
+
+[[component]]
+name = "colorwheel"
+type = "picture"
+sendkey = 3
+x = 140
+y = 110
+w = 200
+h = 200
+pic = "picture-0017"
+
+[[component]]
+name = "rgb565"
+type = "variable"
+
+[[component]]
+name = "va1"
+type = "variable"
+sta = 1
+txt_maxl = 20
+
+[[component]]
+name = "va2"
+type = "variable"
+sta = 1
+
+[[component]]
+name = "va3"
+type = "variable"
+sta = 1
+
+[[component]]
+name = "currenttab"
+type = "variable"
+
+[[component]]
+name = "light_value_2"
+type = "text"
+sendkey = 3
+x = 85
+y = 34
+w = 80
+h = 18
+sta = 0
+font = "font-02"
+bco = "#f8f8f8"
+picc = "picture-0000"
+pco = "#101010"
+xcen = 1
+txt = ""
+
+[[component]]
+name = "temp_value_2"
+type = "text"
+sendkey = 3
+x = 200
+y = 34
+w = 80
+h = 18
+sta = 0
+font = "font-02"
+bco = "#f8f8f8"
+picc = "picture-0000"
+pco = "#101010"
+xcen = 1
+txt = ""
+
+[[component]]
+name = "icon_state"
+type = "text"
+sendkey = 3
+x = 12
+y = 8
+w = 35
+h = 35
+sta = 0
+font = "font-08"
+bco = "#f8f8f8"
+picc = "picture-0000"
+pco = "#101010"
+txt = ""
+
+[[component]]
+name = "lightsetting"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 255
+
+[[component]]
+name = "button_back"
+type = "button"
+sendkey = 3
+x = 385
+y = 0
+w = 95
+h = 48
+sta = 0
+style = 0
+font = "font-08"
+picc = "picture-0000"
+bco = "#f8f8f8"
+picc2 = "picture-0000"
+bco2 = "#f8f8f8"
+pco = "#383c40"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "power_button"
+type = "text"
+sendkey = 3
+x = 15
+y = 250
+w = 60
+h = 60
+sta = 0
+font = "font-10"
+bco = "#f8f8f8"
+picc = "picture-0000"
+pco = "#202428"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "r"
+type = "variable"
+
+[[component]]
+name = "g"
+type = "variable"
+
+[[component]]
+name = "b"
+type = "variable"
+
+[[component]]
+name = "h"
+type = "variable"
+
+[[component]]
+name = "s"
+type = "variable"
+
+[[component]]
+name = "v"
+type = "variable"
+
+[[component]]
+name = "p"
+type = "variable"
+
+[[component]]
+name = "q"
+type = "variable"
+
+[[component]]
+name = "t"
+type = "variable"
+
+[[component]]
+name = "f"
+type = "variable"
+
+[[component]]
+name = "effect_button"
+type = "text"
+sendkey = 3
+x = 405
+y = 245
+w = 60
+h = 60
+sta = 0
+font = "font-10"
+bco = "#f8f8f8"
+picc = "picture-0000"
+pco = "#202428"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "light_button"
+type = "dual-state-button"
+sendkey = 2
+x = 100
+y = 53
+w = 50
+h = 50
+sta = 2
+pic = "picture-0182"
+pic2 = "picture-0183"
+val = 1
+txt = ""
+txt_maxl = 0
+
+[[component]]
+name = "temp_button"
+type = "dual-state-button"
+sendkey = 2
+x = 215
+y = 53
+w = 50
+h = 50
+sta = 2
+pic = "picture-0184"
+pic2 = "picture-0185"
+txt = ""
+txt_maxl = 0
+
+[[component]]
+name = "color_button"
+type = "dual-state-button"
+sendkey = 2
+x = 330
+y = 53
+w = 50
+h = 50
+sta = 2
+pic = "picture-0186"
+pic2 = "picture-0187"
+txt = ""
+txt_maxl = 0
+
+[[component]]
+name = "sub_calc"
+type = "hotspot"
+x = 0
+y = 0
+w = 60
+h = 60
+
+[[component]]
+name = "va_active"
+type = "variable"
+
+[[component]]
+name = "va_lastF"
+type = "variable"
+
+[[component]]
+name = "va_lastR"
+type = "variable"
+
+[[component]]
+name = "va_idle"
+type = "variable"
+
+[[component]]
+name = "va_committed"
+type = "variable"
+
+[[component]]
+name = "tm_poll"
+type = "timer"
+tim = 100
+en = 0
+
+[[component]]
+name = "sub_hsv"
+type = "hotspot"
+x = 0
+y = 0
+w = 60
+h = 60
+
+[[component]]
+name = "sub_send"
+type = "hotspot"
+x = 0
+y = 0
+w = 60
+h = 60
+
+[[component]]
+name = "features"
+type = "timer"
+tim = 50
+en = 0
+
+[[component]]
+name = "effect_label"
+type = "text"
+x = 375
+y = 300
+w = 100
+h = 20
+sta = 0
+font = "font-02"
+bco = "#f8f8f8"
+picc = "picture-0000"
+pco = "#383c40"
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "rgb01"
+type = "picture"
+sendkey = 3
+x = 86
+y = 110
+w = 40
+h = 40
+pic = "picture-0152"
+
+
+[[component]]
+name = "rgb02"
+type = "picture"
+sendkey = 3
+x = 86
+y = 160
+w = 40
+h = 40
+pic = "picture-0153"
+
+
+[[component]]
+name = "rgb03"
+type = "picture"
+sendkey = 3
+x = 86
+y = 210
+w = 40
+h = 40
+pic = "picture-0154"
+
+
+[[component]]
+name = "rgb04"
+type = "picture"
+sendkey = 3
+x = 86
+y = 260
+w = 40
+h = 40
+pic = "picture-0155"
+
+
+[[component]]
+name = "rgb05"
+type = "picture"
+sendkey = 3
+x = 354
+y = 110
+w = 40
+h = 40
+pic = "picture-0156"
+
+
+[[component]]
+name = "rgb06"
+type = "picture"
+sendkey = 3
+x = 354
+y = 160
+w = 40
+h = 40
+pic = "picture-0157"
+
+
+[[component]]
+name = "rgb07"
+type = "picture"
+sendkey = 3
+x = 354
+y = 210
+w = 40
+h = 40
+pic = "picture-0158"
+
+
+[[component]]
+name = "rgb08"
+type = "picture"
+sendkey = 3
+x = 354
+y = 260
+w = 40
+h = 40
+pic = "picture-0159"
