@@ -3,9 +3,9 @@
 substitutions:
   h47e_theme: "nothing_dark"
   h47e_tft_files:
-    nothing_dark: H47E-Nothing-Dark-0.9.tft
+    nothing_dark: H47E-Nothing-Dark-0.10.tft
     classic: H47E-Classic-9.3.5.tft
-  nextion_update_url: "https://github.com/h47e/H47E-NSPanel-Easy/releases/download/h47e-themes-0.9/${h47e_tft_files[h47e_theme]}"
+  nextion_update_url: "https://github.com/h47e/H47E-NSPanel-Easy/releases/download/h47e-themes-0.10/${h47e_tft_files[h47e_theme]}"
 
 display:
   - id: !extend disp1

@@ -269,7 +269,7 @@ sta = 0
 bco = "#101010"
 txt = ""
 txt_maxl = 0
-picc = "picture-0166"
+picc = "picture-0136"
 
 [[component]]
 name = "tile02"
@@ -282,7 +282,7 @@ sta = 0
 bco = "#101010"
 txt = ""
 txt_maxl = 0
-picc = "picture-0166"
+picc = "picture-0136"
 
 [[component]]
 name = "tile03"
@@ -295,7 +295,7 @@ sta = 0
 bco = "#101010"
 txt = ""
 txt_maxl = 0
-picc = "picture-0166"
+picc = "picture-0136"
 
 [[component]]
 name = "tile04"
@@ -308,7 +308,7 @@ sta = 0
 bco = "#101010"
 txt = ""
 txt_maxl = 0
-picc = "picture-0166"
+picc = "picture-0136"
 
 [[component]]
 name = "tile05"
@@ -321,7 +321,7 @@ sta = 0
 bco = "#101010"
 txt = ""
 txt_maxl = 0
-picc = "picture-0166"
+picc = "picture-0136"
 
 [[component]]
 name = "tile06"
@@ -334,7 +334,7 @@ sta = 0
 bco = "#101010"
 txt = ""
 txt_maxl = 0
-picc = "picture-0166"
+picc = "picture-0136"
 
 [[component]]
 name = "icon01"
@@ -350,7 +350,7 @@ pco = "#ffffff"
 xcen = 1
 txt = ""
 txt_maxl = 5
-picc = "picture-0166"
+picc = "picture-0136"
 ycen = 1
 vscope = 1
 
@@ -368,7 +368,7 @@ pco = "#ffffff"
 xcen = 1
 txt = ""
 txt_maxl = 5
-picc = "picture-0166"
+picc = "picture-0136"
 ycen = 1
 vscope = 1
 
@@ -386,7 +386,7 @@ pco = "#ffffff"
 xcen = 1
 txt = ""
 txt_maxl = 5
-picc = "picture-0166"
+picc = "picture-0136"
 ycen = 1
 vscope = 1
 
@@ -404,7 +404,7 @@ pco = "#ffffff"
 xcen = 1
 txt = ""
 txt_maxl = 5
-picc = "picture-0166"
+picc = "picture-0136"
 ycen = 1
 vscope = 1
 
@@ -422,7 +422,7 @@ pco = "#ffffff"
 xcen = 1
 txt = ""
 txt_maxl = 5
-picc = "picture-0166"
+picc = "picture-0136"
 ycen = 1
 vscope = 1
 
@@ -440,7 +440,7 @@ pco = "#ffffff"
 xcen = 1
 txt = ""
 txt_maxl = 5
-picc = "picture-0166"
+picc = "picture-0136"
 ycen = 1
 vscope = 1
 
@@ -461,7 +461,7 @@ ycen = 1
 isbr = 0
 txt = "Вход"
 txt_maxl = 40
-picc = "picture-0166"
+picc = "picture-0136"
 
 [[component]]
 name = "name02"
@@ -480,7 +480,7 @@ ycen = 1
 isbr = 0
 txt = "Кухня"
 txt_maxl = 40
-picc = "picture-0166"
+picc = "picture-0136"
 
 [[component]]
 name = "name03"
@@ -499,7 +499,7 @@ ycen = 1
 isbr = 0
 txt = "Душевая"
 txt_maxl = 40
-picc = "picture-0166"
+picc = "picture-0136"
 
 [[component]]
 name = "name04"
@@ -518,7 +518,7 @@ ycen = 1
 isbr = 0
 txt = "Комнаты"
 txt_maxl = 40
-picc = "picture-0166"
+picc = "picture-0136"
 
 [[component]]
 name = "name05"
@@ -537,7 +537,7 @@ ycen = 1
 isbr = 0
 txt = "Климат"
 txt_maxl = 40
-picc = "picture-0166"
+picc = "picture-0136"
 
 [[component]]
 name = "name06"
@@ -556,7 +556,7 @@ ycen = 1
 isbr = 0
 txt = "Охрана"
 txt_maxl = 40
-picc = "picture-0166"
+picc = "picture-0136"
 
 [[component]]
 name = "hot01"

@@ -1,5 +1,9 @@
 # История изменений H47E NSPanel Easy
 
+## [Nothing Dark 0.10](docs/h47e/themes/README.md)
+
+Убраны рамки и подложки у шести значков главного экрана. Заставка и зоны нажатия сохранены. Для ESPHome используйте пакет `h47e-themes-0.10` и значение `nothing_dark`. Штатная тема Classic 9.3.5 не изменилась.
+
 ## [Classic 9.3.5 / Nothing Dark 0.9](docs/h47e/themes/README.md)
 
 Панель получает TFT напрямую из GitHub Releases. Тема задаётся через `h47e_theme` в ESPHome. Для установки используется штатная кнопка Update TFT display.

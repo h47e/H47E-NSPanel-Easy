@@ -14,11 +14,13 @@ The panel downloads the TFT directly from GitHub Releases. Add the theme package
   h47e_theme: "nothing_dark"  # nothing_dark | classic
 ```
 
+Upgrading from 0.9? Change the tag on the `themes_eu` line to `@h47e-themes-0.10`. Keep the base package at `h47e-v9.3.5-rc.1`.
+
 Install the ESP32 firmware after changing the theme, then press **Update TFT display** once. Keep power connected until the display restarts.
 
 Simulator screenshots with sample data, from top to bottom — screensaver, home and lighting.
 
-| Classic 9.3.5 | Nothing Dark 0.9 |
+| Classic 9.3.5 | Nothing Dark 0.10 |
 | :---: | :---: |
 | ![Screensaver · Classic](docs/h47e/themes/classic-screensaver.png) | ![Screensaver · Nothing Dark](docs/h47e/themes/02-screensaver.png) |
 | ![Home · Classic](docs/h47e/themes/classic-home_simple.png) | ![Home · Nothing Dark](docs/h47e/themes/37-home_simple.png) |

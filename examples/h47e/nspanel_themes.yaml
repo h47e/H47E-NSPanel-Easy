@@ -2,7 +2,7 @@ input_select:
   h47e_nspanel_theme:
     name: Тема для установки
     options:
-      - Nothing Dark 0.9
+      - Nothing Dark 0.10
       - Classic 9.3.5
 
 script:
@@ -13,7 +13,7 @@ script:
       base_url: "http://homeassistant.local:8123/local/nspanel-themes"
       theme: "{{ states('input_select.h47e_nspanel_theme') }}"
       files:
-        Nothing Dark 0.9: H47E-Nothing-Dark-0.9.tft
+        Nothing Dark 0.10: H47E-Nothing-Dark-0.10.tft
         Classic 9.3.5: H47E-Classic-9.3.5.tft
     sequence:
       - condition: template

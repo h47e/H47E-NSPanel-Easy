@@ -2,14 +2,14 @@
 
 Для Sonoff NSPanel EU с Nextion NX4832F035, 480×320, альбомная ориентация, H47E Blueprint 9.3.5. Внутренняя версия обоих TFT — 2026.12.0.
 
-[Готовый пример nswhite.yaml](../../../examples/h47e/nswhite.yaml) · [Пакет ESPHome](../../../esphome/h47e_themes_eu.yaml) · [Выпуск с TFT](https://github.com/h47e/H47E-NSPanel-Easy/releases/tag/h47e-themes-0.9)
+[Готовый пример nswhite.yaml](../../../examples/h47e/nswhite.yaml) · [Пакет ESPHome](../../../esphome/h47e_themes_eu.yaml) · [Выпуск с TFT](https://github.com/h47e/H47E-NSPanel-Easy/releases/tag/h47e-themes-0.10)
 
 ## Однократная настройка ESPHome
 
 Сохраните действующие пароли, ключ API и основной пакет с версией `h47e-v9.3.5-rc.1`. В имеющемся разделе `packages` добавьте **после** блока `remote_package` на том же уровне строку
 
 ```yaml
-  themes_eu: github://h47e/H47E-NSPanel-Easy/esphome/h47e_themes_eu.yaml@h47e-themes-github-0.9
+  themes_eu: github://h47e/H47E-NSPanel-Easy/esphome/h47e_themes_eu.yaml@h47e-themes-0.10
 ```
 
 Если пакет `themes_eu` уже подключён, замените его строку. Удалите из локального YAML `nextion_update_url` даже с пустым значением, а также `h47e_tft_base_url`. Параметр `nextion_update_base_url` можно оставить, при выбранной теме он не используется. Сохраните `upload_tft_automatically: false`.
@@ -20,7 +20,7 @@
 
 | Оформление | Строка ESPHome |
 | --- | --- |
-| Nothing Dark 0.9 с точечными часами | `h47e_theme: "nothing_dark"` |
+| Nothing Dark 0.10 с точечными часами | `h47e_theme: "nothing_dark"` |
 | Штатная Classic 9.3.5 | `h47e_theme: "classic"` |
 
 1. После каждого изменения выполните **Validate** и **Install** в ESPHome. ESP32 запомнит адрес выбранного TFT в прошивке.
@@ -35,10 +35,10 @@ ESP32 нужен доступ к GitHub и серверу файлов GitHub Re
 
 ## Сравнение тем в симуляторе
 
-| Classic 9.3.5 | Nothing Dark 0.9 |
+| Classic 9.3.5 | Nothing Dark 0.10 |
 | :---: | :---: |
 | ![Заставка · Classic](classic-screensaver.png) | ![Заставка · Nothing Dark](02-screensaver.png) |
 | ![Главный экран · Classic](classic-home_simple.png) | ![Главный экран · Nothing Dark](37-home_simple.png) |
 | ![Освещение · Classic](classic-light.png) | ![Освещение · Nothing Dark](20-light.png) |
 
-[Исходники Nothing Dark](../../../h47e/themes/nothing-0.9/) · [Штатный TFT](../../../hmi/nspanel_landscape.tft)
+[Исходники Nothing Dark](../../../h47e/themes/nothing-0.10/) · [Штатный TFT](../../../hmi/nspanel_landscape.tft)

@@ -11,14 +11,16 @@
 Панель скачивает TFT напрямую из GitHub Releases. Подключите пакет тем после основного пакета и удалите из своей конфигурации `nextion_update_url`, даже если строка пустая. В разделе `substitutions` выберите тему одной строкой.
 
 ```yaml
-  h47e_theme: "nothing_dark"  # nothing_dark — Nothing Dark 0.9, classic — Classic 9.3.5
+  h47e_theme: "nothing_dark"  # nothing_dark — Nothing Dark 0.10, classic — Classic 9.3.5
 ```
+
+При переходе с 0.9 замените тег в строке `themes_eu` на `@h47e-themes-0.10`. Для основного пакета оставьте `h47e-v9.3.5-rc.1`.
 
 После изменения темы установите прошивку ESP32 через ESPHome и один раз нажмите **Update TFT display**. Не отключайте питание до перезапуска дисплея.
 
 На снимках симулятора с тестовыми данными сверху вниз показаны заставка, главный экран и управление светом.
 
-| Classic 9.3.5 | Nothing Dark 0.9 |
+| Classic 9.3.5 | Nothing Dark 0.10 |
 | :---: | :---: |
 | ![Заставка · Classic](docs/h47e/themes/classic-screensaver.png) | ![Заставка · Nothing Dark](docs/h47e/themes/02-screensaver.png) |
 | ![Главный экран · Classic](docs/h47e/themes/classic-home_simple.png) | ![Главный экран · Nothing Dark](docs/h47e/themes/37-home_simple.png) |
